@@ -710,6 +710,19 @@ body.view-feed::before{display:none!important;filter:none!important}
  display:flex;align-items:center;justify-content:center}
 .vid-pause-btn:active{background:rgba(0,0,0,.85)}
 @media(prefers-reduced-motion:reduce){.feed-pause-ic{transition:none}}
+
+/* v20261226v: compact one-row top bar, search rightmost (no wrap) */
+.toolbar{display:flex!important;align-items:center;gap:4px;padding-left:8px;padding-right:8px;flex-wrap:nowrap}
+.toolbar .searchwrap,.toolbar .sortwrap{display:none!important}
+.toolbar .viewtoggle{padding:2px;margin-inline-end:auto;flex:0 0 auto}
+.toolbar .viewtoggle button{min-width:36px;min-height:36px;padding:4px 7px}
+.toolbar .viewtoggle button .ic{width:20px;height:20px}
+.toolbar .feed-top-btn{width:38px;height:38px;flex-basis:38px}
+.toolbar .feed-top-btn .ic{width:21px;height:21px}
+.toolbar #langBtn{width:38px;height:38px;min-width:38px;min-height:38px}
+.toolbar #langBtn .lang-glyph{font-size:13px}
+.toolbar #feedSearchBtn{margin-inline-start:0}
+@media(max-width:380px){.toolbar{gap:3px;padding-left:6px;padding-right:6px}.toolbar .feed-top-btn{width:36px;height:36px;flex-basis:36px}.toolbar #langBtn{width:36px;height:36px;min-width:36px}.toolbar .viewtoggle button{min-width:33px;padding:4px 5px}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -823,7 +836,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226u</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226v</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
