@@ -287,7 +287,54 @@ body.chips-hidden #chipsShow{display:inline-flex}
 .poi-item.found .add{background:var(--accent);color:#fff;border-color:transparent}
 .route{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .route .step{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
-.skel{border:1px solid var(--line,#e0dac6);border-radius:14px;overflow:hidden;background:var(--surface,#fff)}.skel .ph{height:92px;background:linear-gradient(100deg,#e6e2d2 40%,#f2efe2 50%,#e6e2d2 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}.skel .ln{height:12px;margin:12px;border-radius:6px;background:linear-gradient(100deg,#e6e2d2 40%,#f2efe2 50%,#e6e2d2 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}.skel .ln.s{width:55%}@keyframes shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel .ph,.skel .ln{animation:none}}.map-ph{display:flex;align-items:center;justify-content:center;height:100%;min-height:200px;color:var(--muted,#66755c);font-size:14px;text-align:center;padding:20px}.sheet-loading{padding:48px 20px;text-align:center;color:var(--muted,#66755c);font-size:15px}.grid-sentinel{grid-column:1/-1;height:1px}input,select,textarea{font-size:16px}@media(max-width:760px){button,select,input{min-height:44px}}</style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
+.skel{border:1px solid var(--line,#e0dac6);border-radius:14px;overflow:hidden;background:var(--surface,#fff)}.skel .ph{height:92px;background:linear-gradient(100deg,#e6e2d2 40%,#f2efe2 50%,#e6e2d2 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}.skel .ln{height:12px;margin:12px;border-radius:6px;background:linear-gradient(100deg,#e6e2d2 40%,#f2efe2 50%,#e6e2d2 60%);background-size:200% 100%;animation:shimmer 1.2s infinite}.skel .ln.s{width:55%}@keyframes shimmer{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel .ph,.skel .ln{animation:none}}.map-ph{display:flex;align-items:center;justify-content:center;height:100%;min-height:200px;color:var(--muted,#66755c);font-size:14px;text-align:center;padding:20px}.sheet-loading{padding:48px 20px;text-align:center;color:var(--muted,#66755c);font-size:15px}.grid-sentinel{grid-column:1/-1;height:1px}
+/* ===== Round: feed mode, bigger cards, small live button, comments ===== */
+.live-capsule{position:static;top:auto;inset-inline-end:auto;min-height:40px;padding:7px 13px;font-size:12.5px;border:0;box-shadow:none}
+.hero-live{position:static;font-size:13px;padding:8px 16px;min-height:42px}
+.card-actions{display:flex;gap:8px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
+.comment-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
+.comment-btn .ic{width:15px;height:15px}
+.sheet-actions{display:flex;gap:8px;align-items:center;padding:12px 16px 0;flex-wrap:wrap}
+.grid{grid-template-columns:1fr;gap:14px}
+.card img{height:205px;aspect-ratio:auto}
+.card h3{font-size:18px}
+.skel .ph{height:205px}
+@media(min-width:560px){.grid{grid-template-columns:1fr 1fr}.card img{height:185px}.skel .ph{height:185px}}
+@media(min-width:760px){.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.card img{height:195px}}
+body.view-feed header,body.view-feed #tagPanel,body.view-feed footer,body.view-feed .grid,body.view-feed #worldMap{display:none}
+body.view-list #feed,body.view-map #feed{display:none}
+body.view-map .grid{display:none}
+#feed{height:calc(100dvh - var(--tbh,60px) - 126px);min-height:420px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;max-width:780px;margin:0 auto;background:#10140e}
+#feed::-webkit-scrollbar{display:none}
+body.chips-hidden #feed{height:calc(100dvh - var(--tbh,60px) - 82px)}
+.feed-item{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#1a2117;color:#fff}
+.feed-item>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed-grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 32%,transparent 52%,rgba(0,0,0,.78))}
+.feed-count{position:absolute;top:12px;inset-inline-start:12px;background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:700;backdrop-filter:blur(6px)}
+.feed-info{position:absolute;inset-inline:16px 84px;bottom:20px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.feed-info h3{margin:0 0 4px;font-size:30px;line-height:1.15}
+.feed-info .fmeta{font-size:13.5px;opacity:.94}
+.feed-info .fcost{font-size:21px;font-weight:800;margin:7px 0 2px;font-variant-numeric:tabular-nums}
+.feed-info .ffree{color:#ffb35c;font-weight:800}
+.feed-info .ffeat{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feed-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.feed-tags span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;font-size:12px;backdrop-filter:blur(6px)}
+.feed-rail{position:absolute;inset-inline-end:10px;bottom:86px;display:flex;flex-direction:column;gap:11px;z-index:3}
+.rail-btn{width:56px;min-height:56px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,8,.48);color:#fff;backdrop-filter:blur(8px);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:800;padding:6px 2px;line-height:1.15}
+.rail-btn .ic{width:21px;height:21px}
+.rail-btn.live{background:var(--brand);border-color:transparent}
+.rail-btn:active{transform:scale(.95)}
+.feed-hint{position:absolute;bottom:20px;inset-inline-end:14px;font-size:11px;opacity:.75;writing-mode:vertical-rl;letter-spacing:.12em}
+.feed-empty{color:#fff;text-align:center;padding:80px 20px}
+#commentOverlay{position:fixed;inset:0;background:rgba(15,20,12,.55);display:none;z-index:2600}
+.comment-sheet{position:absolute;left:0;right:0;bottom:0;max-height:84dvh;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:20px 20px 0 0;padding:0 16px calc(18px + env(safe-area-inset-bottom));max-width:860px;margin:0 auto}
+.comment-head{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:10px;padding:15px 0 10px;z-index:2}
+.comment-head h3{margin:0;font-size:17px;flex:1}
+.comment-head button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-width:42px;min-height:42px;cursor:pointer;font-size:15px}
+.giscus-note{font-size:12.5px;color:var(--muted);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.giscus-note a{color:var(--brand);font-weight:700}
+@media(min-width:760px){#feed{height:calc(100dvh - var(--tbh,64px) - 132px);border-radius:18px;margin-top:6px}body.chips-hidden #feed{height:calc(100dvh - var(--tbh,64px) - 88px)}.feed-info h3{font-size:36px}}
+input,select,textarea{font-size:16px}@media(max-width:760px){button,select,input{min-height:44px}}</style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
 <label class="field"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.3" fill="currentColor" stroke="none"/></svg><span data-i18n="savings">储蓄</span></span><input id="savings" type="number" min="0" step="any" inputmode="decimal"></label>
@@ -295,9 +342,9 @@ body.chips-hidden #chipsShow{display:inline-flex}
 <label class="field"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>文A <span data-i18n="language">语言</span></span><select id="langSel" aria-label="Language"></select></label>
 <span class="rate-note" id="rateNote"></span><span id="hint" class="meta"></span>
 </div></header>
-<div class="toolbar"><div class="viewtoggle" role="group" aria-label="View"><button id="vtList" class="on" onclick="setView('list')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span id="vtListTx">列表</span></button><button id="vtMap" onclick="setView('map')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span id="vtMapTx">地图</span></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
+<div class="toolbar"><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="m10 8 5 4-5 4z"/></svg><span id="vtFeedTx">信息流</span></button><button id="vtList" class="on" onclick="setView('list')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span id="vtListTx">卡片</span></button><button id="vtMap" onclick="setView('map')"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span id="vtMapTx">地图</span></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label></div>
-<main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
+<main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
 </main><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
@@ -330,6 +377,7 @@ body.chips-hidden #chipsShow{display:inline-flex}
 </div>
 </div>
 </div>
+<div id="commentOverlay" role="dialog" aria-modal="true" aria-label="Comments"><div class="comment-sheet" id="commentSheet"></div></div>
 <div id="overlay" role="dialog" aria-modal="true" aria-label="Place details"><div class="sheet" id="sheet"></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -382,6 +430,9 @@ const photosFor=p=>(window.AtlasPhotos&&(AtlasPhotos[p.nameEn]||AtlasPhotos[p.na
 const sourcesFor=p=>(window.AtlasSources&&(AtlasSources[p.nameEn]||AtlasSources[p.name]))||[];
 const LIVE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>';
 const CAM_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const COMMENT_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
+const INFO_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+function commentBtn(i){return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>';}
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
 function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
  return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="'+x.url+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a><figcaption>'+(x.title||'')+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
@@ -450,12 +501,32 @@ function cardHtml({p,i},idx){
   '<span><span class="cost">'+t('monthlyCost')+' '+fmt(p.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></span>'+
   '<span class="meta">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' · '))+'</span></span></button>'+
   ((photosFor(p).length||p.photoCount)?'<span class="photo-count">'+CAM_ICON+(photosFor(p).length||p.photoCount)+'</span>':'')+
-  liveCapsule(i)+'</article>';}
+  '<div class="card-actions">'+liveCapsule(i)+commentBtn(i)+'</div></article>';}
+let viewMode='list',_feedList=[];
+function feedItemHtml({p,i},idx){
+ const name=D.displayName(p,S.state.lang);
+ return '<article class="feed-item" data-i="'+i+'">'+coverImg(p,idx<2)+'<div class="feed-grad"></div>'+
+ '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
+ '<div class="feed-info"><h3>'+name+'</h3>'+
+ '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</div>'+
+ '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">· '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
+ '<div class="ffeat">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' · '))+'</div>'+
+ ((p.subTags&&p.subTags.length&&S.state.lang==='zh-CN')?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
+ '</div><div class="feed-rail">'+
+ '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
+ '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' · '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
+ '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
+ '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
+function renderFeed(){const feed=$('#feed');if(!feed)return;
+ feed.innerHTML=_feedList.length?_feedList.map(feedItemHtml).join('')
+  :'<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
+ feed.querySelectorAll('img').forEach(img=>io.observe(img));}
 function renderGrid(){const list=PLACES.map((p,i)=>({p,i})).filter(x=>visible(x.p));
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  list.sort((a,b)=>sort==='freedom'?freeMonths(b.p)-freeMonths(a.p):sort==='name'?a.p.name.localeCompare(b.p.name):a.p.costMid-b.p.costMid);
  $('#hint').textContent=t('placesCount',{n:list.length});
- _gridList=list;_gridShown=Math.min(GRID_BATCH,list.length);
+ _gridList=list;_feedList=list;if(viewMode==='feed')renderFeed();
+ _gridShown=Math.min(GRID_BATCH,list.length);
  const grid=$('#grid');grid.setAttribute('aria-busy','false');
  grid.innerHTML=list.length?list.slice(0,_gridShown).map(cardHtml).join('')+(_gridShown<list.length?'<div class="grid-sentinel" id="gridSentinel"></div>':'')
   :'<div class="empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
@@ -499,8 +570,9 @@ function renderSheet(){const p=cur;let body='';
   '<p class="meta">'+G.S.collection.slice(-12).join('、')+'</p>';}
  else{const g=p.guide||{};body=(S.state.lang!=='zh-CN'?'<p class="lang-note">'+dt('contentZh')+'</p>':'')+'<div class="kv">'+[[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]]
   .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>';}
- $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+'<button class="close" onclick="closeSheet()">✕</button>'+liveCapsule(PLACES.indexOf(p),'hero-live')+
+ $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+'<button class="close" onclick="closeSheet()">✕</button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
+  '<div class="sheet-actions">'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+'</div>'+
   galleryHtml(p)+'<div class="tabs">'+[['live','🗺️ '+at('treasureMap')],['agents','🤖 '+t('agents')],['deep',t('deep')],['intel',t('intel')],['goals',t('checklist')],['guide',t('guide')]]
   .map(([k,t])=>'<button class="'+(tab===k?'on':'')+'" onclick="switchTab(\''+k+'\')">'+t+'</button>').join('')+'</div>'+
   '<div class="body">'+body+'</div>';
@@ -594,6 +666,38 @@ function renderDeep(p){const G=AtlasGame;if(!p.deep)return '<p>深挖资料整�
 
 
 
+// ===== Comments: giscus (open source, GitHub Discussions), one thread per place =====
+// Setup: Discussions enabled on the repo; the owner still has to install the
+// giscus GitHub App for this repo once (https://github.com/apps/giscus).
+// Until then the drawer says so plainly instead of pretending to work.
+const GISCUS={repo:'MySetsuna/low-cost-living-atlas',repoId:'R_kgDOWiOl_g',
+ category:'General',categoryId:'DIC_kwDOWiOl_s4DOZj9'};
+let _commentTimer=null;
+function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p=PLACES[i];if(!p)return;
+ const name=D.displayName(p,S.state.lang);
+ const term='place-'+String(p.nameEn||p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const gLang=['zh-CN','en','es','fr','de','pt','ja','ko','ru','ar','hi','th','vi','id'].includes(S.state.lang)?S.state.lang:'en';
+ $('#commentSheet').innerHTML='<div class="comment-head"><h3>'+dt('comments')+' · '+name+'</h3>'+
+  '<button onclick="closeComments()" aria-label="'+dt('closeTx')+'">✕</button></div>'+
+  '<p class="giscus-note">'+dt('commentsNote')+'<br><span id="giscusStatus"></span>'+
+  '<a href="https://github.com/'+GISCUS.repo+'/discussions" target="_blank" rel="noopener">GitHub Discussions</a></p>'+
+  '<div id="giscusZone"></div>';
+ $('#commentOverlay').style.display='block';
+ const sc=document.createElement('script');
+ sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
+ const attrs={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,
+  'data-category-id':GISCUS.categoryId,'data-mapping':'specific','data-term':term,'data-strict':'1',
+  'data-reactions-enabled':'1','data-emit-metadata':'0','data-input-position':'top',
+  'data-theme':'preferred_color_scheme','data-lang':gLang,'data-loading':'lazy'};
+ Object.entries(attrs).forEach(([k,v])=>sc.setAttribute(k,v));
+ $('#giscusZone').appendChild(sc);
+ clearTimeout(_commentTimer);
+ _commentTimer=setTimeout(()=>{const z=$('#giscusZone'),st=$('#giscusStatus');
+  if(z&&st&&!z.querySelector('iframe'))st.textContent=dt('commentsSetup')+' ';},9000);}
+function closeComments(){$('#commentOverlay').style.display='none';clearTimeout(_commentTimer);
+ const z=$('#giscusZone');if(z)z.innerHTML='';}
+$('#commentOverlay').addEventListener('click',e=>{if(e.target.id==='commentOverlay')closeComments();});
+
 // ===== Agent dock: collapsed / expanded / fullscreen =====
 let dockState='collapsed';
 function setDock(state){dockState=state;const tg=$('#dockToggle');if(tg)tg.setAttribute('aria-expanded',state!=='collapsed');const d=$('#agentDock');
@@ -607,7 +711,18 @@ function setDock(state){dockState=state;const tg=$('#dockToggle');if(tg)tg.setAt
  if(state!=='collapsed'){const p=$('#dockPanel');p.scrollTop=p.scrollHeight;}}
 function toggleDock(){setDock(dockState==='collapsed'?'expanded':'collapsed');}
 function toggleFull(){setDock(dockState==='full'?'expanded':'full');}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#overlay').style.display==='block')closeSheet();else if(dockState!=='collapsed')setDock('collapsed');});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if($('#commentOverlay').style.display==='block')closeComments();
+  else if($('#overlay').style.display==='block')closeSheet();
+  else if(dockState!=='collapsed')setDock('collapsed');return;}
+ if(viewMode!=='feed'||$('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
+ const tag=(e.target&&e.target.tagName)||'';
+ if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='PageDown'||e.key==='PageUp'){
+  e.preventDefault();const feed=$('#feed');const h=feed.clientHeight;
+  const curIdx=Math.round(feed.scrollTop/h);
+  const next=Math.max(0,Math.min(_feedList.length-1,curIdx+((e.key==='ArrowDown'||e.key==='PageDown')?1:-1)));
+  feed.scrollTo({top:next*h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
 
 // ===== Agent entry: chat + recommendation + life simulation =====
 let sim=null,simLive=null,lastIntent=null;
@@ -708,7 +823,7 @@ function applyI18n(){const lang=S.state.lang;
  $('#sysTitle').textContent=at('sysTitle');$('#sysPrompt').textContent=at('sysBody');
  $('#keyNote').textContent=at('keyNote');$('#saveKeyBtn').textContent=at('saveKey');
  renderDockChips();
- const vl=$('#vtListTx'),vm=$('#vtMapTx');if(vl)vl.textContent=dt('listView');if(vm)vm.textContent=dt('mapView');
+ const vf=$('#vtFeedTx'),vl=$('#vtListTx'),vm=$('#vtMapTx');if(vf)vf.textContent=dt('feedView');if(vl)vl.textContent=dt('listView');if(vm)vm.textContent=dt('mapView');
  setDock(dockState);}
 function syncSettingsUI(){$('#savings').value=Math.round(S.savingsIn()*100)/100;
  $('#currencySel').value=S.state.currency;$('#langSel').value=S.state.lang;
@@ -723,10 +838,23 @@ function initSettings(){
  $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid();renderMarkers();});
  $('#sortSel').addEventListener('change',renderGrid);
 }
-window.setView=function(v){document.body.className='view-'+v+(document.body.classList.contains('chips-hidden')?' chips-hidden':'');
- document.getElementById('vtList').classList.toggle('on',v==='list');document.getElementById('vtMap').classList.toggle('on',v==='map');
- if(v==='map'&&booted)initWorld();else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
-document.body.className='view-list';
+window.setView=function(v){viewMode=v;
+ document.body.className='view-'+v+(document.body.classList.contains('chips-hidden')?' chips-hidden':'');
+ [['vtFeed','feed'],['vtList','list'],['vtMap','map']].forEach(([id,m])=>{
+  const b=document.getElementById(id);if(b){b.classList.toggle('on',v===m);b.setAttribute('aria-pressed',v===m);}});
+ try{localStorage.setItem('atlas-view',v);}catch(e){}
+ const tb=document.querySelector('.toolbar');
+ if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
+ if(v==='map'&&booted)initWorld();
+ else if(v==='feed'&&booted)renderGrid();
+ else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
+// default: remembered choice, else feed on mobile / cards on desktop
+let initialView='list';
+try{const saved=localStorage.getItem('atlas-view');
+ initialView=['feed','list','map'].includes(saved)?saved
+  :(matchMedia('(max-width: 760px)').matches?'feed':'list');}catch(e){}
+viewMode=initialView;document.body.className='view-'+initialView;
+addEventListener('resize',()=>{const tb=document.querySelector('.toolbar');if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');});
 try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('chips-hidden');}catch(e){}
 (async function boot(){
  try{
@@ -735,8 +863,7 @@ try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('ch
   await Promise.all([ensureLang(S.state.lang),loadScript('places-index.js')]);
   PLACES=window.PLACES||[];
   booted=true;
-  initSettings();applyI18n();syncSettingsUI();renderTags();renderGrid();
-  if(document.body.classList.contains('view-map'))initWorld();
+  initSettings();applyI18n();syncSettingsUI();renderTags();renderGrid();setView(initialView);
   S.loadRates().then(()=>{syncSettingsUI();renderGrid();renderMarkers();});
   // idle-prefetch the agent bundle so the first Agent tap feels instant;
   // skipped on data-saver / slow connections, never blocks first paint

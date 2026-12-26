@@ -66,3 +66,13 @@ Static site, no build step at runtime, no server. First paint loads only the HTM
 skeleton + settings + current language + lightweight place index; full data,
 photos, sources, Leaflet and the Agent bundle load on demand. Deployable to
 GitHub Pages as-is (relative paths only, `.nojekyll` included).
+
+## Comments (giscus)
+
+Per-place comments use the open-source [giscus](https://giscus.app) widget backed by
+GitHub Discussions (one thread per place, `data-mapping="specific"`, term `place-<slug>`).
+Discussions are enabled on this repo and the giscus config (repo/category IDs) is wired in
+`index.html`. One manual step remains for the repo owner: install the giscus GitHub App
+(https://github.com/apps/giscus) and grant it access to this repository. Until then the
+comment drawer states plainly that comments are not enabled yet. Commenters need a GitHub
+account; the widget lazy-loads only when a drawer is opened.
