@@ -1,4 +1,4 @@
-// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia, fetched 2026-12-26. Key = PLACES[].nameEn. Each: {url(800px thumb),page(file page),title,license,artist}. Empty array = no usable free photo found yet (AIGC fallback by mainline, must be labelled).
+// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia, fetched 2026-12-26. Key = PLACES[].nameEn. Each: {url(800px thumb),page(file page),title,license,artist}. Empty array = no usable free photo found yet (AIGC fallback by mainline, must be labelled). Order: real life/nature/street photos first, landmarks next, institutions/old photos later, maps/diagrams/logos/satellite last (mediaRank, v20261226q).
 window.AtlasPhotos={
  "Pushkar": [
   {
@@ -23,18 +23,18 @@ window.AtlasPhotos={
    "artist": ""
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Pushkar.jpg/960px-Pushkar.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Pushkar.jpg",
-   "title": "Pushkar",
-   "license": "CC BY-SA 3.0",
-   "artist": "Bernard Gagnon"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Pushkar_Gurdwara%2C_Sikh_temple%2C_Rajasthan.jpg/960px-Pushkar_Gurdwara%2C_Sikh_temple%2C_Rajasthan.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Pushkar_Gurdwara,_Sikh_temple,_Rajasthan.jpg",
    "title": "Pushkar Gurdwara, Sikh temple, Rajasthan",
    "license": "CC BY 2.0",
    "artist": "Tracy Hunter from Spokane, USA"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Pushkar.jpg/960px-Pushkar.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pushkar.jpg",
+   "title": "Pushkar",
+   "license": "CC BY-SA 3.0",
+   "artist": "Bernard Gagnon"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Pushkar_watering_hole.jpg",
@@ -46,18 +46,18 @@ window.AtlasPhotos={
  ],
  "Varanasi": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/20160628_021143293_iOS.jpg/960px-20160628_021143293_iOS.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:20160628_021143293_iOS.jpg",
-   "title": "20160628 021143293 iOS",
-   "license": "CC BY-SA 4.0",
-   "artist": "Unstable.atom"
-  },
-  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Alamgir_Mosque_by_the_Ganges_ghats%2C_Varanasi.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Alamgir_Mosque_by_the_Ganges_ghats,_Varanasi.jpg",
    "title": "Alamgir Mosque by the Ganges ghats, Varanasi",
    "license": "CC BY 2.0",
    "artist": "Man"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/20160628_021143293_iOS.jpg/960px-20160628_021143293_iOS.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20160628_021143293_iOS.jpg",
+   "title": "20160628 021143293 iOS",
+   "license": "CC BY-SA 4.0",
+   "artist": "Unstable.atom"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/BHU_Main_Gate%2C_Banaras_Hindu_University_enhanced.jpg",
@@ -90,6 +90,20 @@ window.AtlasPhotos={
  ],
  "Meizhou": [
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Meijiang_River_Night_Scene.jpg/960px-Meijiang_River_Night_Scene.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Meijiang_River_Night_Scene.jpg",
+   "title": "Meijiang River Night Scene",
+   "license": "CC BY 2.0",
+   "artist": "Anthony Hartman from Meizhou, China"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Meizhou_New_Century_Square.jpg/960px-Meizhou_New_Century_Square.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Meizhou_New_Century_Square.jpg",
+   "title": "Meizhou New Century Square",
+   "license": "CC BY 2.0",
+   "artist": "Anthony Hartman from Meizhou, China"
+  },
+  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Citrus_maxima0.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Citrus_maxima0.jpg",
    "title": "Citrus maxima0",
@@ -111,20 +125,6 @@ window.AtlasPhotos={
    "artist": "Ngchikit"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Meijiang_River_Night_Scene.jpg/960px-Meijiang_River_Night_Scene.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Meijiang_River_Night_Scene.jpg",
-   "title": "Meijiang River Night Scene",
-   "license": "CC BY 2.0",
-   "artist": "Anthony Hartman from Meizhou, China"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Meizhou_New_Century_Square.jpg/960px-Meizhou_New_Century_Square.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Meizhou_New_Century_Square.jpg",
-   "title": "Meizhou New Century Square",
-   "license": "CC BY 2.0",
-   "artist": "Anthony Hartman from Meizhou, China"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Meizhou_Xuegong_2013.10.02_12-06-13.jpg/960px-Meizhou_Xuegong_2013.10.02_12-06-13.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Meizhou_Xuegong_2013.10.02_12-06-13.jpg",
    "title": "Meizhou Xuegong 2013.10.02 12-06-13",
@@ -133,13 +133,6 @@ window.AtlasPhotos={
   }
  ],
  "Mile, Yunnan": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg/960px-%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg",
-   "title": "弥勒市人民政府01",
-   "license": "CC BY-SA 4.0",
-   "artist": "瑞丽江的河水"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%E5%BC%A5%E5%8B%92%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF01.jpg/960px-%E5%BC%A5%E5%8B%92%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF01.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E5%BC%A5%E5%8B%92%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF01.jpg",
@@ -162,6 +155,13 @@ window.AtlasPhotos={
    "artist": "瑞丽江的河水"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/DJI-Huquan_Water_Town%2C_Mile_City_2026.jpg/960px-DJI-Huquan_Water_Town%2C_Mile_City_2026.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:DJI-Huquan_Water_Town,_Mile_City_2026.jpg",
+   "title": "DJI-Huquan Water Town, Mile City 2026",
+   "license": "CC BY 4.0",
+   "artist": "User:CatOnMars"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/DJI-Honghe_Water_Town-Qian_Wang_Men.jpg/960px-DJI-Honghe_Water_Town-Qian_Wang_Men.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:DJI-Honghe_Water_Town-Qian_Wang_Men.jpg",
    "title": "DJI-Honghe Water Town-Qian Wang Men",
@@ -169,11 +169,11 @@ window.AtlasPhotos={
    "artist": "User:CatOnMars"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/DJI-Huquan_Water_Town%2C_Mile_City_2026.jpg/960px-DJI-Huquan_Water_Town%2C_Mile_City_2026.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:DJI-Huquan_Water_Town,_Mile_City_2026.jpg",
-   "title": "DJI-Huquan Water Town, Mile City 2026",
-   "license": "CC BY 4.0",
-   "artist": "User:CatOnMars"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg/960px-%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%BC%A5%E5%8B%92%E5%B8%82%E4%BA%BA%E6%B0%91%E6%94%BF%E5%BA%9C01.jpg",
+   "title": "弥勒市人民政府01",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
   }
  ],
  "Shaoguan": [
@@ -185,13 +185,6 @@ window.AtlasPhotos={
    "artist": "xiquinhosilva"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gdgv01.JPG/960px-Gdgv01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Gdgv01.JPG",
-   "title": "Gdgv01",
-   "license": "CC BY-SA 3.0",
-   "artist": "me ( [1] )"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nanhua_Temple_gate.JPG/960px-Nanhua_Temple_gate.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Nanhua_Temple_gate.JPG",
    "title": "Nanhua Temple gate",
@@ -199,11 +192,11 @@ window.AtlasPhotos={
    "artist": "CenkX"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg/960px-Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg",
-   "title": "Renhua Sixi Si Ta 2013.12.08 16-39-30",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gdgv01.JPG/960px-Gdgv01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Gdgv01.JPG",
+   "title": "Gdgv01",
    "license": "CC BY-SA 3.0",
-   "artist": "Zhangzhugang"
+   "artist": "me ( [1] )"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Shaoguan_2019-06-23.jpg/960px-Shaoguan_2019-06-23.jpg",
@@ -218,29 +211,22 @@ window.AtlasPhotos={
    "title": "Shaoguanzhongxindao",
    "license": "CC BY-SA 3.0",
    "artist": "Cnwenquan"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg/960px-Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Renhua_Sixi_Si_Ta_2013.12.08_16-39-30.jpg",
+   "title": "Renhua Sixi Si Ta 2013.12.08 16-39-30",
+   "license": "CC BY-SA 3.0",
+   "artist": "Zhangzhugang"
   }
  ],
  "Heyuan": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/HY_name.png",
-   "page": "https://commons.wikimedia.org/wiki/File:HY_name.png",
-   "title": "HY name",
-   "license": "CC BY-SA 4.0",
-   "artist": "Jesse"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg/960px-Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg",
-   "title": "Heyuan Guifeng Ta 2015.11.12 12-28-46",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zhangzhugang"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Txu-oclc-10552568-nf50-1.jpg/960px-Txu-oclc-10552568-nf50-1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf50-1.jpg",
-   "title": "Txu-oclc-10552568-nf50-1",
-   "license": "Public domain",
-   "artist": "Army Map Service (LU), Corps of Engineers"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dongjiang_River01.JPG/960px-Dongjiang_River01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Dongjiang_River01.JPG",
+   "title": "Dongjiang River01",
+   "license": "CC BY-SA 3.0",
+   "artist": "Boris1601050607"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Yuancheng01.jpg/960px-Yuancheng01.jpg",
@@ -250,28 +236,35 @@ window.AtlasPhotos={
    "artist": "Boris1601050607"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Dongjiang_River01.JPG/960px-Dongjiang_River01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Dongjiang_River01.JPG",
-   "title": "Dongjiang River01",
-   "license": "CC BY-SA 3.0",
-   "artist": "Boris1601050607"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Dongjiang_residential_quarters01.JPG/960px-Dongjiang_residential_quarters01.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Dongjiang_residential_quarters01.JPG",
    "title": "Dongjiang residential quarters01",
    "license": "CC BY-SA 3.0",
    "artist": "Boris1601050607"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg/960px-Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heyuan_Guifeng_Ta_2015.11.12_12-28-46.jpg",
+   "title": "Heyuan Guifeng Ta 2015.11.12 12-28-46",
+   "license": "CC BY-SA 4.0",
+   "artist": "Zhangzhugang"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/HY_name.png",
+   "page": "https://commons.wikimedia.org/wiki/File:HY_name.png",
+   "title": "HY name",
+   "license": "CC BY-SA 4.0",
+   "artist": "Jesse"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Txu-oclc-10552568-nf50-1.jpg/960px-Txu-oclc-10552568-nf50-1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf50-1.jpg",
+   "title": "Txu-oclc-10552568-nf50-1",
+   "license": "Public domain",
+   "artist": "Army Map Service (LU), Corps of Engineers"
   }
  ],
  "Panzhihua, Sichuan": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Baguanhe_near_Hemenkou.jpg/960px-Baguanhe_near_Hemenkou.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Baguanhe_near_Hemenkou.jpg",
-   "title": "Baguanhe near Hemenkou",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zhangzj cet"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Bingcaogang_Bridge_-_view_from_Panzhihua_Park.jpg/960px-Bingcaogang_Bridge_-_view_from_Panzhihua_Park.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Bingcaogang_Bridge_-_view_from_Panzhihua_Park.jpg",
@@ -287,6 +280,20 @@ window.AtlasPhotos={
    "artist": "N509FZ"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg/960px-%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg",
+   "title": "东区 在炳草岗大桥旁看市中心",
+   "license": "CC BY-SA 4.0",
+   "artist": "Liuxingy"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Baguanhe_near_Hemenkou.jpg/960px-Baguanhe_near_Hemenkou.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baguanhe_near_Hemenkou.jpg",
+   "title": "Baguanhe near Hemenkou",
+   "license": "CC BY-SA 4.0",
+   "artist": "Zhangzj cet"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/The_Main_Plant_Area_of_Panzhihua_Iron_and_Steel_Company.jpg/960px-The_Main_Plant_Area_of_Panzhihua_Iron_and_Steel_Company.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:The_Main_Plant_Area_of_Panzhihua_Iron_and_Steel_Company.jpg",
    "title": "The Main Plant Area of Panzhihua Iron and Steel Company",
@@ -299,43 +306,15 @@ window.AtlasPhotos={
    "title": "The Third Line Construction Museum of China in Panzhihua (20231001134440)",
    "license": "CC BY-SA 4.0",
    "artist": "N509FZ"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg/960px-%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E5%8C%BA_%E5%9C%A8%E7%82%B3%E8%8D%89%E5%B2%97%E5%A4%A7%E6%A1%A5%E6%97%81%E7%9C%8B%E5%B8%82%E4%B8%AD%E5%BF%83.jpg",
-   "title": "东区 在炳草岗大桥旁看市中心",
-   "license": "CC BY-SA 4.0",
-   "artist": "Liuxingy"
   }
  ],
  "Danzhou": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Entrance_of_Dongpo_Academy%2C_Danzhou_%2820230327163531%29.jpg/960px-Entrance_of_Dongpo_Academy%2C_Danzhou_%2820230327163531%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Dongpo_Academy,_Danzhou_(20230327163531).jpg",
-   "title": "Entrance of Dongpo Academy, Danzhou (20230327163531)",
-   "license": "CC BY-SA 4.0",
-   "artist": "N509FZ"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Location_of_Danzhou_within_Hainan_%28China%29.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Danzhou_within_Hainan_(China).png",
-   "title": "Location of Danzhou within Hainan (China)",
-   "license": "CC BY 3.0",
-   "artist": "Croquant"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Nandu_River_-_Hainan_01.jpg/960px-Nandu_River_-_Hainan_01.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Nandu_River_-_Hainan_01.jpg",
    "title": "Nandu River - Hainan 01",
    "license": "Public domain",
    "artist": "Anna Frodesiak"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ShihuaCave17.jpg/960px-ShihuaCave17.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:ShihuaCave17.jpg",
-   "title": "ShihuaCave17",
-   "license": "CC BY-SA 4.0",
-   "artist": "STW932"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E6%B4%8B%E6%B5%A6%E5%8F%A4%E7%9B%90%E7%94%B0%E6%99%AF%E8%A7%82%EF%BC%88%E8%A5%BF%E5%90%91%EF%BC%89_-_panoramio_%283%29.jpg/960px-%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E6%B4%8B%E6%B5%A6%E5%8F%A4%E7%9B%90%E7%94%B0%E6%99%AF%E8%A7%82%EF%BC%88%E8%A5%BF%E5%90%91%EF%BC%89_-_panoramio_%283%29.jpg",
@@ -350,22 +329,50 @@ window.AtlasPhotos={
    "title": "海南国际旅游岛——洋浦大桥上俯视洋浦港码头（西北向） - panoramio (1)",
    "license": "CC BY 3.0",
    "artist": "川号子"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Entrance_of_Dongpo_Academy%2C_Danzhou_%2820230327163531%29.jpg/960px-Entrance_of_Dongpo_Academy%2C_Danzhou_%2820230327163531%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Entrance_of_Dongpo_Academy,_Danzhou_(20230327163531).jpg",
+   "title": "Entrance of Dongpo Academy, Danzhou (20230327163531)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/ShihuaCave17.jpg/960px-ShihuaCave17.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ShihuaCave17.jpg",
+   "title": "ShihuaCave17",
+   "license": "CC BY-SA 4.0",
+   "artist": "STW932"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Location_of_Danzhou_within_Hainan_%28China%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Danzhou_within_Hainan_(China).png",
+   "title": "Location of Danzhou within Hainan (China)",
+   "license": "CC BY 3.0",
+   "artist": "Croquant"
   }
  ],
  "Tunchang County": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Location_of_Tunchang_within_Hainan_%28China%29.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Tunchang_within_Hainan_(China).png",
-   "title": "Location of Tunchang within Hainan (China)",
-   "license": "CC BY 3.0",
-   "artist": "Croquant"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E6%96%B0%E5%8C%BA%E6%99%AF%E8%A7%82%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg/960px-%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E6%96%B0%E5%8C%BA%E6%99%AF%E8%A7%82%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E6%96%B0%E5%8C%BA%E6%99%AF%E8%A7%82%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg",
    "title": "海南国际旅游岛——屯昌新区景观（东向） - panoramio",
    "license": "CC BY 3.0",
    "artist": "川号子"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Xiren_Temple.jpg/960px-Xiren_Temple.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xiren_Temple.jpg",
+   "title": "Xiren Temple",
+   "license": "CC BY-SA 4.0",
+   "artist": "STW932"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Location_of_Tunchang_within_Hainan_%28China%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Tunchang_within_Hainan_(China).png",
+   "title": "Location of Tunchang within Hainan (China)",
+   "license": "CC BY 3.0",
+   "artist": "Croquant"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/ISS053-E-267741_-_View_of_Earth.jpg/960px-ISS053-E-267741_-_View_of_Earth.jpg",
@@ -382,13 +389,6 @@ window.AtlasPhotos={
    "artist": "Earth Science and Remote Sensing Unit , Lyndon B. Johnson Space Center"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Xiren_Temple.jpg/960px-Xiren_Temple.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Xiren_Temple.jpg",
-   "title": "Xiren Temple",
-   "license": "CC BY-SA 4.0",
-   "artist": "STW932"
-  },
-  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Hainan_subdivisions_-_Tunchang_County.png",
    "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Tunchang_County.png",
    "title": "Hainan subdivisions - Tunchang County",
@@ -398,11 +398,18 @@ window.AtlasPhotos={
  ],
  "Maoming": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/MM_name.png",
-   "page": "https://commons.wikimedia.org/wiki/File:MM_name.png",
-   "title": "MM name",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg/960px-%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg",
+   "title": "茂名市摩天轮",
    "license": "CC BY-SA 4.0",
-   "artist": "Jesse"
+   "artist": "WU Zhitong"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg/960px-%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg",
+   "title": "茂名市露天矿生态公园",
+   "license": "CC BY-SA 4.0",
+   "artist": "WU Zhitong"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%E6%99%8F%E9%95%9C%E5%B2%AD.jpg/960px-%E6%99%8F%E9%95%9C%E5%B2%AD.jpg",
@@ -426,21 +433,21 @@ window.AtlasPhotos={
    "artist": "WU Zhitong"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg/960px-%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E8%8C%82%E5%90%8D%E5%B8%82%E6%91%A9%E5%A4%A9%E8%BD%AE.jpg",
-   "title": "茂名市摩天轮",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/MM_name.png",
+   "page": "https://commons.wikimedia.org/wiki/File:MM_name.png",
+   "title": "MM name",
    "license": "CC BY-SA 4.0",
-   "artist": "WU Zhitong"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg/960px-%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E8%8C%82%E5%90%8D%E5%B8%82%E9%9C%B2%E5%A4%A9%E7%9F%BF%E7%94%9F%E6%80%81%E5%85%AC%E5%9B%AD.jpg",
-   "title": "茂名市露天矿生态公园",
-   "license": "CC BY-SA 4.0",
-   "artist": "WU Zhitong"
+   "artist": "Jesse"
   }
  ],
  "Yunfu": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg/960px-%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg",
+   "title": "天露山越野穿越20160326 - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "Qiu Mao"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Luoding_Xuegong_2013.11.17_16-18-23.jpg/960px-Luoding_Xuegong_2013.11.17_16-18-23.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Luoding_Xuegong_2013.11.17_16-18-23.jpg",
@@ -454,13 +461,6 @@ window.AtlasPhotos={
    "title": "Yunfu in 2013.",
    "license": "CC BY-SA 3.0",
    "artist": "PanShiBo"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg/960px-%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E9%9C%B2%E5%B1%B1%E8%B6%8A%E9%87%8E%E7%A9%BF%E8%B6%8A20160326_-_panoramio.jpg",
-   "title": "天露山越野穿越20160326 - panoramio",
-   "license": "CC BY 3.0",
-   "artist": "Qiu Mao"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Yunan_Dawan_2013.11.17_15-01-12.jpg/960px-Yunan_Dawan_2013.11.17_15-01-12.jpg",
@@ -485,13 +485,6 @@ window.AtlasPhotos={
   }
  ],
  "Rishikesh": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/13_Manzil_Temple_Rishikesh_2021.jpg/960px-13_Manzil_Temple_Rishikesh_2021.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:13_Manzil_Temple_Rishikesh_2021.jpg",
-   "title": "13 Manzil Temple Rishikesh 2021",
-   "license": "CC BY-SA 4.0",
-   "artist": "VikramSingh Valera"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Aarti_at_Triveni_Ghat_Rishikesh.jpg/960px-Aarti_at_Triveni_Ghat_Rishikesh.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Aarti_at_Triveni_Ghat_Rishikesh.jpg",
@@ -526,6 +519,13 @@ window.AtlasPhotos={
    "title": "Ghats by the River Ganga, Rishikesh",
    "license": "CC BY 2.0",
    "artist": ""
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/13_Manzil_Temple_Rishikesh_2021.jpg/960px-13_Manzil_Temple_Rishikesh_2021.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:13_Manzil_Temple_Rishikesh_2021.jpg",
+   "title": "13 Manzil Temple Rishikesh 2021",
+   "license": "CC BY-SA 4.0",
+   "artist": "VikramSingh Valera"
   }
  ],
  "Lumbini": [
@@ -574,18 +574,11 @@ window.AtlasPhotos={
  ],
  "Qionghai": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/HN_QH_Qionghai_County_police_station.jpg/960px-HN_QH_Qionghai_County_police_station.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:HN_QH_Qionghai_County_police_station.jpg",
-   "title": "HN QH Qionghai County police station",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/HN_QH_Yacht_Wharf_2_Boao_Jade_Belt_beach.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HN_QH_Yacht_Wharf_2_Boao_Jade_Belt_beach.jpg",
+   "title": "HN QH Yacht Wharf 2 Boao Jade Belt beach",
    "license": "Public domain",
    "artist": "No machine-readable author provided. HNPIX~commonswiki assumed (based on copyrig"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Hainan_subdivisions_-_Qionghai.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Qionghai.png",
-   "title": "Hainan subdivisions - Qionghai",
-   "license": "CC0",
-   "artist": "User:Maggern"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Qionghai_03.jpg/960px-Qionghai_03.jpg",
@@ -602,6 +595,13 @@ window.AtlasPhotos={
    "artist": "Anna Frodesiak"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/HN_QH_Qionghai_County_police_station.jpg/960px-HN_QH_Qionghai_County_police_station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HN_QH_Qionghai_County_police_station.jpg",
+   "title": "HN QH Qionghai County police station",
+   "license": "Public domain",
+   "artist": "No machine-readable author provided. HNPIX~commonswiki assumed (based on copyrig"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Government_building_in_Qionghai_-_01.JPG/960px-Government_building_in_Qionghai_-_01.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Government_building_in_Qionghai_-_01.JPG",
    "title": "Government building in Qionghai - 01",
@@ -609,21 +609,14 @@ window.AtlasPhotos={
    "artist": "Anna Frodesiak"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/HN_QH_Yacht_Wharf_2_Boao_Jade_Belt_beach.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:HN_QH_Yacht_Wharf_2_Boao_Jade_Belt_beach.jpg",
-   "title": "HN QH Yacht Wharf 2 Boao Jade Belt beach",
-   "license": "Public domain",
-   "artist": "No machine-readable author provided. HNPIX~commonswiki assumed (based on copyrig"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Hainan_subdivisions_-_Qionghai.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Qionghai.png",
+   "title": "Hainan subdivisions - Qionghai",
+   "license": "CC0",
+   "artist": "User:Maggern"
   }
  ],
  "Jieyang": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/JY_name.png",
-   "page": "https://commons.wikimedia.org/wiki/File:JY_name.png",
-   "title": "JY name",
-   "license": "CC BY-SA 4.0",
-   "artist": "Jesse"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%E6%A6%95%E6%B1%9F%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89.jpg/960px-%E6%A6%95%E6%B1%9F%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E6%A6%95%E6%B1%9F%E9%9F%B3%E4%B9%90%E5%96%B7%E6%B3%89.jpg",
@@ -639,13 +632,6 @@ window.AtlasPhotos={
    "artist": "Thyj"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Jieyang_Railway_Station_2013.10.27_16-12-52.jpg/960px-Jieyang_Railway_Station_2013.10.27_16-12-52.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Jieyang_Railway_Station_2013.10.27_16-12-52.jpg",
-   "title": "Jieyang Railway Station 2013.10.27 16-12-52",
-   "license": "CC BY-SA 3.0",
-   "artist": "Zhangzhugang"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Jieyang_Tower.jpg/960px-Jieyang_Tower.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Jieyang_Tower.jpg",
    "title": "Jieyang Tower",
@@ -658,29 +644,36 @@ window.AtlasPhotos={
    "title": "Jieyang Xuegong 2013.10.27 14-50-10",
    "license": "CC BY-SA 4.0",
    "artist": "Zhangzhugang"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Jieyang_Railway_Station_2013.10.27_16-12-52.jpg/960px-Jieyang_Railway_Station_2013.10.27_16-12-52.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jieyang_Railway_Station_2013.10.27_16-12-52.jpg",
+   "title": "Jieyang Railway Station 2013.10.27 16-12-52",
+   "license": "CC BY-SA 3.0",
+   "artist": "Zhangzhugang"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/JY_name.png",
+   "page": "https://commons.wikimedia.org/wiki/File:JY_name.png",
+   "title": "JY name",
+   "license": "CC BY-SA 4.0",
+   "artist": "Jesse"
   }
  ],
  "Yangjiang": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg/960px-Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg",
+   "title": "Yangjiang City Dongping Town Coastline October 2nd 2025",
+   "license": "CC BY-SA 4.0",
+   "artist": "GVZpedia"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Aerial_View%2C_A_part_of_Hailing_Island%2C_Yangjiang_City.jpg/960px-Aerial_View%2C_A_part_of_Hailing_Island%2C_Yangjiang_City.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Aerial_View,_A_part_of_Hailing_Island,_Yangjiang_City.jpg",
    "title": "Aerial View, A part of Hailing Island, Yangjiang City",
    "license": "CC BY-SA 4.0",
    "artist": "YikyuenG"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Txu-oclc-10552568-nf49-11.jpg/960px-Txu-oclc-10552568-nf49-11.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf49-11.jpg",
-   "title": "Txu-oclc-10552568-nf49-11",
-   "license": "Public domain",
-   "artist": "Army Map Service (LU), Corps of Engineers 1954"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/YJ_name.png",
-   "page": "https://commons.wikimedia.org/wiki/File:YJ_name.png",
-   "title": "YJ name",
-   "license": "CC BY-SA 4.0",
-   "artist": "Jesse"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Guangdong_Province%2C_Yangjiang_City%2C_Sanshan_Island.jpg/960px-Guangdong_Province%2C_Yangjiang_City%2C_Sanshan_Island.jpg",
@@ -697,21 +690,21 @@ window.AtlasPhotos={
    "artist": "Jeffery Law"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg/960px-Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Yangjiang_City_Dongping_Town_Coastline_October_2nd_2025.jpg",
-   "title": "Yangjiang City Dongping Town Coastline October 2nd 2025",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Txu-oclc-10552568-nf49-11.jpg/960px-Txu-oclc-10552568-nf49-11.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf49-11.jpg",
+   "title": "Txu-oclc-10552568-nf49-11",
+   "license": "Public domain",
+   "artist": "Army Map Service (LU), Corps of Engineers 1954"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/YJ_name.png",
+   "page": "https://commons.wikimedia.org/wiki/File:YJ_name.png",
+   "title": "YJ name",
    "license": "CC BY-SA 4.0",
-   "artist": "GVZpedia"
+   "artist": "Jesse"
   }
  ],
  "Jingdezhen, Jiangxi": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg/960px-Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg",
-   "title": "Wine Jar with Carp among Water Weeds and Lotuses",
-   "license": "Public domain",
-   "artist": "Anonymous ( China ) Unknown author"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Dou_Fu_Nong.jpg/960px-Dou_Fu_Nong.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Dou_Fu_Nong.jpg",
@@ -727,6 +720,20 @@ window.AtlasPhotos={
    "artist": "Zhangzhugang"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg/960px-Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg",
+   "title": "Jingdezhenbei Railway Station 2018.01.01 14-45-10",
+   "license": "CC BY-SA 4.0",
+   "artist": "Zhangzhugang"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg/960px-Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chinese_-_Wine_Jar_with_Carp_among_Water_Weeds_and_Lotuses_-_Walters_491917_-_View_G.jpg",
+   "title": "Wine Jar with Carp among Water Weeds and Lotuses",
+   "license": "Public domain",
+   "artist": "Anonymous ( China ) Unknown author"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Jingdezhen_blue_and_white_plate_Yuan_period_mid_14th_century.jpg/960px-Jingdezhen_blue_and_white_plate_Yuan_period_mid_14th_century.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Jingdezhen_blue_and_white_plate_Yuan_period_mid_14th_century.jpg",
    "title": "Jingdezhen blue and white plate Yuan period mid 14th century",
@@ -739,13 +746,6 @@ window.AtlasPhotos={
    "title": "Jingdezhen soft paste porcelain flower holder Famille Rose 1736 1796 Qianlong period",
    "license": "CC BY-SA 3.0",
    "artist": "World Imaging"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg/960px-Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Jingdezhenbei_Railway_Station_2018.01.01_14-45-10.jpg",
-   "title": "Jingdezhenbei Railway Station 2018.01.01 14-45-10",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zhangzhugang"
   }
  ],
  "Xianfeng County, Enshi": [],
@@ -758,11 +758,18 @@ window.AtlasPhotos={
    "artist": "Zhangmoon618"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Hainan_subdivisions_-_Wenchang.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Wenchang.png",
-   "title": "Hainan subdivisions - Wenchang",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Wenchang_City_old_area_-_06.JPG/960px-Wenchang_City_old_area_-_06.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Wenchang_City_old_area_-_06.JPG",
+   "title": "Wenchang City old area - 06",
    "license": "CC0",
-   "artist": "User:Maggern"
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Wangcheng_Lou%2C_Wenchang_%2820230327123003%29.jpg/960px-Wangcheng_Lou%2C_Wenchang_%2820230327123003%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wangcheng_Lou,_Wenchang_(20230327123003).jpg",
+   "title": "Wangcheng Lou, Wenchang (20230327123003)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Wenchang_Chicken_1.JPG/960px-Wenchang_Chicken_1.JPG",
@@ -772,11 +779,11 @@ window.AtlasPhotos={
    "artist": "Anna Frodesiak"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Wenchang_City_old_area_-_06.JPG/960px-Wenchang_City_old_area_-_06.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Wenchang_City_old_area_-_06.JPG",
-   "title": "Wenchang City old area - 06",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Hainan_subdivisions_-_Wenchang.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Wenchang.png",
+   "title": "Hainan subdivisions - Wenchang",
    "license": "CC0",
-   "artist": "Anna Frodesiak"
+   "artist": "User:Maggern"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Location_of_Wenchang_within_Hainan_%28China%29.png",
@@ -784,44 +791,9 @@ window.AtlasPhotos={
    "title": "Location of Wenchang within Hainan (China)",
    "license": "CC BY 3.0",
    "artist": "Croquant"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Wangcheng_Lou%2C_Wenchang_%2820230327123003%29.jpg/960px-Wangcheng_Lou%2C_Wenchang_%2820230327123003%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Wangcheng_Lou,_Wenchang_(20230327123003).jpg",
-   "title": "Wangcheng Lou, Wenchang (20230327123003)",
-   "license": "CC BY-SA 4.0",
-   "artist": "N509FZ"
   }
  ],
  "Ding'an County": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Downtown_Dingcheng%2C_Ding%27an%2C_Hainan%2C_China_-_01.JPG/960px-Downtown_Dingcheng%2C_Ding%27an%2C_Hainan%2C_China_-_01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Downtown_Dingcheng,_Ding%27an,_Hainan,_China_-_01.JPG",
-   "title": "Downtown Dingcheng, Ding'an, Hainan, China - 01",
-   "license": "CC0",
-   "artist": "Anna Frodesiak"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Hainan_subdivisions_-_Ding%27an_County.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Ding%27an_County.png",
-   "title": "Hainan subdivisions - Ding'an County",
-   "license": "CC0",
-   "artist": "User:Maggern"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ding%27an_Middle_School_-_01.JPG/960px-Ding%27an_Middle_School_-_01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Ding%27an_Middle_School_-_01.JPG",
-   "title": "Ding'an Middle School - 01",
-   "license": "CC0",
-   "artist": "Anna Frodesiak"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/HainanSanya6.jpg/960px-HainanSanya6.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:HainanSanya6.jpg",
-   "title": "HainanSanya6",
-   "license": "CC BY-SA 4.0",
-   "artist": "Fanghong"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Nandu_River_viewed_from_Dingcheng%2C_Ding%27an_-_01.JPG/960px-Nandu_River_viewed_from_Dingcheng%2C_Ding%27an_-_01.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Nandu_River_viewed_from_Dingcheng,_Ding%27an_-_01.JPG",
@@ -835,30 +807,37 @@ window.AtlasPhotos={
    "title": "Shopping street in downtown Dingcheng, Ding'an, Hainan, China - 01",
    "license": "CC0",
    "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Downtown_Dingcheng%2C_Ding%27an%2C_Hainan%2C_China_-_01.JPG/960px-Downtown_Dingcheng%2C_Ding%27an%2C_Hainan%2C_China_-_01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Downtown_Dingcheng,_Ding%27an,_Hainan,_China_-_01.JPG",
+   "title": "Downtown Dingcheng, Ding'an, Hainan, China - 01",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/HainanSanya6.jpg/960px-HainanSanya6.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:HainanSanya6.jpg",
+   "title": "HainanSanya6",
+   "license": "CC BY-SA 4.0",
+   "artist": "Fanghong"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ding%27an_Middle_School_-_01.JPG/960px-Ding%27an_Middle_School_-_01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Ding%27an_Middle_School_-_01.JPG",
+   "title": "Ding'an Middle School - 01",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Hainan_subdivisions_-_Ding%27an_County.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Ding%27an_County.png",
+   "title": "Hainan subdivisions - Ding'an County",
+   "license": "CC0",
+   "artist": "User:Maggern"
   }
  ],
  "Xingyi, Guizhou": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Capture_of_Xingyi%2C_Yunnan.jpg/960px-Capture_of_Xingyi%2C_Yunnan.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Capture_of_Xingyi,_Yunnan.jpg",
-   "title": "Capture of Xingyi, Yunnan",
-   "license": "Public domain",
-   "artist": "Unknown author Unknown author"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/ChinaQianxinanXingyi.png/960px-ChinaQianxinanXingyi.png",
-   "page": "https://commons.wikimedia.org/wiki/File:ChinaQianxinanXingyi.png",
-   "title": "ChinaQianxinanXingyi",
-   "license": "CC BY-SA 4.0",
-   "artist": "Slb nsk"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Location_of_Qianxinan_Prefecture_within_Guizhou_%28China%29.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Qianxinan_Prefecture_within_Guizhou_(China).png",
-   "title": "Location of Qianxinan Prefecture within Guizhou (China)",
-   "license": "CC BY 3.0",
-   "artist": "Croquant"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Wan_Feng_Lin_River.jpg/960px-Wan_Feng_Lin_River.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Wan_Feng_Lin_River.jpg",
@@ -879,6 +858,27 @@ window.AtlasPhotos={
    "title": "兴义市-黔西南州公安局 - panoramio",
    "license": "CC BY-SA 3.0",
    "artist": "JtWang"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Capture_of_Xingyi%2C_Yunnan.jpg/960px-Capture_of_Xingyi%2C_Yunnan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Capture_of_Xingyi,_Yunnan.jpg",
+   "title": "Capture of Xingyi, Yunnan",
+   "license": "Public domain",
+   "artist": "Unknown author Unknown author"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/ChinaQianxinanXingyi.png/960px-ChinaQianxinanXingyi.png",
+   "page": "https://commons.wikimedia.org/wiki/File:ChinaQianxinanXingyi.png",
+   "title": "ChinaQianxinanXingyi",
+   "license": "CC BY-SA 4.0",
+   "artist": "Slb nsk"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Location_of_Qianxinan_Prefecture_within_Guizhou_%28China%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Qianxinan_Prefecture_within_Guizhou_(China).png",
+   "title": "Location of Qianxinan Prefecture within Guizhou (China)",
+   "license": "CC BY 3.0",
+   "artist": "Croquant"
   }
  ],
  "Shanwei": [
@@ -888,20 +888,6 @@ window.AtlasPhotos={
    "title": "Shan Wei 2018",
    "license": "CC BY-SA 4.0",
    "artist": "Qwer132477"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Shanwei_Railway_Station_2014.01.18_10-06-06.jpg/960px-Shanwei_Railway_Station_2014.01.18_10-06-06.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Shanwei_Railway_Station_2014.01.18_10-06-06.jpg",
-   "title": "Shanwei Railway Station 2014.01.18 10-06-06",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zhangzhugang"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Exterior%2C_Shanwei_Railway_Station_20240917.jpg/960px-Exterior%2C_Shanwei_Railway_Station_20240917.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Exterior,_Shanwei_Railway_Station_20240917.jpg",
-   "title": "Exterior, Shanwei Railway Station 20240917",
-   "license": "CC BY-SA 4.0",
-   "artist": "Tim Wu"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hong_Hai_Wan%2C_Shanwei%2C_Aug_2022.jpg/960px-Hong_Hai_Wan%2C_Shanwei%2C_Aug_2022.jpg",
@@ -923,6 +909,20 @@ window.AtlasPhotos={
    "title": "Shanwei 2018 11 part28",
    "license": "CC BY-SA 4.0",
    "artist": "Qwer132477"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Exterior%2C_Shanwei_Railway_Station_20240917.jpg/960px-Exterior%2C_Shanwei_Railway_Station_20240917.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Exterior,_Shanwei_Railway_Station_20240917.jpg",
+   "title": "Exterior, Shanwei Railway Station 20240917",
+   "license": "CC BY-SA 4.0",
+   "artist": "Tim Wu"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Shanwei_Railway_Station_2014.01.18_10-06-06.jpg/960px-Shanwei_Railway_Station_2014.01.18_10-06-06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shanwei_Railway_Station_2014.01.18_10-06-06.jpg",
+   "title": "Shanwei Railway Station 2014.01.18 10-06-06",
+   "license": "CC BY-SA 4.0",
+   "artist": "Zhangzhugang"
   }
  ],
  "Chengmai County": [
@@ -934,9 +934,9 @@ window.AtlasPhotos={
    "artist": "Anna Frodesiak"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Fish_farms_in_Chengmai_-_01.jpg/960px-Fish_farms_in_Chengmai_-_01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Fish_farms_in_Chengmai_-_01.jpg",
-   "title": "Fish farms in Chengmai - 01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jinjiang_Town_-_streetview.jpg/960px-Jinjiang_Town_-_streetview.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jinjiang_Town_-_streetview.jpg",
+   "title": "Jinjiang Town - streetview",
    "license": "CC0",
    "artist": "Anna Frodesiak"
   },
@@ -944,6 +944,13 @@ window.AtlasPhotos={
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Jinjiang_Town_-_rooftop_view.jpg/960px-Jinjiang_Town_-_rooftop_view.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Jinjiang_Town_-_rooftop_view.jpg",
    "title": "Jinjiang Town - rooftop view",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Fish_farms_in_Chengmai_-_01.jpg/960px-Fish_farms_in_Chengmai_-_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fish_farms_in_Chengmai_-_01.jpg",
+   "title": "Fish farms in Chengmai - 01",
    "license": "CC0",
    "artist": "Anna Frodesiak"
   },
@@ -960,36 +967,15 @@ window.AtlasPhotos={
    "title": "Hainan subdivisions - Chengmai County",
    "license": "CC0",
    "artist": "User:Maggern"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jinjiang_Town_-_streetview.jpg/960px-Jinjiang_Town_-_streetview.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Jinjiang_Town_-_streetview.jpg",
-   "title": "Jinjiang Town - streetview",
-   "license": "CC0",
-   "artist": "Anna Frodesiak"
   }
  ],
  "Dongfang, Hainan": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Hainan_subdivisions_-_Dongfang%2C_Hainan.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Dongfang,_Hainan.png",
-   "title": "Hainan subdivisions - Dongfang, Hainan",
-   "license": "CC0",
-   "artist": "User:Maggern"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/20131008%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E5%B8%82%E6%B5%B7%E5%A0%A4%E5%82%8D%E6%99%9A%E8%BF%9C%E7%9C%BA_-_panoramio.jpg/960px-20131008%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E5%B8%82%E6%B5%B7%E5%A0%A4%E5%82%8D%E6%99%9A%E8%BF%9C%E7%9C%BA_-_panoramio.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:20131008%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E5%B8%82%E6%B5%B7%E5%A0%A4%E5%82%8D%E6%99%9A%E8%BF%9C%E7%9C%BA_-_panoramio.jpg",
    "title": "20131008海南东方市海堤傍晚远眺 - panoramio",
    "license": "CC BY-SA 3.0",
    "artist": "fish4fish"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg/960px-%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg",
-   "title": "东方八所港 - panoramio",
-   "license": "CC BY 3.0",
-   "artist": "liuzusai刘祖赛"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80-2014%E6%98%A5%E8%8A%82%EF%BC%8C%E4%B8%89%E4%BA%9A%EF%BC%8C%E6%B5%B7%E5%8D%97%EF%BC%8C%E5%88%98%E7%A5%96%E8%B5%9B_-_panoramio.jpg/960px-%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80-2014%E6%98%A5%E8%8A%82%EF%BC%8C%E4%B8%89%E4%BA%9A%EF%BC%8C%E6%B5%B7%E5%8D%97%EF%BC%8C%E5%88%98%E7%A5%96%E8%B5%9B_-_panoramio.jpg",
@@ -999,11 +985,25 @@ window.AtlasPhotos={
    "artist": "liuzusai刘祖赛"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg/960px-%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%9C%E6%96%B9%E5%85%AB%E6%89%80%E6%B8%AF_-_panoramio.jpg",
+   "title": "东方八所港 - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "liuzusai刘祖赛"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/%E5%8D%8E%E8%83%BD%E4%B8%9C%E6%96%B9%E7%94%B5%E5%8E%82_-_panoramio.jpg/960px-%E5%8D%8E%E8%83%BD%E4%B8%9C%E6%96%B9%E7%94%B5%E5%8E%82_-_panoramio.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E5%8D%8E%E8%83%BD%E4%B8%9C%E6%96%B9%E7%94%B5%E5%8E%82_-_panoramio.jpg",
    "title": "华能东方电厂 - panoramio",
    "license": "CC BY 3.0",
    "artist": "liuzusai刘祖赛"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Hainan_subdivisions_-_Dongfang%2C_Hainan.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Dongfang,_Hainan.png",
+   "title": "Hainan subdivisions - Dongfang, Hainan",
+   "license": "CC0",
+   "artist": "User:Maggern"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/ISS043-E-262777_-_View_of_Earth.jpg/960px-ISS043-E-262777_-_View_of_Earth.jpg",
@@ -1029,20 +1029,6 @@ window.AtlasPhotos={
    "artist": "Zhangmoon618"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Location_of_Anshun_Prefecture_within_Guizhou_%28China%29.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Anshun_Prefecture_within_Guizhou_(China).png",
-   "title": "Location of Anshun Prefecture within Guizhou (China)",
-   "license": "CC BY 3.0",
-   "artist": "Croquant"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Txu-oclc-10552568-ng48-7.jpg/960px-Txu-oclc-10552568-ng48-7.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-ng48-7.jpg",
-   "title": "Txu-oclc-10552568-ng48-7",
-   "license": "Public domain",
-   "artist": "Army Map Service , Corps of Engineers"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Anshun_Railway_Station_2014.04.28_18-00-34.jpg/960px-Anshun_Railway_Station_2014.04.28_18-00-34.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Anshun_Railway_Station_2014.04.28_18-00-34.jpg",
    "title": "Anshun Railway Station 2014.04.28 18-00-34",
@@ -1055,23 +1041,23 @@ window.AtlasPhotos={
    "title": "Anshun Railway Station 2014.04.28 18-01-17",
    "license": "CC BY-SA 3.0",
    "artist": "Zhangzhugang"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Location_of_Anshun_Prefecture_within_Guizhou_%28China%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Anshun_Prefecture_within_Guizhou_(China).png",
+   "title": "Location of Anshun Prefecture within Guizhou (China)",
+   "license": "CC BY 3.0",
+   "artist": "Croquant"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Txu-oclc-10552568-ng48-7.jpg/960px-Txu-oclc-10552568-ng48-7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-ng48-7.jpg",
+   "title": "Txu-oclc-10552568-ng48-7",
+   "license": "Public domain",
+   "artist": "Army Map Service , Corps of Engineers"
   }
  ],
  "Baise, Guangxi": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Baise_Uprising_Memorial_Hall_%2820230403093423%29.jpg/960px-Baise_Uprising_Memorial_Hall_%2820230403093423%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Baise_Uprising_Memorial_Hall_(20230403093423).jpg",
-   "title": "Baise Uprising Memorial Hall (20230403093423)",
-   "license": "CC BY-SA 4.0",
-   "artist": "N509FZ"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Txu-oclc-10552568-nf48-4.jpg/960px-Txu-oclc-10552568-nf48-4.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf48-4.jpg",
-   "title": "Txu-oclc-10552568-nf48-4",
-   "license": "Public domain",
-   "artist": "Army Map Service (PVSX), Corps of Engineers 1954"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%E7%99%BE%E8%89%B2%E5%B8%82%E5%8F%B3%E6%B1%9F%E5%8D%80%E4%B8%AD%E5%B1%B1%E6%A9%8B_2013.jpg/960px-%E7%99%BE%E8%89%B2%E5%B8%82%E5%8F%B3%E6%B1%9F%E5%8D%80%E4%B8%AD%E5%B1%B1%E6%A9%8B_2013.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E7%99%BE%E8%89%B2%E5%B8%82%E5%8F%B3%E6%B1%9F%E5%8D%80%E4%B8%AD%E5%B1%B1%E6%A9%8B_2013.jpg",
@@ -1080,11 +1066,25 @@ window.AtlasPhotos={
    "artist": "PanShiBo"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Baise_Uprising_Memorial_Hall_%2820230403093423%29.jpg/960px-Baise_Uprising_Memorial_Hall_%2820230403093423%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baise_Uprising_Memorial_Hall_(20230403093423).jpg",
+   "title": "Baise Uprising Memorial Hall (20230403093423)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Baise_Railway_Station_2015.6.11.jpg/960px-Baise_Railway_Station_2015.6.11.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Baise_Railway_Station_2015.6.11.jpg",
    "title": "Baise Railway Station 2015.6.11",
    "license": "CC BY-SA 3.0",
    "artist": "Gmbsfd"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Txu-oclc-10552568-nf48-4.jpg/960px-Txu-oclc-10552568-nf48-4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Txu-oclc-10552568-nf48-4.jpg",
+   "title": "Txu-oclc-10552568-nf48-4",
+   "license": "Public domain",
+   "artist": "Army Map Service (PVSX), Corps of Engineers 1954"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Hato_2017-08-24_0335Z.jpg/960px-Hato_2017-08-24_0335Z.jpg",
@@ -1103,11 +1103,11 @@ window.AtlasPhotos={
  ],
  "Galle": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Advanced_Technological_Institute_-_Labuduwa.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:Advanced_Technological_Institute_-_Labuduwa.jpeg",
-   "title": "Advanced Technological Institute - Labuduwa",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/960px-Galle_Fort.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galle_Fort.jpg",
+   "title": "Galle Fort",
    "license": "CC BY-SA 4.0",
-   "artist": "Preshan Pradeepa"
+   "artist": "Rovin Shanila"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Engfac_Galle1.jpg/960px-Engfac_Galle1.jpg",
@@ -1117,18 +1117,18 @@ window.AtlasPhotos={
    "artist": ""
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_%288492488526%29.jpg/960px-GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_%288492488526%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_(8492488526).jpg",
-   "title": "GALLE RAILWAY STATION SRI LANKA JAN 2013 (8492488526)",
-   "license": "CC BY-SA 2.0",
-   "artist": "calflier001"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Galle_1.jpg/960px-Galle_1.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Galle_1.jpg",
    "title": "Galle 1",
    "license": "CC BY-SA 4.0",
    "artist": "ErandiRathnayaka"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Advanced_Technological_Institute_-_Labuduwa.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Advanced_Technological_Institute_-_Labuduwa.jpeg",
+   "title": "Advanced Technological Institute - Labuduwa",
+   "license": "CC BY-SA 4.0",
+   "artist": "Preshan Pradeepa"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Galle_Expressway.JPG/960px-Galle_Expressway.JPG",
@@ -1138,14 +1138,35 @@ window.AtlasPhotos={
    "artist": "Shehanw"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/960px-Galle_Fort.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Galle_Fort.jpg",
-   "title": "Galle Fort",
-   "license": "CC BY-SA 4.0",
-   "artist": "Rovin Shanila"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_%288492488526%29.jpg/960px-GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_%288492488526%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GALLE_RAILWAY_STATION_SRI_LANKA_JAN_2013_(8492488526).jpg",
+   "title": "GALLE RAILWAY STATION SRI LANKA JAN 2013 (8492488526)",
+   "license": "CC BY-SA 2.0",
+   "artist": "calflier001"
   }
  ],
  "Wanning": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Wanning_skyline_%282%29.jpg/960px-Wanning_skyline_%282%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wanning_skyline_(2).jpg",
+   "title": "Wanning skyline (2)",
+   "license": "CC BY-SA 4.0",
+   "artist": "STW932"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Wanning%2C_Hainan_-_01.JPG/960px-Wanning%2C_Hainan_-_01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Wanning,_Hainan_-_01.JPG",
+   "title": "Wanning, Hainan - 01",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg/960px-%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg",
+   "title": "万宁神州站 2站台",
+   "license": "CC BY-SA 4.0",
+   "artist": "Lankaicheng"
+  },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Hainan_subdivisions_-_Wanning.png",
    "page": "https://commons.wikimedia.org/wiki/File:Hainan_subdivisions_-_Wanning.png",
@@ -1161,48 +1182,20 @@ window.AtlasPhotos={
    "artist": "Army Map Service (AM), Corps of Engineers 1962"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Wanning%2C_Hainan_-_01.JPG/960px-Wanning%2C_Hainan_-_01.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Wanning,_Hainan_-_01.JPG",
-   "title": "Wanning, Hainan - 01",
-   "license": "CC0",
-   "artist": "Anna Frodesiak"
-  },
-  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Location_of_Wanning_within_Hainan_%28China%29.png",
    "page": "https://commons.wikimedia.org/wiki/File:Location_of_Wanning_within_Hainan_(China).png",
    "title": "Location of Wanning within Hainan (China)",
    "license": "CC BY 3.0",
    "artist": "Croquant"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Wanning_skyline_%282%29.jpg/960px-Wanning_skyline_%282%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Wanning_skyline_(2).jpg",
-   "title": "Wanning skyline (2)",
-   "license": "CC BY-SA 4.0",
-   "artist": "STW932"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg/960px-%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%87%E5%AE%81%E7%A5%9E%E5%B7%9E%E7%AB%99_2%E7%AB%99%E5%8F%B0.jpg",
-   "title": "万宁神州站 2站台",
-   "license": "CC BY-SA 4.0",
-   "artist": "Lankaicheng"
   }
  ],
  "Kandy": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon%2C_Dona_Catharina.jpg/960px-AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon%2C_Dona_Catharina.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon,_Dona_Catharina.jpg",
-   "title": "The Portuguese Pedro Lopez welcomes the Empress of Ceylon, Dona Catharina",
-   "license": "Public domain",
-   "artist": "Johannes Janssonius van Waesberge I"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/en/9/9d/Kandy_WHC.JPG",
-   "page": "https://en.wikipedia.org/wiki/File:Kandy_WHC.JPG",
-   "title": "Kandy WHC",
-   "license": "CC-BY-SA-3.0",
-   "artist": "Cossde ( talk )"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Botanical_Garden_of_Peradeniya_03.jpg/960px-Botanical_Garden_of_Peradeniya_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Botanical_Garden_of_Peradeniya_03.jpg",
+   "title": "Botanical Garden of Peradeniya 03",
+   "license": "CC BY-SA 3.0",
+   "artist": "Bernard Gagnon"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Bahirawakanda_buddha_statue.jpg",
@@ -1212,11 +1205,18 @@ window.AtlasPhotos={
    "artist": "Nirvanatoday"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Botanical_Garden_of_Peradeniya_03.jpg/960px-Botanical_Garden_of_Peradeniya_03.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Botanical_Garden_of_Peradeniya_03.jpg",
-   "title": "Botanical Garden of Peradeniya 03",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Front_view_of_Temple_of_the_Tooth%2C_Kandy.jpg/960px-Front_view_of_Temple_of_the_Tooth%2C_Kandy.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
+   "title": "Front view of Temple of the Tooth, Kandy",
    "license": "CC BY-SA 3.0",
-   "artist": "Bernard Gagnon"
+   "artist": "මියුරු සංකල්ප"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/en/9/9d/Kandy_WHC.JPG",
+   "page": "https://en.wikipedia.org/wiki/File:Kandy_WHC.JPG",
+   "title": "Kandy WHC",
+   "license": "CC-BY-SA-3.0",
+   "artist": "Cossde ( talk )"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Campus_lion_UoP.jpg/960px-Campus_lion_UoP.jpg",
@@ -1226,14 +1226,21 @@ window.AtlasPhotos={
    "artist": "Anuradha Ratnaweera"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Front_view_of_Temple_of_the_Tooth%2C_Kandy.jpg/960px-Front_view_of_Temple_of_the_Tooth%2C_Kandy.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Front_view_of_Temple_of_the_Tooth,_Kandy.jpg",
-   "title": "Front view of Temple of the Tooth, Kandy",
-   "license": "CC BY-SA 3.0",
-   "artist": "මියුරු සංකල්ප"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon%2C_Dona_Catharina.jpg/960px-AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon%2C_Dona_Catharina.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:AMH-6978-KB_The_Portuguese_Pedro_Lopez_welcomes_the_Empress_of_Ceylon,_Dona_Catharina.jpg",
+   "title": "The Portuguese Pedro Lopez welcomes the Empress of Ceylon, Dona Catharina",
+   "license": "Public domain",
+   "artist": "Johannes Janssonius van Waesberge I"
   }
  ],
  "Dahab": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Dahab_evening_03.JPG/960px-Dahab_evening_03.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Dahab_evening_03.JPG",
+   "title": "Dahab evening 03",
+   "license": "CC BY-SA 3.0",
+   "artist": ""
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Blue_Hole_2005.JPG/960px-Blue_Hole_2005.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Blue_Hole_2005.JPG",
@@ -1256,13 +1263,6 @@ window.AtlasPhotos={
    "artist": "Francesco Lo Bello"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Dahab_-_Egypte_07-2012_%287614814042%29.jpg/960px-Dahab_-_Egypte_07-2012_%287614814042%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dahab_-_Egypte_07-2012_(7614814042).jpg",
-   "title": "Dahab - Egypte 07-2012 (7614814042)",
-   "license": "CC BY-SA 2.0",
-   "artist": "Grand Parc - Bordeaux, France from France"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Dahab_2020-03-08.jpg/960px-Dahab_2020-03-08.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Dahab_2020-03-08.jpg",
    "title": "Dahab 2020-03-08",
@@ -1270,11 +1270,11 @@ window.AtlasPhotos={
    "artist": "Alexey Komarov"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Dahab_evening_03.JPG/960px-Dahab_evening_03.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Dahab_evening_03.JPG",
-   "title": "Dahab evening 03",
-   "license": "CC BY-SA 3.0",
-   "artist": ""
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Dahab_-_Egypte_07-2012_%287614814042%29.jpg/960px-Dahab_-_Egypte_07-2012_%287614814042%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dahab_-_Egypte_07-2012_(7614814042).jpg",
+   "title": "Dahab - Egypte 07-2012 (7614814042)",
+   "license": "CC BY-SA 2.0",
+   "artist": "Grand Parc - Bordeaux, France from France"
   }
  ],
  "Quy Nhon": [
@@ -1291,6 +1291,13 @@ window.AtlasPhotos={
    "title": "Bãi biển Quy Nhơn",
    "license": "CC BY-SA 3.0",
    "artist": "NDS at Vietnamese Wikipedia"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Quy_Nhon_Wharf_with_Mountain.JPG/960px-Quy_Nhon_Wharf_with_Mountain.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Quy_Nhon_Wharf_with_Mountain.JPG",
+   "title": "Quy Nhon Wharf with Mountain",
+   "license": "CC BY-SA 3.0",
+   "artist": "Dragfyre"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/FLC_Quy_Nh%C6%A1n.jpg",
@@ -1312,16 +1319,16 @@ window.AtlasPhotos={
    "title": "Quy Nhon Railway Station",
    "license": "CC BY-SA 3.0",
    "artist": "Dragfyre"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Quy_Nhon_Wharf_with_Mountain.JPG/960px-Quy_Nhon_Wharf_with_Mountain.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Quy_Nhon_Wharf_with_Mountain.JPG",
-   "title": "Quy Nhon Wharf with Mountain",
-   "license": "CC BY-SA 3.0",
-   "artist": "Dragfyre"
   }
  ],
  "Ninh Binh": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg/960px-Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg",
+   "title": "Ngọc Mỹ Nhân Mountain 1",
+   "license": "Public domain",
+   "artist": "Kien1980v at Vietnamese Wikipedia"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/BaiDinh_Dien_TamThe.JPG/960px-BaiDinh_Dien_TamThe.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:BaiDinh_Dien_TamThe.JPG",
@@ -1351,13 +1358,6 @@ window.AtlasPhotos={
    "artist": "Kien1980v ( thảo luận )"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg/960px-Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ng%E1%BB%8Dc_M%E1%BB%B9_Nh%C3%A2n_Mountain_1.jpg",
-   "title": "Ngọc Mỹ Nhân Mountain 1",
-   "license": "Public domain",
-   "artist": "Kien1980v at Vietnamese Wikipedia"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Ninh_Binh_vue_d%27en_haut.jpg/960px-Ninh_Binh_vue_d%27en_haut.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Ninh_Binh_vue_d%27en_haut.jpg",
    "title": "Ninh Binh vue d'en haut",
@@ -1367,18 +1367,18 @@ window.AtlasPhotos={
  ],
  "Blantyre": [
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/St_Michael_and_All_Angels_Church.JPG/960px-St_Michael_and_All_Angels_Church.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:St_Michael_and_All_Angels_Church.JPG",
+   "title": "St Michael and All Angels Church",
+   "license": "CC BY-SA 3.0",
+   "artist": "AndrewDressel ( talk ). Original uploader was AndrewDressel at en.wikipedia"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Blantyre_City.jpg/960px-Blantyre_City.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Blantyre_City.jpg",
    "title": "Blantyre City",
    "license": "CC BY-SA 4.0",
    "artist": "SMuyila"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Blantyre_airport%2C_Malawi.jpg/960px-Blantyre_airport%2C_Malawi.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Blantyre_airport,_Malawi.jpg",
-   "title": "Blantyre airport, Malawi",
-   "license": "CC BY-SA 4.0",
-   "artist": "Jcornelius"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Mandalahouse.jpg/960px-Mandalahouse.jpg",
@@ -1395,18 +1395,18 @@ window.AtlasPhotos={
    "artist": "Michaelphoya"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Blantyre_airport%2C_Malawi.jpg/960px-Blantyre_airport%2C_Malawi.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Blantyre_airport,_Malawi.jpg",
+   "title": "Blantyre airport, Malawi",
+   "license": "CC BY-SA 4.0",
+   "artist": "Jcornelius"
+  },
+  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Polytechnic_blantyre.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Polytechnic_blantyre.jpg",
    "title": "Polytechnic blantyre",
    "license": "CC BY-SA 3.0",
    "artist": "Lix"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/St_Michael_and_All_Angels_Church.JPG/960px-St_Michael_and_All_Angels_Church.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:St_Michael_and_All_Angels_Church.JPG",
-   "title": "St Michael and All Angels Church",
-   "license": "CC BY-SA 3.0",
-   "artist": "AndrewDressel ( talk ). Original uploader was AndrewDressel at en.wikipedia"
   }
  ],
  "Bhaktapur": [
@@ -1418,11 +1418,11 @@ window.AtlasPhotos={
    "artist": "S39A34R06"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bhaktapur-02-Goldene_Pforte-1976-gje.jpg/960px-Bhaktapur-02-Goldene_Pforte-1976-gje.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bhaktapur-02-Goldene_Pforte-1976-gje.jpg",
-   "title": "Bhaktapur-02-Goldene Pforte-1976-gje",
-   "license": "CC BY-SA 4.0",
-   "artist": "Gerd Eichmann"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bhaktapur_Durbar_Square.jpg/960px-Bhaktapur_Durbar_Square.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bhaktapur_Durbar_Square.jpg",
+   "title": "Bhaktapur Durbar Square",
+   "license": "CC BY-SA 3.0",
+   "artist": "Manoguru"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Bhaktapur-Pujari_Math-02-Pfauenfenster-2007-gje.jpg/960px-Bhaktapur-Pujari_Math-02-Pfauenfenster-2007-gje.jpg",
@@ -1446,21 +1446,14 @@ window.AtlasPhotos={
    "artist": "Artha at English Wikipedia"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Bhaktapur_Durbar_Square.jpg/960px-Bhaktapur_Durbar_Square.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bhaktapur_Durbar_Square.jpg",
-   "title": "Bhaktapur Durbar Square",
-   "license": "CC BY-SA 3.0",
-   "artist": "Manoguru"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bhaktapur-02-Goldene_Pforte-1976-gje.jpg/960px-Bhaktapur-02-Goldene_Pforte-1976-gje.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bhaktapur-02-Goldene_Pforte-1976-gje.jpg",
+   "title": "Bhaktapur-02-Goldene Pforte-1976-gje",
+   "license": "CC BY-SA 4.0",
+   "artist": "Gerd Eichmann"
   }
  ],
  "Ella": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ella_railway_station.jpg/960px-Ella_railway_station.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ella_railway_station.jpg",
-   "title": "Ella railway station",
-   "license": "CC BY-SA 4.0",
-   "artist": "Dan arndt"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg/960px-SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:SL_Ella_asv2020-01_img22_View_from_Little_Adams_Peak.jpg",
@@ -1495,22 +1488,29 @@ window.AtlasPhotos={
    "title": "Tee pflücken Sri Lanka (29446728903)",
    "license": "CC BY 2.0",
    "artist": "dronepicr"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Ella_railway_station.jpg/960px-Ella_railway_station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ella_railway_station.jpg",
+   "title": "Ella railway station",
+   "license": "CC BY-SA 4.0",
+   "artist": "Dan arndt"
   }
  ],
  "Savannakhet": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Savannakhet1.JPG/960px-Savannakhet1.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Savannakhet1.JPG",
-   "title": "Savannakhet1",
-   "license": "Public domain",
-   "artist": "No machine-readable author provided. Aaker assumed (based on copyright claims)."
-  },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Savannakhet_ChineseTemple2_tango7174.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Savannakhet_ChineseTemple2_tango7174.jpg",
    "title": "Savannakhet ChineseTemple2 tango7174",
    "license": "CC BY-SA 4.0",
    "artist": "Tango7174"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Savannakhet1.JPG/960px-Savannakhet1.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Savannakhet1.JPG",
+   "title": "Savannakhet1",
+   "license": "Public domain",
+   "artist": "No machine-readable author provided. Aaker assumed (based on copyright claims)."
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Savannakhet_Ch%C3%B9aDi%C3%AAuGi%C3%A1c1_tango7174.jpg/960px-Savannakhet_Ch%C3%B9aDi%C3%AAuGi%C3%A1c1_tango7174.jpg",
@@ -1542,13 +1542,6 @@ window.AtlasPhotos={
   }
  ],
  "Jianshui County": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jianshui.JPG/960px-Jianshui.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Jianshui.JPG",
-   "title": "Jianshui",
-   "license": "CC BY 3.0",
-   "artist": "YubYub41"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%E5%8F%8C%E9%BE%99%E6%A1%A5_-_2025-05-04_14.jpg/960px-%E5%8F%8C%E9%BE%99%E6%A1%A5_-_2025-05-04_14.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%E5%8F%8C%E9%BE%99%E6%A1%A5_-_2025-05-04_14.jpg",
@@ -1583,6 +1576,13 @@ window.AtlasPhotos={
    "title": "建水朝阳楼 - 2025-05-04",
    "license": "CC BY-SA 4.0",
    "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jianshui.JPG/960px-Jianshui.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Jianshui.JPG",
+   "title": "Jianshui",
+   "license": "CC BY 3.0",
+   "artist": "YubYub41"
   }
  ],
  "Cochabamba": [
@@ -1615,21 +1615,28 @@ window.AtlasPhotos={
    "artist": "Parallelepiped09"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cochabamba_1988.jpg/960px-Cochabamba_1988.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Cochabamba_1988.jpg",
-   "title": "Cochabamba 1988",
-   "license": "CC BY-SA 2.5",
-   "artist": "Alfonso F. del Granado Rivero"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Cochabamba_City.jpg/960px-Cochabamba_City.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Cochabamba_City.jpg",
    "title": "Cochabamba City",
    "license": "CC BY-SA 4.0",
    "artist": "Parallelepiped09"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cochabamba_1988.jpg/960px-Cochabamba_1988.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cochabamba_1988.jpg",
+   "title": "Cochabamba 1988",
+   "license": "CC BY-SA 2.5",
+   "artist": "Alfonso F. del Granado Rivero"
   }
  ],
  "Tarija": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_%28Plaza_Principal%29_-_Tarija_-_Bolivia.jpg/960px-Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_%28Plaza_Principal%29_-_Tarija_-_Bolivia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_(Plaza_Principal)_-_Tarija_-_Bolivia.jpg",
+   "title": "Plaza de Armas Luis de Fuentes y Vargas (Plaza Principal) - Tarija - Bolivia",
+   "license": "CC BY 2.0",
+   "artist": "Sean Mulry"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Boeing_737-300_de_BoA_aproximandose_a_Tarija.JPG/960px-Boeing_737-300_de_BoA_aproximandose_a_Tarija.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Boeing_737-300_de_BoA_aproximandose_a_Tarija.JPG",
@@ -1664,30 +1671,9 @@ window.AtlasPhotos={
    "title": "Museo Nacional Paleontológico Arqueológico de Tarija",
    "license": "CC BY-SA 4.0",
    "artist": "Parallelepiped09"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_%28Plaza_Principal%29_-_Tarija_-_Bolivia.jpg/960px-Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_%28Plaza_Principal%29_-_Tarija_-_Bolivia.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Plaza_de_Armas_Luis_de_Fuentes_y_Vargas_(Plaza_Principal)_-_Tarija_-_Bolivia.jpg",
-   "title": "Plaza de Armas Luis de Fuentes y Vargas (Plaza Principal) - Tarija - Bolivia",
-   "license": "CC BY 2.0",
-   "artist": "Sean Mulry"
   }
  ],
  "Matagalpa": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cocoa_Pods.JPG/960px-Cocoa_Pods.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG",
-   "title": "Cocoa Pods",
-   "license": "Public domain",
-   "artist": "Photo by Medicaster ."
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/DowntownMatagfromafar.JPG/960px-DowntownMatagfromafar.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:DowntownMatagfromafar.JPG",
-   "title": "DowntownMatagfromafar",
-   "license": "CC BY 3.0",
-   "artist": "Serenityweb1"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Independencedayparade1.jpg/960px-Independencedayparade1.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Independencedayparade1.jpg",
@@ -1703,6 +1689,13 @@ window.AtlasPhotos={
    "artist": "txo"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/DowntownMatagfromafar.JPG/960px-DowntownMatagfromafar.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:DowntownMatagfromafar.JPG",
+   "title": "DowntownMatagfromafar",
+   "license": "CC BY 3.0",
+   "artist": "Serenityweb1"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Matagalpa080408c.jpg/960px-Matagalpa080408c.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Matagalpa080408c.jpg",
    "title": "Matagalpa080408c",
@@ -1715,6 +1708,13 @@ window.AtlasPhotos={
    "title": "MatagalpaApante",
    "license": "CC BY 3.0",
    "artist": "Serenityweb1"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Cocoa_Pods.JPG/960px-Cocoa_Pods.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocoa_Pods.JPG",
+   "title": "Cocoa Pods",
+   "license": "Public domain",
+   "artist": "Photo by Medicaster ."
   }
  ],
  "Pokhara": [
@@ -1729,13 +1729,6 @@ window.AtlasPhotos={
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Aerial_view_of_Fewa_Lake_and_lake_Side_Street%2CPokhara.jpg/960px-Aerial_view_of_Fewa_Lake_and_lake_Side_Street%2CPokhara.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Fewa_Lake_and_lake_Side_Street,Pokhara.jpg",
    "title": "Aerial view of Fewa Lake and lake Side Street,Pokhara",
-   "license": "CC BY-SA 4.0",
-   "artist": "Saddam19"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Annapurna_Cable_Car1.jpg/960px-Annapurna_Cable_Car1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Annapurna_Cable_Car1.jpg",
-   "title": "Annapurna Cable Car1",
    "license": "CC BY-SA 4.0",
    "artist": "Saddam19"
   },
@@ -1759,6 +1752,13 @@ window.AtlasPhotos={
    "title": "Buddha statue shanti stupa",
    "license": "CC BY-SA 4.0",
    "artist": "Pritush.m"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Annapurna_Cable_Car1.jpg/960px-Annapurna_Cable_Car1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Annapurna_Cable_Car1.jpg",
+   "title": "Annapurna Cable Car1",
+   "license": "CC BY-SA 4.0",
+   "artist": "Saddam19"
   }
  ],
  "Sucre": [
@@ -1807,11 +1807,11 @@ window.AtlasPhotos={
  ],
  "Cajamarca": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/1920%2C_Iglesia_La_Recoleta.png/960px-1920%2C_Iglesia_La_Recoleta.png",
-   "page": "https://commons.wikimedia.org/wiki/File:1920,_Iglesia_La_Recoleta.png",
-   "title": "1920, Iglesia La Recoleta",
-   "license": "CC BY-SA 3.0",
-   "artist": "Municipalidad Provincial de Cajamarca / Galería Fotográfica/ Cajamarca Tradicion"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Carnaval_de_Cajamarca02.jpg/960px-Carnaval_de_Cajamarca02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Cajamarca02.jpg",
+   "title": "Carnaval de Cajamarca02",
+   "license": "CC BY-SA 4.0",
+   "artist": "Pitxiquin"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cajamarca_Cuartorescate_Atahualpa_lou.jpg/960px-Cajamarca_Cuartorescate_Atahualpa_lou.jpg",
@@ -1835,27 +1835,27 @@ window.AtlasPhotos={
    "artist": ""
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Carnaval_de_Cajamarca02.jpg/960px-Carnaval_de_Cajamarca02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Cajamarca02.jpg",
-   "title": "Carnaval de Cajamarca02",
-   "license": "CC BY-SA 4.0",
-   "artist": "Pitxiquin"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Carrer_de_Cajamarca_de_nit.jpg/960px-Carrer_de_Cajamarca_de_nit.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Carrer_de_Cajamarca_de_nit.jpg",
    "title": "Carrer de Cajamarca de nit",
    "license": "CC BY-SA 4.0",
    "artist": "Pitxiquin"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/1920%2C_Iglesia_La_Recoleta.png/960px-1920%2C_Iglesia_La_Recoleta.png",
+   "page": "https://commons.wikimedia.org/wiki/File:1920,_Iglesia_La_Recoleta.png",
+   "title": "1920, Iglesia La Recoleta",
+   "license": "CC BY-SA 3.0",
+   "artist": "Municipalidad Provincial de Cajamarca / Galería Fotográfica/ Cajamarca Tradicion"
   }
  ],
  "Moshi": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/A_Bus_in_Moshi_%2CKilimanjaro.jpg/960px-A_Bus_in_Moshi_%2CKilimanjaro.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:A_Bus_in_Moshi_,Kilimanjaro.jpg",
-   "title": "A Bus in Moshi ,Kilimanjaro",
-   "license": "CC BY-SA 4.0",
-   "artist": "Erasmus Kamugisha"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Moshi_panorama_edit1.jpg/960px-Moshi_panorama_edit1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Moshi_panorama_edit1.jpg",
+   "title": "Moshi panorama edit1",
+   "license": "GFDL 1.2",
+   "artist": "Muhammad Mahdi Karim"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Askari_Independence_monument_in_Moshi_Tanzania.jpg/960px-Askari_Independence_monument_in_Moshi_Tanzania.jpg",
@@ -1865,11 +1865,11 @@ window.AtlasPhotos={
    "artist": "Muhammad Mahdi Karim"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Kilimanjaro_Airport.jpg/960px-Kilimanjaro_Airport.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_Airport.jpg",
-   "title": "Kilimanjaro Airport",
-   "license": "CC BY 2.0",
-   "artist": "Jonathan Gill"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/A_Bus_in_Moshi_%2CKilimanjaro.jpg/960px-A_Bus_in_Moshi_%2CKilimanjaro.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_Bus_in_Moshi_,Kilimanjaro.jpg",
+   "title": "A Bus in Moshi ,Kilimanjaro",
+   "license": "CC BY-SA 4.0",
+   "artist": "Erasmus Kamugisha"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Mangi_Meli_and_his_Njama_1890s_at_Moshi_Boma.jpg/960px-Mangi_Meli_and_his_Njama_1890s_at_Moshi_Boma.jpg",
@@ -1886,20 +1886,20 @@ window.AtlasPhotos={
    "artist": "Idoyoh"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Moshi_panorama_edit1.jpg/960px-Moshi_panorama_edit1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Moshi_panorama_edit1.jpg",
-   "title": "Moshi panorama edit1",
-   "license": "GFDL 1.2",
-   "artist": "Muhammad Mahdi Karim"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Kilimanjaro_Airport.jpg/960px-Kilimanjaro_Airport.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kilimanjaro_Airport.jpg",
+   "title": "Kilimanjaro Airport",
+   "license": "CC BY 2.0",
+   "artist": "Jonathan Gill"
   }
  ],
  "Liupanshui, Guizhou": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Ethnic_townships_in_Liupanshui.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Ethnic_townships_in_Liupanshui.png",
-   "title": "Ethnic townships in Liupanshui",
-   "license": "CC BY-SA 3.0",
-   "artist": "Kaiyr"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_%28247861929%29.jpeg/960px-%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_%28247861929%29.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_(247861929).jpeg",
+   "title": "六盘水湿地公园 六盘水师范学院",
+   "license": "CC BY 3.0",
+   "artist": "Wanqinglin219"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Liupanshui.jpg/960px-Liupanshui.jpg",
@@ -1907,20 +1907,6 @@ window.AtlasPhotos={
    "title": "Liupanshui",
    "license": "CC BY-SA 4.0",
    "artist": "Nihongarden"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Location_of_Liupanshui_Prefecture_within_Guizhou_%28China%29.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Liupanshui_Prefecture_within_Guizhou_(China).png",
-   "title": "Location of Liupanshui Prefecture within Guizhou (China)",
-   "license": "CC BY 3.0",
-   "artist": "Croquant"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_%28247861929%29.jpeg/960px-%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_%28247861929%29.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:%E5%85%AD%E7%9B%98%E6%B0%B4%E6%B9%BF%E5%9C%B0%E5%85%AC%E5%9B%AD_%E5%85%AD%E7%9B%98%E6%B0%B4%E5%B8%88%E8%8C%83%E5%AD%A6%E9%99%A2_(247861929).jpeg",
-   "title": "六盘水湿地公园 六盘水师范学院",
-   "license": "CC BY 3.0",
-   "artist": "Wanqinglin219"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/201908_Coaches_of_Z287_at_Liupanshui_Station.jpg/960px-201908_Coaches_of_Z287_at_Liupanshui_Station.jpg",
@@ -1935,9 +1921,37 @@ window.AtlasPhotos={
    "title": "201908 Platform 4,5 of Liupanshui Station",
    "license": "CC BY-SA 4.0",
    "artist": "MNXANL"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Ethnic_townships_in_Liupanshui.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Ethnic_townships_in_Liupanshui.png",
+   "title": "Ethnic townships in Liupanshui",
+   "license": "CC BY-SA 3.0",
+   "artist": "Kaiyr"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Location_of_Liupanshui_Prefecture_within_Guizhou_%28China%29.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Location_of_Liupanshui_Prefecture_within_Guizhou_(China).png",
+   "title": "Location of Liupanshui Prefecture within Guizhou (China)",
+   "license": "CC BY 3.0",
+   "artist": "Croquant"
   }
  ],
  "Luxor": [
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Egypt.LuxorTemple.01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Egypt.LuxorTemple.01.jpg",
+   "title": "Egypt.LuxorTemple.01",
+   "license": "CC BY-SA 3.0",
+   "artist": ""
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aerial_Views_of_Luxor_No_24..JPG/960px-Aerial_Views_of_Luxor_No_24..JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_Views_of_Luxor_No_24..JPG",
+   "title": "Aerial Views of Luxor No 24.",
+   "license": "CC BY-SA 3.0",
+   "artist": "Badics"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/%22Millionenjahrhaus%22_-_Totentempel_der_Hatshepsut._04.jpg/960px-%22Millionenjahrhaus%22_-_Totentempel_der_Hatshepsut._04.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:%22Millionenjahrhaus%22_-_Totentempel_der_Hatshepsut._04.jpg",
@@ -1953,13 +1967,6 @@ window.AtlasPhotos={
    "artist": "Marc Ryckaert"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Aerial_Views_of_Luxor_No_24..JPG/960px-Aerial_Views_of_Luxor_No_24..JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Aerial_Views_of_Luxor_No_24..JPG",
-   "title": "Aerial Views of Luxor No 24.",
-   "license": "CC BY-SA 3.0",
-   "artist": "Badics"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Avenue_towards_Karnak.JPG/960px-Avenue_towards_Karnak.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:Avenue_towards_Karnak.JPG",
    "title": "Avenue towards Karnak",
@@ -1972,22 +1979,15 @@ window.AtlasPhotos={
    "title": "Balloon over Luxor - Egypt denoised",
    "license": "CC BY-SA 3.0",
    "artist": "Balloon_over_Luxor_-_Egypt.jpg : Marcosleal derivative work: Pro2 ( talk )"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Egypt.LuxorTemple.01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Egypt.LuxorTemple.01.jpg",
-   "title": "Egypt.LuxorTemple.01",
-   "license": "CC BY-SA 3.0",
-   "artist": ""
   }
  ],
  "Osh": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Archives_des_missions_scientifiques_et_litt%C3%A9raires_%281882%29_%2819565272478%29.jpg/960px-Archives_des_missions_scientifiques_et_litt%C3%A9raires_%281882%29_%2819565272478%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Archives_des_missions_scientifiques_et_litt%C3%A9raires_(1882)_(19565272478).jpg",
-   "title": "Archives des missions scientifiques et littéraires (1882) (19565272478)",
-   "license": "No restrictions",
-   "artist": "Internet Archive Book Images"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Osh_03-2016_img07_Gapar_Aitiev_Street.jpg/960px-Osh_03-2016_img07_Gapar_Aitiev_Street.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Osh_03-2016_img07_Gapar_Aitiev_Street.jpg",
+   "title": "Osh 03-2016 img07 Gapar Aitiev Street",
+   "license": "FAL",
+   "artist": "A.Savin"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Bridge_-_panoramio_%28158%29.jpg/960px-Bridge_-_panoramio_%28158%29.jpg",
@@ -1997,11 +1997,11 @@ window.AtlasPhotos={
    "artist": "deactualizator"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/He_inhabitants_of_Osh_%28%C5%AAsh%29_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg/960px-He_inhabitants_of_Osh_%28%C5%AAsh%29_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:He_inhabitants_of_Osh_(%C5%AAsh)_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg",
-   "title": "He inhabitants of Osh (Ūsh) drive the enemy out with sticks and clubs and hold the town for Babur",
-   "license": "Public domain",
-   "artist": "Ẓahīr ud-Dīn Muḥammad Bābur (1483-1530) It contains 30 mostly full-page miniatur"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Manas_statue_%281%29_%2830507326965%29.jpg/960px-Manas_statue_%281%29_%2830507326965%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Manas_statue_(1)_(30507326965).jpg",
+   "title": "Manas statue (1) (30507326965)",
+   "license": "CC BY-SA 2.0",
+   "artist": "Hans Birger Nilsen"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Kyrgyzstan_Osh_with_Suleiman_Hill.jpg/960px-Kyrgyzstan_Osh_with_Suleiman_Hill.jpg",
@@ -2011,27 +2011,34 @@ window.AtlasPhotos={
    "artist": "No machine-readable author provided. Christian Gawron assumed (based on copyrigh"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Manas_statue_%281%29_%2830507326965%29.jpg/960px-Manas_statue_%281%29_%2830507326965%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Manas_statue_(1)_(30507326965).jpg",
-   "title": "Manas statue (1) (30507326965)",
-   "license": "CC BY-SA 2.0",
-   "artist": "Hans Birger Nilsen"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Archives_des_missions_scientifiques_et_litt%C3%A9raires_%281882%29_%2819565272478%29.jpg/960px-Archives_des_missions_scientifiques_et_litt%C3%A9raires_%281882%29_%2819565272478%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Archives_des_missions_scientifiques_et_litt%C3%A9raires_(1882)_(19565272478).jpg",
+   "title": "Archives des missions scientifiques et littéraires (1882) (19565272478)",
+   "license": "No restrictions",
+   "artist": "Internet Archive Book Images"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Osh_03-2016_img07_Gapar_Aitiev_Street.jpg/960px-Osh_03-2016_img07_Gapar_Aitiev_Street.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Osh_03-2016_img07_Gapar_Aitiev_Street.jpg",
-   "title": "Osh 03-2016 img07 Gapar Aitiev Street",
-   "license": "FAL",
-   "artist": "A.Savin"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/He_inhabitants_of_Osh_%28%C5%AAsh%29_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg/960px-He_inhabitants_of_Osh_%28%C5%AAsh%29_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:He_inhabitants_of_Osh_(%C5%AAsh)_drive_the_enemy_out_with_sticks_and_clubs_and_hold_the_town_for_Babur.jpg",
+   "title": "He inhabitants of Osh (Ūsh) drive the enemy out with sticks and clubs and hold the town for Babur",
+   "license": "Public domain",
+   "artist": "Ẓahīr ud-Dīn Muḥammad Bābur (1483-1530) It contains 30 mostly full-page miniatur"
   }
  ],
  "Leshan, Sichuan": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/36275-Leshan_%2849067653383%29.jpg/960px-36275-Leshan_%2849067653383%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:36275-Leshan_(49067653383).jpg",
-   "title": "36275-Leshan (49067653383)",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Golden_Summit_%28Jinding%29_%2817264931860%29.jpg/960px-Golden_Summit_%28Jinding%29_%2817264931860%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg",
+   "title": "Golden Summit (Jinding) (17264931860)",
    "license": "CC BY 2.0",
-   "artist": "xiquinhosilva"
+   "artist": "Min Zhou"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Leshan_Buddha_Statue_View.JPG/960px-Leshan_Buddha_Statue_View.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Leshan_Buddha_Statue_View.JPG",
+   "title": "Leshan Buddha Statue View",
+   "license": "CC BY-SA 2.5",
+   "artist": "Ariel Steiner"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Emei_shan_view.jpg/960px-Emei_shan_view.jpg",
@@ -2041,11 +2048,11 @@ window.AtlasPhotos={
    "artist": "Cory M. Grenier"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Golden_Summit_%28Jinding%29_%2817264931860%29.jpg/960px-Golden_Summit_%28Jinding%29_%2817264931860%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Golden_Summit_(Jinding)_(17264931860).jpg",
-   "title": "Golden Summit (Jinding) (17264931860)",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/36275-Leshan_%2849067653383%29.jpg/960px-36275-Leshan_%2849067653383%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:36275-Leshan_(49067653383).jpg",
+   "title": "36275-Leshan (49067653383)",
    "license": "CC BY 2.0",
-   "artist": "Min Zhou"
+   "artist": "xiquinhosilva"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/JPG_3726.JPG/960px-JPG_3726.JPG",
@@ -2053,13 +2060,6 @@ window.AtlasPhotos={
    "title": "JPG 3726",
    "license": "CC BY-SA 3.0",
    "artist": "Shadi Alkasim"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Leshan_Buddha_Statue_View.JPG/960px-Leshan_Buddha_Statue_View.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Leshan_Buddha_Statue_View.JPG",
-   "title": "Leshan Buddha Statue View",
-   "license": "CC BY-SA 2.5",
-   "artist": "Ariel Steiner"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Leshan_China_Buddhist-Monk-01.jpg/960px-Leshan_China_Buddhist-Monk-01.jpg",
@@ -2092,13 +2092,6 @@ window.AtlasPhotos={
    "artist": "Tango7174"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg/960px-River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg",
-   "title": "River bank of Don Khon with stilt wooden houses and leaning Arecaceae at golden hour from Don Det Laos",
-   "license": "CC BY-SA 4.0",
-   "artist": "Basile Morin"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/ViewFromWatPhu.JPG/960px-ViewFromWatPhu.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:ViewFromWatPhu.JPG",
    "title": "ViewFromWatPhu",
@@ -2111,9 +2104,37 @@ window.AtlasPhotos={
    "title": "Champasak Pakse2 tango7174",
    "license": "CC BY-SA 4.0",
    "artist": "Tango7174"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg/960px-River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:River_bank_of_Don_Khon_with_stilt_wooden_houses_and_leaning_Arecaceae_at_golden_hour_from_Don_Det_Laos.jpg",
+   "title": "River bank of Don Khon with stilt wooden houses and leaning Arecaceae at golden hour from Don Det Laos",
+   "license": "CC BY-SA 4.0",
+   "artist": "Basile Morin"
   }
  ],
  "Karakol": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Karakol_Gorge.JPG/960px-Karakol_Gorge.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Karakol_Gorge.JPG",
+   "title": "Karakol Gorge",
+   "license": "Public domain",
+   "artist": "Jigitekov at English Wikipedia"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Karakol.jpg/960px-Karakol.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Karakol.jpg",
+   "title": "Karakol",
+   "license": "CC BY-SA 3.0",
+   "artist": "Petar Milošević"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kyrgyzstan_Karakol.jpg/960px-Kyrgyzstan_Karakol.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_Karakol.jpg",
+   "title": "Kyrgyzstan Karakol",
+   "license": "CC BY 2.0",
+   "artist": "Kalpak Travel"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/2015-09-07-161315_-_Karakol%2C_Russisch-orthodoxe_Dreifaltigkeitskirche.jpg/960px-2015-09-07-161315_-_Karakol%2C_Russisch-orthodoxe_Dreifaltigkeitskirche.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:2015-09-07-161315_-_Karakol,_Russisch-orthodoxe_Dreifaltigkeitskirche.jpg",
@@ -2127,27 +2148,6 @@ window.AtlasPhotos={
    "title": "2015-09-07-165935 - Karakol - Dunganen-Moschee",
    "license": "CC BY-SA 4.0",
    "artist": "Zossolino"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Karakol.jpg/960px-Karakol.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Karakol.jpg",
-   "title": "Karakol",
-   "license": "CC BY-SA 3.0",
-   "artist": "Petar Milošević"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Karakol_Gorge.JPG/960px-Karakol_Gorge.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Karakol_Gorge.JPG",
-   "title": "Karakol Gorge",
-   "license": "Public domain",
-   "artist": "Jigitekov at English Wikipedia"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kyrgyzstan_Karakol.jpg/960px-Kyrgyzstan_Karakol.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kyrgyzstan_Karakol.jpg",
-   "title": "Kyrgyzstan Karakol",
-   "license": "CC BY 2.0",
-   "artist": "Kalpak Travel"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Kyrgyzstan_raions.png/960px-Kyrgyzstan_raions.png",
@@ -2166,20 +2166,6 @@ window.AtlasPhotos={
    "artist": "Jim Joel"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Civil_Service_College_Uganda.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Civil_Service_College_Uganda.png",
-   "title": "Civil Service College Uganda",
-   "license": "CC BY-SA 4.0",
-   "artist": "Kennedeyjk"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jinja_PICT0177.JPG/960px-Jinja_PICT0177.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Jinja_PICT0177.JPG",
-   "title": "Jinja PICT0177",
-   "license": "CC BY-SA 3.0",
-   "artist": "Ina96"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Jinjia_Temple.jpg/960px-Jinjia_Temple.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Jinjia_Temple.jpg",
    "title": "Jinjia Temple",
@@ -2194,6 +2180,20 @@ window.AtlasPhotos={
    "artist": "Movemus"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Jinja_PICT0177.JPG/960px-Jinja_PICT0177.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Jinja_PICT0177.JPG",
+   "title": "Jinja PICT0177",
+   "license": "CC BY-SA 3.0",
+   "artist": "Ina96"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Civil_Service_College_Uganda.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Civil_Service_College_Uganda.png",
+   "title": "Civil Service College Uganda",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kennedeyjk"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/The_Uganda_Hotel_and_Tourism_Training_Institute_%28UHTTI%29_hotel_projects_in_Jinja_City.jpg/960px-The_Uganda_Hotel_and_Tourism_Training_Institute_%28UHTTI%29_hotel_projects_in_Jinja_City.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:The_Uganda_Hotel_and_Tourism_Training_Institute_(UHTTI)_hotel_projects_in_Jinja_City.jpg",
    "title": "The Uganda Hotel and Tourism Training Institute (UHTTI) hotel projects in Jinja City",
@@ -2202,13 +2202,6 @@ window.AtlasPhotos={
   }
  ],
  "Pai": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%28White_Buddha%29_What_Phra_That_Mae_Yen%2C_Pai.png",
-   "page": "https://commons.wikimedia.org/wiki/File:(White_Buddha)_What_Phra_That_Mae_Yen,_Pai.png",
-   "title": "(White Buddha) What Phra That Mae Yen, Pai",
-   "license": "CC BY-SA 4.0",
-   "artist": "Arnab Chaudhary"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Mo_Paeng_Waterfall%2C_Mae_Hong_Son%2C_Thailand.jpg/960px-Mo_Paeng_Waterfall%2C_Mae_Hong_Son%2C_Thailand.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Mo_Paeng_Waterfall,_Mae_Hong_Son,_Thailand.jpg",
@@ -2243,15 +2236,22 @@ window.AtlasPhotos={
    "title": "Panoramic view of Pai and surrounding countryside from steps of Big Buddha statue",
    "license": "CC BY-SA 4.0",
    "artist": "ElonggnolE"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%28White_Buddha%29_What_Phra_That_Mae_Yen%2C_Pai.png",
+   "page": "https://commons.wikimedia.org/wiki/File:(White_Buddha)_What_Phra_That_Mae_Yen,_Pai.png",
+   "title": "(White Buddha) What Phra That Mae Yen, Pai",
+   "license": "CC BY-SA 4.0",
+   "artist": "Arnab Chaudhary"
   }
  ],
  "Kep": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Abandoned_building_in_Kep%2C_Cambodia.jpg/960px-Abandoned_building_in_Kep%2C_Cambodia.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Abandoned_building_in_Kep,_Cambodia.jpg",
-   "title": "Abandoned building in Kep, Cambodia",
-   "license": "CC BY-SA 3.0",
-   "artist": "Adam Jones Adam63"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Kep_Beach.jpg/960px-Kep_Beach.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kep_Beach.jpg",
+   "title": "Kep Beach",
+   "license": "CC0",
+   "artist": "Mx. Granger"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Aerial_View_of_Kep_Province_Hall.jpg/960px-Aerial_View_of_Kep_Province_Hall.jpg",
@@ -2261,11 +2261,11 @@ window.AtlasPhotos={
    "artist": "Kiensvay"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Kep_Beach.jpg/960px-Kep_Beach.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kep_Beach.jpg",
-   "title": "Kep Beach",
-   "license": "CC0",
-   "artist": "Mx. Granger"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Abandoned_building_in_Kep%2C_Cambodia.jpg/960px-Abandoned_building_in_Kep%2C_Cambodia.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Abandoned_building_in_Kep,_Cambodia.jpg",
+   "title": "Abandoned building in Kep, Cambodia",
+   "license": "CC BY-SA 3.0",
+   "artist": "Adam Jones Adam63"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kep_Province_Hall.jpg/960px-Kep_Province_Hall.jpg",
@@ -2291,13 +2291,6 @@ window.AtlasPhotos={
  ],
  "Battambang": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_Battambang_city.jpg/960px-Aerial_view_of_Battambang_city.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Battambang_city.jpg",
-   "title": "Aerial view of Battambang city",
-   "license": "CC BY 4.0",
-   "artist": "Maharaja1994"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Battambang-Kambodscha-Skyline.jpg/960px-Battambang-Kambodscha-Skyline.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Battambang-Kambodscha-Skyline.jpg",
    "title": "Battambang-Kambodscha-Skyline",
@@ -2310,6 +2303,13 @@ window.AtlasPhotos={
    "title": "Buddhist temple, Battambang",
    "license": "CC BY-SA 3.0",
    "artist": "Milei.vencel"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Aerial_view_of_Battambang_city.jpg/960px-Aerial_view_of_Battambang_city.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Battambang_city.jpg",
+   "title": "Aerial view of Battambang city",
+   "license": "CC BY 4.0",
+   "artist": "Maharaja1994"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cambodia_%2824233132871%29.jpg/960px-Cambodia_%2824233132871%29.jpg",
@@ -2335,20 +2335,6 @@ window.AtlasPhotos={
  ],
  "Telavi": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Alazani_Caucasus.jpg/960px-Alazani_Caucasus.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alazani_Caucasus.jpg",
-   "title": "Alazani Caucasus",
-   "license": "CC BY-SA 3.0",
-   "artist": "D.Papuashvili at en.wikipedia"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Ikalto-2008-01.jpg/960px-Ikalto-2008-01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ikalto-2008-01.jpg",
-   "title": "Ikalto-2008-01",
-   "license": "CC BY 3.0",
-   "artist": "Håkan Henriksson ( Narking )"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Rustaveli_Street%2C_Telavi.jpg/960px-Rustaveli_Street%2C_Telavi.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Rustaveli_Street,_Telavi.jpg",
    "title": "Rustaveli Street, Telavi",
@@ -2363,27 +2349,41 @@ window.AtlasPhotos={
    "artist": "Gaga.vaa"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Telavi_-_Bauernmarkt_02.JPG/960px-Telavi_-_Bauernmarkt_02.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Telavi_-_Bauernmarkt_02.JPG",
-   "title": "Telavi - Bauernmarkt 02",
-   "license": "CC BY-SA 3.0",
-   "artist": "Franzfoto"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Telavi_-_Fortress_%289461012006%29.jpg/960px-Telavi_-_Fortress_%289461012006%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Telavi_-_Fortress_(9461012006).jpg",
    "title": "Telavi - Fortress (9461012006)",
    "license": "CC BY-SA 2.0",
    "artist": "Andrzej Wójtowicz from Poznań, Poland"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Alazani_Caucasus.jpg/960px-Alazani_Caucasus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alazani_Caucasus.jpg",
+   "title": "Alazani Caucasus",
+   "license": "CC BY-SA 3.0",
+   "artist": "D.Papuashvili at en.wikipedia"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Ikalto-2008-01.jpg/960px-Ikalto-2008-01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ikalto-2008-01.jpg",
+   "title": "Ikalto-2008-01",
+   "license": "CC BY 3.0",
+   "artist": "Håkan Henriksson ( Narking )"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Telavi_-_Bauernmarkt_02.JPG/960px-Telavi_-_Bauernmarkt_02.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Telavi_-_Bauernmarkt_02.JPG",
+   "title": "Telavi - Bauernmarkt 02",
+   "license": "CC BY-SA 3.0",
+   "artist": "Franzfoto"
   }
  ],
  "Samarkand": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/1872_Vereshchagin_Triumphierend_anagoria.JPG/960px-1872_Vereshchagin_Triumphierend_anagoria.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:1872_Vereshchagin_Triumphierend_anagoria.JPG",
-   "title": "They are triumphant label QS:Lru,\"Торжествуют\" label QS:Lde,\"Triumphierend\" label QS:Len,\"They are triumphant\"",
-   "license": "Public domain",
-   "artist": "Vasily Vereshchagin"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Beruni_street_in_Samarkand.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Beruni_street_in_Samarkand.jpg",
+   "title": "Beruni street in Samarkand",
+   "license": "CC BY-SA 4.0",
+   "artist": "Farsizabon"
   },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Afrasiyab_ruins_in_Samarkand.jpg",
@@ -2414,35 +2414,14 @@ window.AtlasPhotos={
    "artist": "Alaexis"
   },
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Beruni_street_in_Samarkand.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Beruni_street_in_Samarkand.jpg",
-   "title": "Beruni street in Samarkand",
-   "license": "CC BY-SA 4.0",
-   "artist": "Farsizabon"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/1872_Vereshchagin_Triumphierend_anagoria.JPG/960px-1872_Vereshchagin_Triumphierend_anagoria.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:1872_Vereshchagin_Triumphierend_anagoria.JPG",
+   "title": "They are triumphant label QS:Lru,\"Торжествуют\" label QS:Lde,\"Triumphierend\" label QS:Len,\"They are triumphant\"",
+   "license": "Public domain",
+   "artist": "Vasily Vereshchagin"
   }
  ],
  "Arusha": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/ALMC_Hospital_in_Arusha.jpg/960px-ALMC_Hospital_in_Arusha.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:ALMC_Hospital_in_Arusha.jpg",
-   "title": "ALMC Hospital in Arusha",
-   "license": "CC BY 2.0",
-   "artist": "IICD from The Hague, The Netherlands"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Arusha%2C_Tanzania_%28Explored%29_-_Flickr_-_romanboed.jpg/960px-Arusha%2C_Tanzania_%28Explored%29_-_Flickr_-_romanboed.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Arusha,_Tanzania_(Explored)_-_Flickr_-_romanboed.jpg",
-   "title": "Arusha, Tanzania (Explored) - Flickr - romanboed",
-   "license": "CC BY 2.0",
-   "artist": "Roman Boed from The Netherlands"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Arusha_City_view.jpg/960px-Arusha_City_view.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Arusha_City_view.jpg",
-   "title": "Arusha City view",
-   "license": "CC BY-SA 4.0",
-   "artist": "Halidtz"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Arusha_Clocktower.jpg/960px-Arusha_Clocktower.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Arusha_Clocktower.jpg",
@@ -2458,14 +2437,42 @@ window.AtlasPhotos={
    "artist": "Alexander Johmann"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Arusha_City_view.jpg/960px-Arusha_City_view.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Arusha_City_view.jpg",
+   "title": "Arusha City view",
+   "license": "CC BY-SA 4.0",
+   "artist": "Halidtz"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Arusha%2C_Tanzania_%28Explored%29_-_Flickr_-_romanboed.jpg/960px-Arusha%2C_Tanzania_%28Explored%29_-_Flickr_-_romanboed.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Arusha,_Tanzania_(Explored)_-_Flickr_-_romanboed.jpg",
+   "title": "Arusha, Tanzania (Explored) - Flickr - romanboed",
+   "license": "CC BY 2.0",
+   "artist": "Roman Boed from The Netherlands"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Central_Bus_Terminal_Arusha_City.jpg/960px-Central_Bus_Terminal_Arusha_City.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Central_Bus_Terminal_Arusha_City.jpg",
    "title": "Central Bus Terminal Arusha City",
    "license": "CC BY-SA 4.0",
    "artist": "Halidtz"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/ALMC_Hospital_in_Arusha.jpg/960px-ALMC_Hospital_in_Arusha.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ALMC_Hospital_in_Arusha.jpg",
+   "title": "ALMC Hospital in Arusha",
+   "license": "CC BY 2.0",
+   "artist": "IICD from The Hague, The Netherlands"
   }
  ],
  "Huaraz": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Carnaval_de_Huaraz_02.jpg/960px-Carnaval_de_Huaraz_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Huaraz_02.jpg",
+   "title": "Carnaval de Huaraz 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "Sofiaespinoza1"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Avenida_Luzuriaga1.jpg/960px-Avenida_Luzuriaga1.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Avenida_Luzuriaga1.jpg",
@@ -2481,13 +2488,6 @@ window.AtlasPhotos={
    "artist": "68hgzujv"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Carnaval_de_Huaraz_02.jpg/960px-Carnaval_de_Huaraz_02.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Carnaval_de_Huaraz_02.jpg",
-   "title": "Carnaval de Huaraz 02",
-   "license": "CC BY-SA 4.0",
-   "artist": "Sofiaespinoza1"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/CentroculturalHuaraz.JPG/960px-CentroculturalHuaraz.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:CentroculturalHuaraz.JPG",
    "title": "CentroculturalHuaraz",
@@ -2495,21 +2495,42 @@ window.AtlasPhotos={
    "artist": "Suizaperuana"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Ceviche_de_chochos_Huari_09102009.JPG/960px-Ceviche_de_chochos_Huari_09102009.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Ceviche_de_chochos_Huari_09102009.JPG",
-   "title": "Ceviche de chochos Huari 09102009",
-   "license": "CC BY-SA 4.0",
-   "artist": "Dtarazona"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ciudad_universitaria_Shancay%C3%A1n%2C_Universidad_Nacional_Santiago_Antunez_de_Mayolo_01.jpg/960px-Ciudad_universitaria_Shancay%C3%A1n%2C_Universidad_Nacional_Santiago_Antunez_de_Mayolo_01.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Ciudad_universitaria_Shancay%C3%A1n,_Universidad_Nacional_Santiago_Antunez_de_Mayolo_01.jpg",
    "title": "Ciudad universitaria Shancayán, Universidad Nacional Santiago Antunez de Mayolo 01",
    "license": "CC BY-SA 4.0",
    "artist": "Abel Christian Apaza Amanqui"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Ceviche_de_chochos_Huari_09102009.JPG/960px-Ceviche_de_chochos_Huari_09102009.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Ceviche_de_chochos_Huari_09102009.JPG",
+   "title": "Ceviche de chochos Huari 09102009",
+   "license": "CC BY-SA 4.0",
+   "artist": "Dtarazona"
   }
  ],
  "Hue": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ga_Hu%E1%BA%BF_%2806h39_-_02.09.2026%29.jpg/960px-Ga_Hu%E1%BA%BF_%2806h39_-_02.09.2026%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ga_Hu%E1%BA%BF_(06h39_-_02.09.2026).jpg",
+   "title": "Ga Huế (06h39 - 02.09.2026)",
+   "license": "CC BY 4.0",
+   "artist": "Nguyenbaotrung725"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bun_Bo_Hue_1.jpg/960px-Bun_Bo_Hue_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Bun_Bo_Hue_1.jpg",
+   "title": "Bun Bo Hue 1",
+   "license": "CC BY 2.0",
+   "artist": "SauceSupreme"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/1.5_Marines_enter_Hue_Citadel.jpg/960px-1.5_Marines_enter_Hue_Citadel.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:1.5_Marines_enter_Hue_Citadel.jpg",
+   "title": "1.5 Marines enter Hue Citadel",
+   "license": "CC BY 2.0",
+   "artist": "official USMC photo by Staff Sergeant J. L. Harlan from the Jonathan F. Abel Col"
+  },
   {
    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/HSV_cone.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:HSV_cone.jpg",
@@ -2530,44 +2551,9 @@ window.AtlasPhotos={
    "title": "Munsell hue wheel equal value and chroma",
    "license": "CC BY-SA 4.0",
    "artist": "8-leaf clover"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/1.5_Marines_enter_Hue_Citadel.jpg/960px-1.5_Marines_enter_Hue_Citadel.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:1.5_Marines_enter_Hue_Citadel.jpg",
-   "title": "1.5 Marines enter Hue Citadel",
-   "license": "CC BY 2.0",
-   "artist": "official USMC photo by Staff Sergeant J. L. Harlan from the Jonathan F. Abel Col"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Bun_Bo_Hue_1.jpg/960px-Bun_Bo_Hue_1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Bun_Bo_Hue_1.jpg",
-   "title": "Bun Bo Hue 1",
-   "license": "CC BY 2.0",
-   "artist": "SauceSupreme"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ga_Hu%E1%BA%BF_%2806h39_-_02.09.2026%29.jpg/960px-Ga_Hu%E1%BA%BF_%2806h39_-_02.09.2026%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ga_Hu%E1%BA%BF_(06h39_-_02.09.2026).jpg",
-   "title": "Ga Huế (06h39 - 02.09.2026)",
-   "license": "CC BY 4.0",
-   "artist": "Nguyenbaotrung725"
   }
  ],
  "Can Tho": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Can-tho-tuonglamphotos.jpg/960px-Can-tho-tuonglamphotos.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Can-tho-tuonglamphotos.jpg",
-   "title": "Can-tho-tuonglamphotos",
-   "license": "CC BY-SA 4.0",
-   "artist": "[//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam]"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ch%C3%B9a_Nam_Nh%C3%A3.jpg/960px-Ch%C3%B9a_Nam_Nh%C3%A3.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Nam_Nh%C3%A3.jpg",
-   "title": "Chùa Nam Nhã",
-   "license": "CC BY 3.0",
-   "artist": "Thuydaonguyen"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Can_Tho%2C_Vietnam%2C_Floating_Market%2C_Sale.jpg/960px-Can_Tho%2C_Vietnam%2C_Floating_Market%2C_Sale.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Can_Tho,_Vietnam,_Floating_Market,_Sale.jpg",
@@ -2590,6 +2576,20 @@ window.AtlasPhotos={
    "artist": "Vyacheslav Argenberg"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Can-tho-tuonglamphotos.jpg/960px-Can-tho-tuonglamphotos.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Can-tho-tuonglamphotos.jpg",
+   "title": "Can-tho-tuonglamphotos",
+   "license": "CC BY-SA 4.0",
+   "artist": "[//commons.wikimedia.org/wiki/User:Trantuonglam Trantuonglam]"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Ch%C3%B9a_Nam_Nh%C3%A3.jpg/960px-Ch%C3%B9a_Nam_Nh%C3%A3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ch%C3%B9a_Nam_Nh%C3%A3.jpg",
+   "title": "Chùa Nam Nhã",
+   "license": "CC BY 3.0",
+   "artist": "Thuydaonguyen"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Can_Tho_Museum.jpg/960px-Can_Tho_Museum.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Can_Tho_Museum.jpg",
    "title": "Can Tho Museum",
@@ -2598,6 +2598,13 @@ window.AtlasPhotos={
   }
  ],
  "Kampot": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2016_Kampot%2C_Old_Market_Street%2C_Domy-sklepy_%2802%29.jpg/960px-2016_Kampot%2C_Old_Market_Street%2C_Domy-sklepy_%2802%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Old_Market_Street,_Domy-sklepy_(02).jpg",
+   "title": "2016 Kampot, Old Market Street, Domy-sklepy (02)",
+   "license": "CC BY-SA 4.0",
+   "artist": "Marcin Konsek"
+  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/2016_Kampot%2C_Budynek_ze_sklepami.jpg/960px-2016_Kampot%2C_Budynek_ze_sklepami.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Budynek_ze_sklepami.jpg",
@@ -2632,34 +2639,13 @@ window.AtlasPhotos={
    "title": "2016 Kampot, Narodowy Bank Kambodży - oddział w Kampot (01)",
    "license": "CC BY-SA 4.0",
    "artist": "Marcin Konsek"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/2016_Kampot%2C_Old_Market_Street%2C_Domy-sklepy_%2802%29.jpg/960px-2016_Kampot%2C_Old_Market_Street%2C_Domy-sklepy_%2802%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2016_Kampot,_Old_Market_Street,_Domy-sklepy_(02).jpg",
-   "title": "2016 Kampot, Old Market Street, Domy-sklepy (02)",
-   "license": "CC BY-SA 4.0",
-   "artist": "Marcin Konsek"
   }
  ],
  "Shymkent": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Aerial_View_of_Shymkent.jpg/960px-Aerial_View_of_Shymkent.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Shymkent.jpg",
-   "title": "Aerial View of Shymkent",
-   "license": "CC BY 4.0",
-   "artist": "Rassim"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Aksu-Canyon-Shymkent-Kazakhstan.jpg/960px-Aksu-Canyon-Shymkent-Kazakhstan.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Aksu-Canyon-Shymkent-Kazakhstan.jpg",
    "title": "Aksu-Canyon-Shymkent-Kazakhstan",
-   "license": "CC BY-SA 4.0",
-   "artist": "TheGreatSteppe"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Citadel-Shymkent-Kazakhstan.jpg/960px-Citadel-Shymkent-Kazakhstan.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Citadel-Shymkent-Kazakhstan.jpg",
-   "title": "Citadel-Shymkent-Kazakhstan",
    "license": "CC BY-SA 4.0",
    "artist": "TheGreatSteppe"
   },
@@ -2671,18 +2657,32 @@ window.AtlasPhotos={
    "artist": "ItsAsyl"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg/960px-Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg",
-   "title": "Kazhymukan-Munaitpasov- Stadium-Shymkent-Kazakhstan",
-   "license": "CC BY-SA 4.0",
-   "artist": "TheGreatSteppe"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mosque_in_Shymkent.jpg/960px-Mosque_in_Shymkent.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Mosque_in_Shymkent.jpg",
    "title": "Mosque in Shymkent",
    "license": "CC BY-SA 3.0",
    "artist": "Vita86"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Aerial_View_of_Shymkent.jpg/960px-Aerial_View_of_Shymkent.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Shymkent.jpg",
+   "title": "Aerial View of Shymkent",
+   "license": "CC BY 4.0",
+   "artist": "Rassim"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Citadel-Shymkent-Kazakhstan.jpg/960px-Citadel-Shymkent-Kazakhstan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Citadel-Shymkent-Kazakhstan.jpg",
+   "title": "Citadel-Shymkent-Kazakhstan",
+   "license": "CC BY-SA 4.0",
+   "artist": "TheGreatSteppe"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg/960px-Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kazhymukan-Munaitpasov-_Stadium-Shymkent-Kazakhstan.jpg",
+   "title": "Kazhymukan-Munaitpasov- Stadium-Shymkent-Kazakhstan",
+   "license": "CC BY-SA 4.0",
+   "artist": "TheGreatSteppe"
   }
  ],
  "Fes": [
@@ -2731,11 +2731,11 @@ window.AtlasPhotos={
  ],
  "Dharamshala": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/1905-5-6_Erdbeben_Dharamsalah_4.png/960px-1905-5-6_Erdbeben_Dharamsalah_4.png",
-   "page": "https://commons.wikimedia.org/wiki/File:1905-5-6_Erdbeben_Dharamsalah_4.png",
-   "title": "1905-5-6 Erdbeben Dharamsalah 4",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Dharamsala-valley.jpg/960px-Dharamsala-valley.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dharamsala-valley.jpg",
+   "title": "Dharamsala-valley",
    "license": "Public domain",
-   "artist": "Lieutenant H. Whale I.M.S."
+   "artist": "No machine-readable author provided. Sonium assumed (based on copyright claims)."
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Bhagsu_nag_temple.jpg/960px-Bhagsu_nag_temple.jpg",
@@ -2743,13 +2743,6 @@ window.AtlasPhotos={
    "title": "Bhagsu nag temple",
    "license": "CC BY-SA 4.0",
    "artist": "Sridhar Rao"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Dharamsala-valley.jpg/960px-Dharamsala-valley.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Dharamsala-valley.jpg",
-   "title": "Dharamsala-valley",
-   "license": "Public domain",
-   "artist": "No machine-readable author provided. Sonium assumed (based on copyright claims)."
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Dharamshala_03_%28Cropped%29.jpg/960px-Dharamshala_03_%28Cropped%29.jpg",
@@ -2771,15 +2764,29 @@ window.AtlasPhotos={
    "title": "HPCA Stadium Dharamsala",
    "license": "CC BY-SA 3.0",
    "artist": "BibhasCD"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/1905-5-6_Erdbeben_Dharamsalah_4.png/960px-1905-5-6_Erdbeben_Dharamsalah_4.png",
+   "page": "https://commons.wikimedia.org/wiki/File:1905-5-6_Erdbeben_Dharamsalah_4.png",
+   "title": "1905-5-6 Erdbeben Dharamsalah 4",
+   "license": "Public domain",
+   "artist": "Lieutenant H. Whale I.M.S."
   }
  ],
  "Cusco": [
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg/960px-Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg",
-   "title": "Aeropuerto Internacional Alejandro Velasco Astete - Cusco",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Calle_Mantas_-_Cuzco.jpg/960px-Calle_Mantas_-_Cuzco.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Calle_Mantas_-_Cuzco.jpg",
+   "title": "Calle Mantas - Cuzco",
    "license": "CC BY-SA 4.0",
-   "artist": "Primx28"
+   "artist": "Victor Delgado"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Catedral%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_78.JPG/960px-Catedral%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_78.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Catedral,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_78.JPG",
+   "title": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 78",
+   "license": "CC BY-SA 4.0",
+   "artist": "Diego Delso"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Arco_de_Santa_Clara%2C_Cuzco.jpg/960px-Arco_de_Santa_Clara%2C_Cuzco.jpg",
@@ -2796,42 +2803,21 @@ window.AtlasPhotos={
    "artist": "Georg Braun; Frans Hogenberg"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Calle_Mantas_-_Cuzco.jpg/960px-Calle_Mantas_-_Cuzco.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Calle_Mantas_-_Cuzco.jpg",
-   "title": "Calle Mantas - Cuzco",
-   "license": "CC BY-SA 4.0",
-   "artist": "Victor Delgado"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Catedral%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_78.JPG/960px-Catedral%2C_Plaza_de_Armas%2C_Cusco%2C_Per%C3%BA%2C_2015-07-31%2C_DD_78.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:Catedral,_Plaza_de_Armas,_Cusco,_Per%C3%BA,_2015-07-31,_DD_78.JPG",
-   "title": "Catedral, Plaza de Armas, Cusco, Perú, 2015-07-31, DD 78",
-   "license": "CC BY-SA 4.0",
-   "artist": "Diego Delso"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Chiriuchu.jpg/960px-Chiriuchu.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Chiriuchu.jpg",
    "title": "Chiriuchu",
    "license": "CC BY-SA 4.0",
    "artist": "Chalisimo5"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg/960px-Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_Alejandro_Velasco_Astete_-_Cusco.jpg",
+   "title": "Aeropuerto Internacional Alejandro Velasco Astete - Cusco",
+   "license": "CC BY-SA 4.0",
+   "artist": "Primx28"
   }
  ],
  "Siem Reap": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/A_part_of_Siem_Reap.JPG/960px-A_part_of_Siem_Reap.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:A_part_of_Siem_Reap.JPG",
-   "title": "A part of Siem Reap",
-   "license": "CC BY-SA 3.0",
-   "artist": "Milei.vencel"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/New_Siem_Reap-Angkor_International_Airport_01.jpg/960px-New_Siem_Reap-Angkor_International_Airport_01.jpg",
-   "page": "https://en.wikipedia.org/wiki/File:New_Siem_Reap-Angkor_International_Airport_01.jpg",
-   "title": "New Siem Reap-Angkor International Airport 01",
-   "license": "CC-BY-SA-4.0",
-   "artist": "Codas"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/A_view_of_the_Old_Market_in_Siem_Reap.JPG/960px-A_view_of_the_Old_Market_in_Siem_Reap.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:A_view_of_the_Old_Market_in_Siem_Reap.JPG",
@@ -2847,18 +2833,32 @@ window.AtlasPhotos={
    "artist": "Arian Zwegers from Brussels, Belgium"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Angkor_Satellit_mit_Karte.jpg/960px-Angkor_Satellit_mit_Karte.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Angkor_Satellit_mit_Karte.jpg",
-   "title": "Angkor Satellit mit Karte",
-   "license": "Public domain",
-   "artist": "NASA / image editing (color, cropping) and map: Manfred Werner ( Tsui )"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Buddhist_monks_in_front_of_the_Angkor_Wat.jpg/960px-Buddhist_monks_in_front_of_the_Angkor_Wat.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Buddhist_monks_in_front_of_the_Angkor_Wat.jpg",
    "title": "Buddhist monks in front of the Angkor Wat",
    "license": "CC BY 2.0",
    "artist": "sam garza"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/A_part_of_Siem_Reap.JPG/960px-A_part_of_Siem_Reap.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:A_part_of_Siem_Reap.JPG",
+   "title": "A part of Siem Reap",
+   "license": "CC BY-SA 3.0",
+   "artist": "Milei.vencel"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/9/9c/New_Siem_Reap-Angkor_International_Airport_01.jpg/960px-New_Siem_Reap-Angkor_International_Airport_01.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:New_Siem_Reap-Angkor_International_Airport_01.jpg",
+   "title": "New Siem Reap-Angkor International Airport 01",
+   "license": "CC-BY-SA-4.0",
+   "artist": "Codas"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Angkor_Satellit_mit_Karte.jpg/960px-Angkor_Satellit_mit_Karte.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Angkor_Satellit_mit_Karte.jpg",
+   "title": "Angkor Satellit mit Karte",
+   "license": "Public domain",
+   "artist": "NASA / image editing (color, cropping) and map: Manfred Werner ( Tsui )"
   }
  ],
  "Dushanbe": [
@@ -2875,13 +2875,6 @@ window.AtlasPhotos={
    "title": "Soviet monument to Lenin.Dushanbe",
    "license": "Public domain",
    "artist": "Zvi Lerman"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Alim_Khan_%281880%E2%80%931944%29%2C_Emir_of_Bukhara%2C_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg/960px-Alim_Khan_%281880%E2%80%931944%29%2C_Emir_of_Bukhara%2C_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alim_Khan_(1880%E2%80%931944),_Emir_of_Bukhara,_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg",
-   "title": "Alim Khan (1880–1944), Emir of Bukhara, photographed by S.M. Prokudin-Gorskiy in 1911",
-   "license": "Public domain",
-   "artist": "Sergei Prokudin-Gorskii"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Mausoleum_of_Sadriddin_Ayni.of_Dushanbe_08.jpg/960px-Mausoleum_of_Sadriddin_Ayni.of_Dushanbe_08.jpg",
@@ -2903,20 +2896,27 @@ window.AtlasPhotos={
    "title": "Big Hospital",
    "license": "CC-BY-SA-4.0",
    "artist": "Каримов Сиёвуш"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Alim_Khan_%281880%E2%80%931944%29%2C_Emir_of_Bukhara%2C_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg/960px-Alim_Khan_%281880%E2%80%931944%29%2C_Emir_of_Bukhara%2C_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alim_Khan_(1880%E2%80%931944),_Emir_of_Bukhara,_photographed_by_S.M._Prokudin-Gorskiy_in_1911.jpg",
+   "title": "Alim Khan (1880–1944), Emir of Bukhara, photographed by S.M. Prokudin-Gorskiy in 1911",
+   "license": "Public domain",
+   "artist": "Sergei Prokudin-Gorskii"
   }
  ],
  "Encarnacion": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Encar01.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Encar01.jpg",
-   "title": "Encar01",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Encarnacionbeach.jpg/960px-Encarnacionbeach.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Encarnacionbeach.jpg",
+   "title": "Encarnacionbeach",
    "license": "CC BY-SA 3.0",
    "artist": "Motorway065"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Encarnacionbeach.jpg/960px-Encarnacionbeach.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Encarnacionbeach.jpg",
-   "title": "Encarnacionbeach",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Encar01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Encar01.jpg",
+   "title": "Encar01",
    "license": "CC BY-SA 3.0",
    "artist": "Motorway065"
   },
@@ -2951,6 +2951,13 @@ window.AtlasPhotos={
  ],
  "Quetzaltenango": [
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Minerva_Temple_at_Quetzaltenango_City%2C_Guatemala.jpg/960px-Minerva_Temple_at_Quetzaltenango_City%2C_Guatemala.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Minerva_Temple_at_Quetzaltenango_City,_Guatemala.jpg",
+   "title": "Minerva Temple at Quetzaltenango City, Guatemala",
+   "license": "CC0",
+   "artist": "Gtcities"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Centro_Hist%C3%B3rico%2C_Ciudad_de_Quetzaltenango.jpg/960px-Centro_Hist%C3%B3rico%2C_Ciudad_de_Quetzaltenango.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico,_Ciudad_de_Quetzaltenango.jpg",
    "title": "Centro Histórico, Ciudad de Quetzaltenango",
@@ -2965,13 +2972,6 @@ window.AtlasPhotos={
    "artist": "Sapfan (Jan Pesula)"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Escudoaltos_2014-06-16_06-59.jpg/960px-Escudoaltos_2014-06-16_06-59.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Escudoaltos_2014-06-16_06-59.jpg",
-   "title": "Escudoaltos 2014-06-16 06-59",
-   "license": "CC BY-SA 3.0",
-   "artist": "User:Nerdoguate"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Iglesia_San_Nicolas_Xela%2C_Quetzaltenango_Guatemala.jpg/960px-Iglesia_San_Nicolas_Xela%2C_Quetzaltenango_Guatemala.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Iglesia_San_Nicolas_Xela,_Quetzaltenango_Guatemala.jpg",
    "title": "Iglesia San Nicolas Xela, Quetzaltenango Guatemala",
@@ -2979,18 +2979,18 @@ window.AtlasPhotos={
    "artist": "Konjiki1"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Minerva_Temple_at_Quetzaltenango_City%2C_Guatemala.jpg/960px-Minerva_Temple_at_Quetzaltenango_City%2C_Guatemala.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Minerva_Temple_at_Quetzaltenango_City,_Guatemala.jpg",
-   "title": "Minerva Temple at Quetzaltenango City, Guatemala",
-   "license": "CC0",
-   "artist": "Gtcities"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Palacio_Municipal_de_Quetzaltenango.jpg/960px-Palacio_Municipal_de_Quetzaltenango.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Palacio_Municipal_de_Quetzaltenango.jpg",
    "title": "Palacio Municipal de Quetzaltenango",
    "license": "CC BY-SA 4.0",
    "artist": "PabloRosado"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Escudoaltos_2014-06-16_06-59.jpg/960px-Escudoaltos_2014-06-16_06-59.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Escudoaltos_2014-06-16_06-59.jpg",
+   "title": "Escudoaltos 2014-06-16 06-59",
+   "license": "CC BY-SA 3.0",
+   "artist": "User:Nerdoguate"
   }
  ],
  "Chefchaouen": [
@@ -3002,18 +3002,25 @@ window.AtlasPhotos={
    "artist": "Adrian Farwell"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Chefchaouen%2C_Morocco_%285410195002%29_%284%29.jpg/960px-Chefchaouen%2C_Morocco_%285410195002%29_%284%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chefchaouen,_Morocco_(5410195002)_(4).jpg",
-   "title": "Chefchaouen, Morocco (5410195002) (4)",
-   "license": "CC BY 2.0",
-   "artist": "YoTuT from United States"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg/960px-Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg",
    "title": "Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound",
    "license": "CC BY-SA 4.0",
    "artist": "Badr Rachadi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg/960px-Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg",
+   "title": "Kasbah-de-chefchaouen-in-chefchaouen-morocco",
+   "license": "CC BY-SA 4.0",
+   "artist": "Badr Rachadi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Chefchaouen%2C_Morocco_%285410195002%29_%284%29.jpg/960px-Chefchaouen%2C_Morocco_%285410195002%29_%284%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chefchaouen,_Morocco_(5410195002)_(4).jpg",
+   "title": "Chefchaouen, Morocco (5410195002) (4)",
+   "license": "CC BY 2.0",
+   "artist": "YoTuT from United States"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Chefchaouen_%2855312834484%29.jpg/960px-Chefchaouen_%2855312834484%29.jpg",
@@ -3028,30 +3035,9 @@ window.AtlasPhotos={
    "title": "Chefchaouen Jewish Cemetery 23092021 014",
    "license": "CC BY-SA 4.0",
    "artist": "Yamen"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg/960px-Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Kasbah-de-chefchaouen-in-chefchaouen-morocco.jpg",
-   "title": "Kasbah-de-chefchaouen-in-chefchaouen-morocco",
-   "license": "CC BY-SA 4.0",
-   "artist": "Badr Rachadi"
   }
  ],
  "Da Lat": [
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/A_street_of_Da_Lat_ca._1925.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:A_street_of_Da_Lat_ca._1925.jpg",
-   "title": "A street of Da Lat ca. 1925",
-   "license": "Public domain",
-   "artist": "Raymond Chagneau"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Artichoketea.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Artichoketea.jpg",
-   "title": "Artichoketea",
-   "license": "CC BY 3.0",
-   "artist": "Badagnani"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Bao_Dai%27s_Summer_Palace_02.jpg/960px-Bao_Dai%27s_Summer_Palace_02.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Bao_Dai%27s_Summer_Palace_02.jpg",
@@ -3074,6 +3060,20 @@ window.AtlasPhotos={
    "artist": "Diane Selwyn ( talk )"
   },
   {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Artichoketea.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Artichoketea.jpg",
+   "title": "Artichoketea",
+   "license": "CC BY 3.0",
+   "artist": "Badagnani"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/73/A_street_of_Da_Lat_ca._1925.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:A_street_of_Da_Lat_ca._1925.jpg",
+   "title": "A street of Da Lat ca. 1925",
+   "license": "Public domain",
+   "artist": "Raymond Chagneau"
+  },
+  {
    "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Da_Lat_ca._1925_%281%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Da_Lat_ca._1925_(1).jpg",
    "title": "Da Lat ca. 1925 (1)",
@@ -3082,13 +3082,6 @@ window.AtlasPhotos={
   }
  ],
  "Armenia, Quindio": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Aeropuerto_Internacional_El_Eden_2021.jpg/960px-Aeropuerto_Internacional_El_Eden_2021.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_El_Eden_2021.jpg",
-   "title": "Aeropuerto Internacional El Eden 2021",
-   "license": "CC BY-SA 4.0",
-   "artist": "CamiloB4"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/7/75/Jesusmariaocampo.jpg/960px-Jesusmariaocampo.jpg",
    "page": "https://en.wikipedia.org/wiki/File:Jesusmariaocampo.jpg",
@@ -3123,23 +3116,16 @@ window.AtlasPhotos={
    "title": "Armenia mas ciudad",
    "license": "CC BY-SA 4.0",
    "artist": "JUANPA853"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Aeropuerto_Internacional_El_Eden_2021.jpg/960px-Aeropuerto_Internacional_El_Eden_2021.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Aeropuerto_Internacional_El_Eden_2021.jpg",
+   "title": "Aeropuerto Internacional El Eden 2021",
+   "license": "CC BY-SA 4.0",
+   "artist": "CamiloB4"
   }
  ],
  "Kutaisi": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/2014_Kutaisi%2C_Katedra_Bagrati_%2804%29.jpg/960px-2014_Kutaisi%2C_Katedra_Bagrati_%2804%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2014_Kutaisi,_Katedra_Bagrati_(04).jpg",
-   "title": "2014 Kutaisi, Katedra Bagrati (04)",
-   "license": "CC BY-SA 4.0",
-   "artist": "Marcin Konsek"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/David_the_Builder_Kutaisi_International_Airport%2C_KUT%2C_Georgia_%2841001395655%29.jpg/960px-David_the_Builder_Kutaisi_International_Airport%2C_KUT%2C_Georgia_%2841001395655%29.jpg",
-   "page": "https://en.wikipedia.org/wiki/File:David_the_Builder_Kutaisi_International_Airport,_KUT,_Georgia_(41001395655).jpg",
-   "title": "David the Builder Kutaisi International Airport, KUT, Georgia (41001395655)",
-   "license": "CC-BY-2.0",
-   "artist": "Andrew Milligan Sumo"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/b/bf/Parliament_of_Georgia_in_Kutaisi_at_Sunset.jpg/960px-Parliament_of_Georgia_in_Kutaisi_at_Sunset.jpg",
    "page": "https://en.wikipedia.org/wiki/File:Parliament_of_Georgia_in_Kutaisi_at_Sunset.jpg",
@@ -3148,9 +3134,23 @@ window.AtlasPhotos={
    "artist": "Berdo Maghularia from Kutaisi, Georgia"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chain_bridge._Night.jpg/960px-Chain_bridge._Night.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chain_bridge._Night.jpg",
+   "title": "Chain bridge. Night",
+   "license": "CC BY-SA 4.0",
+   "artist": "Zysko serhii"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/2014_Kutaisi%2C_Pa%C5%84stwowy_Teatr_Dramatyczny_%2801%29.jpg/960px-2014_Kutaisi%2C_Pa%C5%84stwowy_Teatr_Dramatyczny_%2801%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:2014_Kutaisi,_Pa%C5%84stwowy_Teatr_Dramatyczny_(01).jpg",
    "title": "2014 Kutaisi, Państwowy Teatr Dramatyczny (01)",
+   "license": "CC BY-SA 4.0",
+   "artist": "Marcin Konsek"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/2014_Kutaisi%2C_Katedra_Bagrati_%2804%29.jpg/960px-2014_Kutaisi%2C_Katedra_Bagrati_%2804%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2014_Kutaisi,_Katedra_Bagrati_(04).jpg",
+   "title": "2014 Kutaisi, Katedra Bagrati (04)",
    "license": "CC BY-SA 4.0",
    "artist": "Marcin Konsek"
   },
@@ -3162,11 +3162,11 @@ window.AtlasPhotos={
    "artist": "Marcin Konsek"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Chain_bridge._Night.jpg/960px-Chain_bridge._Night.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Chain_bridge._Night.jpg",
-   "title": "Chain bridge. Night",
-   "license": "CC BY-SA 4.0",
-   "artist": "Zysko serhii"
+   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c8/David_the_Builder_Kutaisi_International_Airport%2C_KUT%2C_Georgia_%2841001395655%29.jpg/960px-David_the_Builder_Kutaisi_International_Airport%2C_KUT%2C_Georgia_%2841001395655%29.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:David_the_Builder_Kutaisi_International_Airport,_KUT,_Georgia_(41001395655).jpg",
+   "title": "David the Builder Kutaisi International Airport, KUT, Georgia (41001395655)",
+   "license": "CC-BY-2.0",
+   "artist": "Andrew Milligan Sumo"
   }
  ],
  "Berat": [
@@ -3185,13 +3185,6 @@ window.AtlasPhotos={
    "artist": "Michael Grant"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BERAT_Unesco_Albania_2016.jpg/960px-BERAT_Unesco_Albania_2016.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:BERAT_Unesco_Albania_2016.jpg",
-   "title": "BERAT Unesco Albania 2016",
-   "license": "CC BY-SA 2.0",
-   "artist": "Foto: my_cottage"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Berat_-_Kathedrale_1a_Vorhalle.jpg/960px-Berat_-_Kathedrale_1a_Vorhalle.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Berat_-_Kathedrale_1a_Vorhalle.jpg",
    "title": "Berat - Kathedrale 1a Vorhalle",
@@ -3199,48 +3192,34 @@ window.AtlasPhotos={
    "artist": "Wolfgang Sauber"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Berat_-_Lear_Edward_-_1851.jpg/960px-Berat_-_Lear_Edward_-_1851.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Berat_-_Lear_Edward_-_1851.jpg",
-   "title": "Berat - Lear Edward - 1851",
-   "license": "Public domain",
-   "artist": "Edward Lear"
-  },
-  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Berat_41.jpg/960px-Berat_41.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Berat_41.jpg",
    "title": "Berat 41",
    "license": "CC BY-SA 4.0",
    "artist": "Arianit"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/BERAT_Unesco_Albania_2016.jpg/960px-BERAT_Unesco_Albania_2016.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:BERAT_Unesco_Albania_2016.jpg",
+   "title": "BERAT Unesco Albania 2016",
+   "license": "CC BY-SA 2.0",
+   "artist": "Foto: my_cottage"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Berat_-_Lear_Edward_-_1851.jpg/960px-Berat_-_Lear_Edward_-_1851.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Berat_-_Lear_Edward_-_1851.jpg",
+   "title": "Berat - Lear Edward - 1851",
+   "license": "Public domain",
+   "artist": "Edward Lear"
   }
  ],
  "Ohrid": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/03760-Ohrid_%2816064511578%29.jpg/960px-03760-Ohrid_%2816064511578%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:03760-Ohrid_(16064511578).jpg",
-   "title": "03760-Ohrid (16064511578)",
-   "license": "CC BY 2.0",
-   "artist": "xiquinhosilva"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/2011_Ochryda%2C_Antyczny_teatr_%2802%29.jpg/960px-2011_Ochryda%2C_Antyczny_teatr_%2802%29.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:2011_Ochryda,_Antyczny_teatr_(02).jpg",
    "title": "2011 Ochryda, Antyczny teatr (02)",
    "license": "CC BY-SA 4.0",
    "artist": "Marcin Konsek"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg/960px-Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg",
-   "title": "Ausgrabungsstätte Plaošnik - Altstadt von Ohrid",
-   "license": "CC BY-SA 3.0",
-   "artist": "Alex Iva"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Battle_of_Ohrid_%2881765048%29.jpg/960px-Battle_of_Ohrid_%2881765048%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Ohrid_(81765048).jpg",
-   "title": "Battle of Ohrid (81765048)",
-   "license": "Public domain",
-   "artist": "Philipp Lonicer"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Church_of_St._John_at_Kaneo_5.jpg/960px-Church_of_St._John_at_Kaneo_5.jpg",
@@ -3250,41 +3229,41 @@ window.AtlasPhotos={
    "artist": "kallerna"
   },
   {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/03760-Ohrid_%2816064511578%29.jpg/960px-03760-Ohrid_%2816064511578%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:03760-Ohrid_(16064511578).jpg",
+   "title": "03760-Ohrid (16064511578)",
+   "license": "CC BY 2.0",
+   "artist": "xiquinhosilva"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg/960px-Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ausgrabungsst%C3%A4tte_Plao%C5%A1nik_-_Altstadt_von_Ohrid.jpg",
+   "title": "Ausgrabungsstätte Plaošnik - Altstadt von Ohrid",
+   "license": "CC BY-SA 3.0",
+   "artist": "Alex Iva"
+  },
+  {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Iglesia_de_San_Pantale%C3%B3n%2C_Ohrid%2C_Macedonia%2C_2014-04-17%2C_DD_35_HDR.jpg/960px-Iglesia_de_San_Pantale%C3%B3n%2C_Ohrid%2C_Macedonia%2C_2014-04-17%2C_DD_35_HDR.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Pantale%C3%B3n,_Ohrid,_Macedonia,_2014-04-17,_DD_35_HDR.jpg",
    "title": "Iglesia de San Pantaleón, Ohrid, Macedonia, 2014-04-17, DD 35 HDR",
    "license": "CC BY-SA 3.0",
    "artist": "Diego Delso"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Battle_of_Ohrid_%2881765048%29.jpg/960px-Battle_of_Ohrid_%2881765048%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Battle_of_Ohrid_(81765048).jpg",
+   "title": "Battle of Ohrid (81765048)",
+   "license": "Public domain",
+   "artist": "Philipp Lonicer"
   }
  ],
  "Salento": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Byzantine_and_Longobard_Italy_-_600_AD.png/960px-Byzantine_and_Longobard_Italy_-_600_AD.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Byzantine_and_Longobard_Italy_-_600_AD.png",
-   "title": "Byzantine and Longobard Italy - 600 AD",
-   "license": "CC BY 4.0",
-   "artist": "Shuaaa2"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/S._Maria_al_Bagno_-_Nard%C3%B2_%28LE%29.JPG/960px-S._Maria_al_Bagno_-_Nard%C3%B2_%28LE%29.JPG",
    "page": "https://commons.wikimedia.org/wiki/File:S._Maria_al_Bagno_-_Nard%C3%B2_(LE).JPG",
    "title": "S. Maria al Bagno - Nardò (LE)",
    "license": "CC BY-SA 3.0",
    "artist": "Freddyballo"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_heel_of_the_boot_of_Italy.jpeg/960px-The_heel_of_the_boot_of_Italy.jpeg",
-   "page": "https://commons.wikimedia.org/wiki/File:The_heel_of_the_boot_of_Italy.jpeg",
-   "title": "The heel of the boot of Italy",
-   "license": "Public domain",
-   "artist": "Chris Hadfield @ NASA"
-  },
-  {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Taranto_gulf_from_sat.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Taranto_gulf_from_sat.jpg",
-   "title": "Taranto gulf from sat",
-   "license": "Public domain",
-   "artist": "NASA"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Ceroxylon_quindiuense_2.png/960px-Ceroxylon_quindiuense_2.png",
@@ -3299,23 +3278,30 @@ window.AtlasPhotos={
    "title": "Sobralia in Colombia",
    "license": "CC BY-SA 2.0",
    "artist": "Edgar from Ibagué, Colombia"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Byzantine_and_Longobard_Italy_-_600_AD.png/960px-Byzantine_and_Longobard_Italy_-_600_AD.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Byzantine_and_Longobard_Italy_-_600_AD.png",
+   "title": "Byzantine and Longobard Italy - 600 AD",
+   "license": "CC BY 4.0",
+   "artist": "Shuaaa2"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/The_heel_of_the_boot_of_Italy.jpeg/960px-The_heel_of_the_boot_of_Italy.jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_heel_of_the_boot_of_Italy.jpeg",
+   "title": "The heel of the boot of Italy",
+   "license": "Public domain",
+   "artist": "Chris Hadfield @ NASA"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Taranto_gulf_from_sat.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Taranto_gulf_from_sat.jpg",
+   "title": "Taranto gulf from sat",
+   "license": "Public domain",
+   "artist": "NASA"
   }
  ],
  "Gyumri": [
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2014_Prowincja_Szirak%2C_Giumri%2C_Urz%C4%85d_Miasta_%2808%29.jpg/960px-2014_Prowincja_Szirak%2C_Giumri%2C_Urz%C4%85d_Miasta_%2808%29.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2014_Prowincja_Szirak,_Giumri,_Urz%C4%85d_Miasta_(08).jpg",
-   "title": "2014 Prowincja Szirak, Giumri, Urząd Miasta (08)",
-   "license": "CC BY-SA 4.0",
-   "artist": "Marcin Konsek"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%2C_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg/960px-2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%2C_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F,_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg",
-   "title": "2024 08 Мать-Армения, Гюмри",
-   "license": "CC BY-SA 4.0",
-   "artist": "Well-read MountainMan"
-  },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Abovyan_Avenue%2C_former_Alexandrovsky_Street_in_the_Kumayri_Historic_District%2C_Gyumri%2C_08.07.2017.jpg/960px-Abovyan_Avenue%2C_former_Alexandrovsky_Street_in_the_Kumayri_Historic_District%2C_Gyumri%2C_08.07.2017.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Abovyan_Avenue,_former_Alexandrovsky_Street_in_the_Kumayri_Historic_District,_Gyumri,_08.07.2017.jpg",
@@ -3331,11 +3317,11 @@ window.AtlasPhotos={
    "artist": "AnnHairapetian"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Alexandropol_1901.jpg/960px-Alexandropol_1901.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Alexandropol_1901.jpg",
-   "title": "Alexandropol 1901",
-   "license": "Public domain",
-   "artist": "en:H. F. B. Lynch"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%2C_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg/960px-2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F%2C_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_08_%D0%9C%D0%B0%D1%82%D1%8C-%D0%90%D1%80%D0%BC%D0%B5%D0%BD%D0%B8%D1%8F,_%D0%93%D1%8E%D0%BC%D1%80%D0%B8.jpg",
+   "title": "2024 08 Мать-Армения, Гюмри",
+   "license": "CC BY-SA 4.0",
+   "artist": "Well-read MountainMan"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Amenaprkich.jpg/960px-Amenaprkich.jpg",
@@ -3343,6 +3329,20 @@ window.AtlasPhotos={
    "title": "Amenaprkich",
    "license": "CC BY-SA 4.0",
    "artist": "Armenak Margarian"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/2014_Prowincja_Szirak%2C_Giumri%2C_Urz%C4%85d_Miasta_%2808%29.jpg/960px-2014_Prowincja_Szirak%2C_Giumri%2C_Urz%C4%85d_Miasta_%2808%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2014_Prowincja_Szirak,_Giumri,_Urz%C4%85d_Miasta_(08).jpg",
+   "title": "2014 Prowincja Szirak, Giumri, Urząd Miasta (08)",
+   "license": "CC BY-SA 4.0",
+   "artist": "Marcin Konsek"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Alexandropol_1901.jpg/960px-Alexandropol_1901.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Alexandropol_1901.jpg",
+   "title": "Alexandropol 1901",
+   "license": "Public domain",
+   "artist": "en:H. F. B. Lynch"
   }
  ],
  "Essaouira": [
@@ -3391,23 +3391,16 @@ window.AtlasPhotos={
  ],
  "Suva": [
   {
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/ANZ_Stadium_Fiji.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:ANZ_Stadium_Fiji.jpg",
-   "title": "ANZ Stadium Fiji",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Clock_Tower_Suva_MatthiasSuessen-8428.jpg/960px-Clock_Tower_Suva_MatthiasSuessen-8428.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Clock_Tower_Suva_MatthiasSuessen-8428.jpg",
+   "title": "Clock Tower Suva MatthiasSuessen-8428",
    "license": "CC BY-SA 3.0",
-   "artist": "Stemoc"
+   "artist": "User:Matthias Süßen"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Carnegie_Library_Suva_MatthiasSuessen-8049.jpg/960px-Carnegie_Library_Suva_MatthiasSuessen-8049.jpg",
    "page": "https://commons.wikimedia.org/wiki/File:Carnegie_Library_Suva_MatthiasSuessen-8049.jpg",
    "title": "Carnegie Library Suva MatthiasSuessen-8049",
-   "license": "CC BY-SA 3.0",
-   "artist": "User:Matthias Süßen"
-  },
-  {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Clock_Tower_Suva_MatthiasSuessen-8428.jpg/960px-Clock_Tower_Suva_MatthiasSuessen-8428.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Clock_Tower_Suva_MatthiasSuessen-8428.jpg",
-   "title": "Clock Tower Suva MatthiasSuessen-8428",
    "license": "CC BY-SA 3.0",
    "artist": "User:Matthias Süßen"
   },
@@ -3431,6 +3424,13 @@ window.AtlasPhotos={
    "title": "Fiji Times Suva MatthiasSuessen-8438",
    "license": "CC BY-SA 3.0",
    "artist": "User:Matthias Süßen"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/ANZ_Stadium_Fiji.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ANZ_Stadium_Fiji.jpg",
+   "title": "ANZ Stadium Fiji",
+   "license": "CC BY-SA 3.0",
+   "artist": "Stemoc"
   }
  ],
  "Loja, Ecuador": [
@@ -3442,11 +3442,11 @@ window.AtlasPhotos={
    "artist": "The_lifted_lorax ( talk ) ( Uploads )"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Collage_Loja.png/960px-Collage_Loja.png",
-   "page": "https://commons.wikimedia.org/wiki/File:Collage_Loja.png",
-   "title": "Collage Loja",
-   "license": "CC BY-SA 4.0",
-   "artist": "David C. S."
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/LojaCityGates.JPG/960px-LojaCityGates.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:LojaCityGates.JPG",
+   "title": "LojaCityGates",
+   "license": "Public domain",
+   "artist": "The lifted lorax at English Wikipedia"
   },
   {
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Kartodromo_Municipal.JPG/960px-Kartodromo_Municipal.JPG",
@@ -3470,11 +3470,11 @@ window.AtlasPhotos={
    "artist": "Jaimalalatete"
   },
   {
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/LojaCityGates.JPG/960px-LojaCityGates.JPG",
-   "page": "https://commons.wikimedia.org/wiki/File:LojaCityGates.JPG",
-   "title": "LojaCityGates",
-   "license": "Public domain",
-   "artist": "The lifted lorax at English Wikipedia"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Collage_Loja.png/960px-Collage_Loja.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Collage_Loja.png",
+   "title": "Collage Loja",
+   "license": "CC BY-SA 4.0",
+   "artist": "David C. S."
   }
  ]
 };
