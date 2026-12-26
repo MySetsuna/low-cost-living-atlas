@@ -2,11 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b3a26">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Atlas">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <title>Low-Cost Living Atlas · 低成本安身地图</title>
@@ -560,6 +557,16 @@ body.filter-open #tagPanel{display:block}
 .feed-info{bottom:calc(var(--dock-h) + 12px + env(safe-area-inset-bottom))}
 .feed-rail{bottom:calc(var(--dock-h) + 24px + env(safe-area-inset-bottom))}
 .feed-hint{bottom:calc(var(--dock-h) + 14px + env(safe-area-inset-bottom))}
+
+/* ===== v20261226j subtraction: crash diagnosis, no heavy effects ===== */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.view-feed::before{display:none!important;filter:none!important}
+#feed{overflow:hidden!important;scroll-snap-type:none!important}
+.feed-photos{overflow:hidden!important;scroll-snap-type:none!important}
+.feed-photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:64px;border:0;border-radius:12px;background:rgba(10,14,8,.45);color:#fff;font-size:26px;cursor:pointer}
+.feed-photo-nav.prev{left:8px}.feed-photo-nav.next{right:8px}
+.feed-nav{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:5;display:flex;flex-direction:column;gap:8px}
+.feed-nav button{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,8,.45);color:#fff;font-size:18px;cursor:pointer}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -571,7 +578,7 @@ body.filter-open #tagPanel{display:block}
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226i</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226j</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -611,7 +618,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226i';
+const _loaded={};const ASSET_V='20261226j';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -636,38 +643,14 @@ function ensureFull(){if(_fullP)return _fullP;
 const ensurePhotos=()=>loadData('photos','photos.js','AtlasPhotos');
 const ensureSources=()=>loadData('sources','sources.js','AtlasSources');
 const ensureTreasure=()=>loadScript('treasure.js');
-// ===== IndexedDB cache for big metadata JSON (photos/sources/places-full) =====
-// First visit: fetch + JSON.parse + store structured object. Repeat visits:
-// read from IDB (structured clone, no big-JS parse). Key includes ASSET_V;
-// old versions pruned. Images themselves are NOT stored, only URL metadata.
-// Any IDB failure -> memory / plain script fallback.
-const _idbP=(()=>{try{if(!window.indexedDB)return Promise.resolve(null);
- return new Promise(res=>{const r=indexedDB.open('low-cost-atlas',1);
-  r.onupgradeneeded=()=>{r.result.createObjectStore('meta');};
-  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);});
- }catch(e){return Promise.resolve(null);}})();
-function idbGet(key){return _idbP.then(db=>{if(!db)return null;
- return new Promise(res=>{try{const q=db.transaction('meta').objectStore('meta').get(key);
-  q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null);}});});}
-function idbPut(key,val){return _idbP.then(db=>{if(!db)return;
- try{const tx=db.transaction('meta','readwrite');const st=tx.objectStore('meta');st.put(val,key);
-  const cur=st.getAllKeys();cur.onsuccess=()=>{(cur.result||[]).forEach(k=>{if(typeof k==='string'&&!k.endsWith('@'+ASSET_V))st.delete(k);});};
- }catch(e){}});}
+// v20261226j: IndexedDB removed (structured-clone of 300KB+ objects on
+// repeat visits is a crash suspect on iOS). Plain lazy script load only,
+// and only when detail/agent actually needs the data.
 const _dataP={};
 function loadData(name,url,globalName){
  if(window[globalName])return Promise.resolve();
  if(_dataP[name])return _dataP[name];
- _dataP[name]=(async()=>{
-  const key=name+'@'+ASSET_V;
-  const cached=await idbGet(key);
-  if(cached){window[globalName]=cached;return;}
-  try{
-   const r=await fetch(url+'?v='+ASSET_V);if(!r.ok)throw new Error(r.status);
-   const txt=await r.text();
-   const json=txt.slice(txt.indexOf('=')+1).trim().replace(/;\s*$/,'');
-   const obj=JSON.parse(json);window[globalName]=obj;idbPut(key,obj);
-  }catch(e){await loadScript(url);}
- })();
+ _dataP[name]=loadScript(url);
  return _dataP[name];}
 
 let _agentP=null;
@@ -779,7 +762,7 @@ function toggleTags(){tagsExpanded=!tagsExpanded;renderTags();}
 // ===== Compute worker: filter/search/sort/freedom/facet counts off main thread =====
 let _worker=null,_workerReady=false,_computeSeq=0;const _computeWaiters={};
 let _facetCounts=null;
-function initWorker(){
+function initWorker(){return; // v20261226j worker disabled
  try{
   if(!window.Worker||!PLACES.length||!D)return;
   _worker=new Worker('worker.js?v='+ASSET_V);
@@ -830,19 +813,33 @@ function feedOrdered(list){if(!_feedRank)reshuffleFeed();
  return list.slice().sort((a,b)=>(_feedRank.get(a.i)??a.i)-(_feedRank.get(b.i)??b.i));}
 function feedItemHtml({p,i},idx){
  const name=D.displayName(p,S.state.lang);
- const ph=photosFor(p);const slides=ph.length?ph.map((x,j)=>'<div class="feed-slide"><img alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" data-src="'+thumbAt(x.url,feedImgW())+'"></div>').join(''):'<div class="feed-slide">'+coverImg(p,false)+'</div>';
- return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+(ph.length>1?'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'')+'<div class="feed-grad"></div>'+
+ const ph=photosFor(p);
+ const first=(ph.length?ph[0].url:null)||p.cover;
+ const img=first?'<img alt="'+name+'" loading="eager" decoding="async" fetchpriority="high" onload="this.classList.add(\'ld\')" src="'+thumbAt(first,500)+'">'
+  :'<img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'">';
+ const nav=ph.length>1?'<button class="feed-photo-nav prev" onclick="feedPhoto('+i+',-1,event)" aria-label="Previous photo">\u2039</button><button class="feed-photo-nav next" onclick="feedPhoto('+i+',1,event)" aria-label="Next photo">\u203a</button>'
+  +'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'"><div class="feed-slide">'+img+'</div></div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
+ '<div class="feed-nav"><button onclick="feedGo(-1)" aria-label="Previous place">\u2191</button><button onclick="feedGo(1)" aria-label="Next place">\u2193</button></div>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
- '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</div>'+
- '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">· '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
- '<div class="ffeat">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' · '))+'</div>'+
+ '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' \u00b7 '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' \u00b7 '))+'</div>'+
+ '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">\u00b7 '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
+ '<div class="ffeat">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' \u00b7 '))+'</div>'+
  ((p.subTags&&p.subTags.length&&S.state.lang==='zh-CN')?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
  '</div><div class="feed-rail">'+
- '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
- '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' · '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
- '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
+ '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' \u00b7 '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
+ '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
+ '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
+window.feedPhoto=function(i,dir,ev){if(ev)ev.stopPropagation();
+ const item=document.querySelector('.feed-item');if(!item)return;
+ const ph=photosFor(PLACES[i]);if(ph.length<2)return;
+ const cur=((+item.dataset.photo||0)+dir+ph.length)%ph.length;
+ item.dataset.photo=cur;
+ const img=item.querySelector('.feed-slide img');
+ if(img){img.src=thumbAt(ph[cur].url,500);}
+ item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));};
 
 // ===== Feed photo carousel: horizontal swipe + autoplay (single timer) =====
 let _carTimer=null,_carPausedUntil=0,_carActive=null;
@@ -863,7 +860,7 @@ function carActiveItem(){const feed=$('#feed');if(!feed||!feed.children.length)r
  const idx=Math.max(0,Math.min(feed.children.length-1,Math.round(feed.scrollTop/Math.max(1,feed.clientHeight))));
  return feed.children[idx]&&feed.children[idx].classList.contains('feed-item')?feed.children[idx]:null;}
 function carStop(){if(_carTimer){clearInterval(_carTimer);_carTimer=null;}}
-function carStart(){carStop();
+function carStart(){carStop();return; // v20261226j autoplay removed
  if(_reduceMotion()||viewMode!=='feed')return;
  _carTimer=setInterval(()=>{
   if(viewMode!=='feed'||document.hidden||Date.now()<_carPausedUntil)return;
@@ -880,17 +877,7 @@ function loadSlide(item,j,pri){const sc=carSlides(item);if(!sc)return;
  if(img){try{img.fetchPriority=pri||'low';}catch(e){}img.src=img.dataset.src;img.removeAttribute('data-src');}}
 // Preload current feed image at high priority; prefetch neighbours at low
 // priority via <link> (HTTP/SW cache only, no extra decoded bitmaps in DOM).
-let _preLinks=[];
-function feedPreload(idx){_preLinks.forEach(l=>l.remove());_preLinks=[];
- if(_saveData()||!_feedList.length)return;
- const mk=(href,rel,pri)=>{if(!href)return;const l=document.createElement('link');
-  l.rel=rel;l.as='image';l.href=href;try{l.fetchPriority=pri;}catch(e){}
-  document.head.appendChild(l);_preLinks.push(l);};
- const urlAt=k=>{const x=_feedList[k];if(!x)return null;const ph=photosFor(x.p);
-  const u=(ph.length?ph[0].url:null)||x.p.cover;return u?thumbAt(u,feedImgW()):null;};
- mk(urlAt(idx),'preload','high');
- const idle=window.requestIdleCallback||(fn=>setTimeout(fn,600));
- idle(()=>{mk(urlAt(idx+1),'prefetch','low');mk(urlAt(idx-1),'prefetch','low');},{timeout:2500});}
+function feedPreload(idx){/* v20261226j: no preload/prefetch links */}
 function hydrateItem(item,full){if(!item||item.dataset.hydrated)return;item.dataset.hydrated='1';
  const sc=carSlides(item);if(!sc)return;
  loadSlide(item,0,'high');
@@ -914,18 +901,29 @@ function setupCarousels(){const feed=$('#feed');if(!feed)return;
  if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
   feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;feedWindow();});}},{passive:true});}
  _feedCur=-1;feedWindow();carStart();}
-let _feedRenderSeq=0;
+// v20261226j: feed renders exactly ONE place. No 80-item snap list, no
+// nested horizontal scrollers. Swipe/wheel/keys/buttons change index.
+let _feedIdx=0;
+window.feedGo=function(dir){
+ if(!_feedList.length)return;
+ _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx+dir));
+ renderFeed();};
 function renderFeed(){const feed=$('#feed');if(!feed)return;
- const seq=++_feedRenderSeq;const list=_feedList;
- if(!list.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
- feed.innerHTML='';let idx=0;
- const step=()=>{if(seq!==_feedRenderSeq||viewMode!=='feed')return;
-  const end=Math.min(list.length,idx+10);
-  feed.insertAdjacentHTML('beforeend',list.slice(idx,end).map((x,j)=>feedItemHtml(x,idx+j)).join(''));
-  idx=end;
-  if(idx===10||idx>=list.length)setupCarousels();
-  if(idx<list.length)requestAnimationFrame(step);};
- step();}
+ if(!_feedList.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
+ _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx));
+ const x=_feedList[_feedIdx];
+ feed.innerHTML=feedItemHtml(x,_feedIdx);
+ feed.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));}
+(function(){const feed=document.getElementById('feed');if(!feed)return;
+ let y0=null,x0=null;
+ feed.addEventListener('touchstart',e=>{const t=e.changedTouches[0];y0=t.clientY;x0=t.clientX;},{passive:true});
+ feed.addEventListener('touchend',e=>{if(y0==null||viewMode!=='feed')return;
+  const t=e.changedTouches[0],dy=y0-t.clientY,dx=x0-t.clientX;y0=null;
+  if(Math.abs(dy)>56&&Math.abs(dy)>Math.abs(dx)*1.4)feedGo(dy>0?1:-1);},{passive:true});
+ let wheelLock=0;
+ feed.addEventListener('wheel',e=>{if(viewMode!=='feed')return;
+  const now=Date.now();if(now-wheelLock<450||Math.abs(e.deltaY)<24)return;
+  wheelLock=now;feedGo(e.deltaY>0?1:-1);},{passive:true});})();
 async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  const {seq,list:raw}=await computeList(sort);
@@ -951,7 +949,7 @@ const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  if(_gridShown>=_gridList.length){if(sen)sen.remove();}
  else if(sen)gridIo.observe(sen);
 }),{rootMargin:'600px'});
-const _renderGrid=renderGrid;renderGrid=function(){if(viewMode!=='feed'&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(()=>_renderGrid());}else _renderGrid();};
+// v20261226j: View Transition removed (full-page snapshot on iOS)
 function resetFilters(){activeFacet='all';query='';$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
 let lastFocus=null;
 async function openPlace(i){if(!booted)return;lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
@@ -1127,10 +1125,7 @@ document.addEventListener('keydown',e=>{
  const tag=(e.target&&e.target.tagName)||'';
  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
  if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='PageDown'||e.key==='PageUp'){
-  e.preventDefault();const feed=$('#feed');const h=feed.clientHeight;
-  const curIdx=Math.round(feed.scrollTop/h);
-  const next=Math.max(0,Math.min(_feedList.length-1,curIdx+((e.key==='ArrowDown'||e.key==='PageDown')?1:-1)));
-  feed.scrollTo({top:next*h,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
+  e.preventDefault();feedGo((e.key==='ArrowDown'||e.key==='PageDown')?1:-1);}});
 
 // ===== Agent entry: chat + recommendation + life simulation =====
 let sim=null,simLive=null,lastIntent=null;
@@ -1245,16 +1240,7 @@ function initSettings(){
  $('#sortSel').addEventListener('change',renderGrid);
 }
 
-// fullscreen feed: blurred backdrop follows current cover (desktop side extension)
-(function(){const feed=document.getElementById('feed');if(!feed)return;let tick=false;
- function sync(){tick=false;if(!matchMedia('(min-width:761px)').matches)return;const h=feed.clientHeight||1;const idx=Math.max(0,Math.min(_feedList.length-1,Math.round(feed.scrollTop/h)));
-  const item=feed.children[idx];const img=item&&item.querySelector('img');const src=img&&(img.currentSrc||img.src);
-  if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');}
- feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(sync);}},{passive:true});
- const orig=window.renderFeed;if(typeof orig==='function'){window.renderFeed=function(){orig();requestAnimationFrame(sync);};}
-})();
-
-
+// v20261226j: blurred backdrop follower removed
 // ===== Standalone language switcher (feed + cards + map) =====
 function langList(){return window.AtlasI18n?AtlasI18n.LANGS:[{code:'en',name:'English'},{code:'zh-CN',name:'简体中文'}];}
 function syncLangBtn(){const el=document.getElementById('langBtnCode');if(!el||!S)return;
@@ -1312,8 +1298,7 @@ window.setView=function(v){const _wasFeed=viewMode==='feed';document.body.classL
  const tb=document.querySelector('.toolbar');
  if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(v==='map'&&booted)initWorld();
- else if(v==='feed'&&booted){if(!_wasFeed)reshuffleFeed();const hadPhotos=!!window.AtlasPhotos;const _fe=$('#feed');if(!(hadPhotos&&_fe&&_fe.querySelector('.feed-item')))renderGrid();
-  if(!hadPhotos)ensurePhotos().then(()=>{if(viewMode==='feed'){const f=$('#feed');const st=f?f.scrollTop:0;renderFeed();if(f)f.scrollTop=st;}}).catch(()=>{});}
+ else if(v==='feed'&&booted){if(!_wasFeed){reshuffleFeed();_feedIdx=0;}renderGrid();}
  else if(v==='list'&&booted)renderGrid();
  else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
 // default: remembered choice, else feed on mobile / cards on desktop
@@ -1322,9 +1307,9 @@ try{const saved=localStorage.getItem('atlas-view');
  initialView=['feed','list','map'].includes(saved)?saved
   :(matchMedia('(max-width: 760px)').matches?'feed':'list');}catch(e){}
 viewMode=initialView;document.body.className='view-'+initialView;
-let _appH=0,_appHT=null;function syncAppH(){clearTimeout(_appHT);_appHT=setTimeout(()=>{const h=Math.round((window.visualViewport&&visualViewport.height)||innerHeight);if(Math.abs(h-_appH)<24)return;_appH=h;document.documentElement.style.setProperty('--app-h',h+'px');},120);}
+let _appH=0,_appHT=null;function syncAppH(){clearTimeout(_appHT);_appHT=setTimeout(()=>{const h=Math.round(innerHeight);if(Math.abs(h-_appH)<24)return;_appH=h;document.documentElement.style.setProperty('--app-h',h+'px');},120);}
 syncAppH();addEventListener('resize',syncAppH);addEventListener('orientationchange',()=>setTimeout(syncAppH,120));
-if(window.visualViewport)visualViewport.addEventListener('resize',syncAppH);
+// v20261226j: visualViewport listener removed (resize churn on iOS)
 addEventListener('resize',()=>{const tb=document.querySelector('.toolbar');if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');});
 try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('chips-hidden');}catch(e){}
 (async function boot(){
@@ -1347,28 +1332,9 @@ try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('ch
  }
 })();
 
-// Service Worker: cache static assets + viewed images (see sw.js).
-// Registered after first paint; versioned caches prevent stale shells.
-// PWA install: capture prompt, surface only in Settings (no nagging banner)
-let _installPrompt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();_installPrompt=e;
- const b=document.getElementById('installBtn');if(b)b.hidden=false;});
-addEventListener('appinstalled',()=>{_installPrompt=null;
- const b=document.getElementById('installBtn');if(b)b.hidden=true;});
-document.addEventListener('click',async e=>{
- if(e.target&&e.target.id==='installBtn'&&_installPrompt){
-  _installPrompt.prompt();try{await _installPrompt.userChoice;}catch(_){}
-  _installPrompt=null;e.target.hidden=true;}});
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
- const regSW=()=>navigator.serviceWorker.register('sw.js?v='+ASSET_V).then(reg=>{
-  reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;
-   nw.addEventListener('statechange',()=>{
-    if(nw.state==='installed'&&navigator.serviceWorker.controller){
-     const t=document.getElementById('errToast')||document.createElement('div');
-     t.id='errToast';t.setAttribute('role','status');document.body.appendChild(t);
-     t.innerHTML='\u2728 New version ready. <button onclick="location.reload()">Refresh</button>';
-     t.style.display='block';}});});
- }).catch(()=>{});
- if(document.readyState==='complete')setTimeout(regSW,1200);
- else addEventListener('load',()=>setTimeout(regSW,1200));}
+// v20261226j: Service Worker self-unregister + cache purge. Old SW cached
+// shells/images and mixed versions; remove it entirely for diagnosis.
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.getRegistrations().then(regs=>regs.forEach(r=>r.unregister())).catch(()=>{});
+ if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{});}
 </script></body></html>
