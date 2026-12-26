@@ -472,7 +472,7 @@ body.view-feed #dockBar{background:linear-gradient(0deg,rgba(5,8,4,.72),rgba(5,8
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226f</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226g</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -512,7 +512,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226f';
+const _loaded={};const ASSET_V='20261226g';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -530,13 +530,47 @@ function loadLeaflet(){if(window.L)return Promise.resolve(window.L);
  return _leafletP;}
 let _fullP=null;
 function ensureFull(){if(_fullP)return _fullP;
- _fullP=loadScript('places-full.js').then(()=>{
+ _fullP=loadData('places-full','places-full.js','__PLACES_FULL__').then(()=>{
   const full=window.__PLACES_FULL__||[];
   PLACES.forEach((p,i)=>{if(full[i])Object.assign(p,full[i]);});});
  return _fullP;}
-const ensurePhotos=()=>loadScript('photos.js');
-const ensureSources=()=>loadScript('sources.js');
+const ensurePhotos=()=>loadData('photos','photos.js','AtlasPhotos');
+const ensureSources=()=>loadData('sources','sources.js','AtlasSources');
 const ensureTreasure=()=>loadScript('treasure.js');
+// ===== IndexedDB cache for big metadata JSON (photos/sources/places-full) =====
+// First visit: fetch + JSON.parse + store structured object. Repeat visits:
+// read from IDB (structured clone, no big-JS parse). Key includes ASSET_V;
+// old versions pruned. Images themselves are NOT stored, only URL metadata.
+// Any IDB failure -> memory / plain script fallback.
+const _idbP=(()=>{try{if(!window.indexedDB)return Promise.resolve(null);
+ return new Promise(res=>{const r=indexedDB.open('low-cost-atlas',1);
+  r.onupgradeneeded=()=>{r.result.createObjectStore('meta');};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null);});
+ }catch(e){return Promise.resolve(null);}})();
+function idbGet(key){return _idbP.then(db=>{if(!db)return null;
+ return new Promise(res=>{try{const q=db.transaction('meta').objectStore('meta').get(key);
+  q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null);}catch(e){res(null);}});});}
+function idbPut(key,val){return _idbP.then(db=>{if(!db)return;
+ try{const tx=db.transaction('meta','readwrite');const st=tx.objectStore('meta');st.put(val,key);
+  const cur=st.getAllKeys();cur.onsuccess=()=>{(cur.result||[]).forEach(k=>{if(typeof k==='string'&&!k.endsWith('@'+ASSET_V))st.delete(k);});};
+ }catch(e){}});}
+const _dataP={};
+function loadData(name,url,globalName){
+ if(window[globalName])return Promise.resolve();
+ if(_dataP[name])return _dataP[name];
+ _dataP[name]=(async()=>{
+  const key=name+'@'+ASSET_V;
+  const cached=await idbGet(key);
+  if(cached){window[globalName]=cached;return;}
+  try{
+   const r=await fetch(url+'?v='+ASSET_V);if(!r.ok)throw new Error(r.status);
+   const txt=await r.text();
+   const json=txt.slice(txt.indexOf('=')+1).trim().replace(/;\s*$/,'');
+   const obj=JSON.parse(json);window[globalName]=obj;idbPut(key,obj);
+  }catch(e){await loadScript(url);}
+ })();
+ return _dataP[name];}
+
 let _agentP=null;
 function ensureAgent(){if(window.AtlasAgent)return Promise.resolve();
  if(_agentP)return _agentP;
@@ -574,15 +608,18 @@ function fallbackImg(p){const t=(p.tag||'')+(p.subTags||[]).join('');
  return 'assets/town.webp';}
 const coverCache={};
 async function loadCover(img){
+ if(img.dataset.src){img.src=img.dataset.src;return;}
  const title=img.dataset.wiki; if(!title){img.src=img.dataset.fallback;return;}
  if(coverCache[title]){img.src=coverCache[title];return;}
  try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title));
   const j=await r.json();const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
   if(src){coverCache[title]=src;img.src=src;}else img.src=img.dataset.fallback;
  }catch(e){img.src=img.dataset.fallback;}}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){loadCover(e.target);io.unobserve(e.target);}}),{rootMargin:'200px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{const img=e.target;
+ if(e.isIntersecting){if(img.dataset.src){img.src=img.dataset.src;}else if(img.dataset.wiki)loadCover(img);}
+ else if(img.src&&img.dataset.src){img.removeAttribute('src');}}),{rootMargin:'300px'});
 function coverImg(p,eager){const ph=photosFor(p);const first=(ph.length?ph[0].url:null)||p.cover;
- return '<img alt="'+D.displayName(p,S.state.lang)+'" loading="'+(eager?'eager':'lazy')+'" decoding="async" '+(first?'src="'+first+'"':'data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'" src="'+fallbackImg(p)+'"')+'>';}
+ return '<img alt="'+D.displayName(p,S.state.lang)+'" loading="lazy" decoding="async" '+(first?'data-src="'+thumb640(first)+'"':'data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'"')+'>';}
 let query='';
 function visible(p){const tagOk=activeFacet==='all'||(D&&D.facetKeys(p).includes(activeFacet));
  if(!tagOk)return false;if(!query)return true;
@@ -604,7 +641,7 @@ function renderMarkers(){if(!worldMap||!window.L)return;markers.forEach(m=>world
   const icon=L.divIcon({className:'',html:'<div class="price-pin">'+fmt(p.costMid)+'</div>',iconSize:[64,24],iconAnchor:[32,12]});
   markers.push(L.marker([p.lat,p.lng],{icon}).addTo(worldMap)
    .bindTooltip(D.displayName(p,S.state.lang)+' · '+(S.state.lang==='zh-CN'?p.tag:D.facetKeys(p).slice(0,2).map(k=>dt(k)).join(' · '))+' · '+t('freedom')+' '+fmtFree(freeMonths(p))).on('click',()=>openPlace(i)));});}
-function facetCount(k){return PLACES.filter(p=>D.facetKeys(p).includes(k)).length;}
+function facetCount(k){if(_facetCounts)return _facetCounts[k]||0;return PLACES.filter(p=>D.facetKeys(p).includes(k)).length;}
 function tagBtn(k){const on=activeFacet===k;const label=k==='all'?t('all'):dt(k);
  const cnt=k==='all'?PLACES.length:facetCount(k);
  return '<button class="tag'+(on?' on':'')+'" data-f="'+k+'" aria-pressed="'+on+'">'+label+'<span class="cnt">'+cnt+'</span></button>';}
@@ -623,6 +660,40 @@ function renderTags(){if(!D)return;
  }
  document.querySelectorAll('#tagBody .tag').forEach(b=>b.onclick=()=>{activeFacet=b.dataset.f;renderTags();renderGrid();renderMarkers();});}
 function toggleTags(){tagsExpanded=!tagsExpanded;renderTags();}
+
+// ===== Compute worker: filter/search/sort/freedom/facet counts off main thread =====
+let _worker=null,_workerReady=false,_computeSeq=0;const _computeWaiters={};
+let _facetCounts=null;
+function initWorker(){
+ try{
+  if(!window.Worker||!PLACES.length||!D)return;
+  _worker=new Worker('worker.js?v='+ASSET_V);
+  _worker.onmessage=e=>{const m=e.data||{};
+   if(m.type==='ready'){_workerReady=true;_facetCounts=m.counts;renderTags();}
+   else if(m.type==='result'&&_computeWaiters[m.seq]){_computeWaiters[m.seq](m.list);delete _computeWaiters[m.seq];}};
+  _worker.onerror=()=>{_workerReady=false;_worker=null;};
+  const data=PLACES.map(p=>({name:p.name,costMid:p.costMid,facets:D.facetKeys(p),
+   search:(p.name+' '+p.country+' '+p.tag+' '+(p.subTags||[]).join(' ')+' '+(p.nameEn||'')+' '+
+    D.facetKeys(p).map(k=>D.t(k,'zh-CN')+' '+D.t(k,'en')+' '+D.t(k,S.state.lang)).join(' ')).toLowerCase()}));
+  _worker.postMessage({type:'init',data});
+ }catch(e){_worker=null;}}
+function computeList(sort){
+ const seq=++_computeSeq;
+ const msg={facet:activeFacet,query,sort,savings:savings()};
+ if(_worker&&_workerReady){
+  return new Promise(res=>{_computeWaiters[seq]=list=>res({seq,list});
+   _worker.postMessage(Object.assign({type:'compute',seq},msg));});}
+ // Fallback: time-sliced main-thread compute (chunks of 20, yield via rAF/idle)
+ return new Promise(res=>{const out=[];let i=0;
+  const step=()=>{const end=Math.min(PLACES.length,i+20);
+   for(;i<end;i++){const p=PLACES[i];
+    if(msg.facet!=='all'&&!D.facetKeys(p).includes(msg.facet))continue;
+    if(msg.query&&!(p.name+' '+p.country+' '+p.tag+' '+(p.subTags||[]).join(' ')+' '+(p.nameEn||'')).toLowerCase().includes(msg.query))continue;
+    out.push({i,free:freeMonths(p)});}
+   if(i<PLACES.length){(window.requestIdleCallback||requestAnimationFrame)(step);return;}
+   out.sort((a,b)=>sort==='freedom'?b.free-a.free:sort==='name'?PLACES[a.i].name.localeCompare(PLACES[b.i].name):PLACES[a.i].costMid-PLACES[b.i].costMid);
+   res({seq,list:out});};
+  step();});}
 let _gridList=[],_gridShown=0;const GRID_BATCH=24;
 function cardHtml({p,i},idx){
   return '<article class="card"><button class="card-main" onclick="openPlace('+i+')" aria-label="'+D.displayName(p,S.state.lang)+'">'+coverImg(p,idx<4)+'<span class="b"><h3>'+D.displayName(p,S.state.lang)+'</h3>'+
@@ -705,16 +776,26 @@ function setupCarousels(){const feed=$('#feed');if(!feed)return;
  if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
   feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;feedWindow();});}},{passive:true});}
  _feedCur=-1;feedWindow();carStart();}
+let _feedRenderSeq=0;
 function renderFeed(){const feed=$('#feed');if(!feed)return;
- feed.innerHTML=_feedList.length?_feedList.map(feedItemHtml).join('')
-  :'<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
- setupCarousels();}
-function renderGrid(){const list=PLACES.map((p,i)=>({p,i})).filter(x=>visible(x.p));
+ const seq=++_feedRenderSeq;const list=_feedList;
+ if(!list.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
+ feed.innerHTML='';let idx=0;
+ const step=()=>{if(seq!==_feedRenderSeq||viewMode!=='feed')return;
+  const end=Math.min(list.length,idx+10);
+  feed.insertAdjacentHTML('beforeend',list.slice(idx,end).map((x,j)=>feedItemHtml(x,idx+j)).join(''));
+  idx=end;
+  if(idx===10||idx>=list.length)setupCarousels();
+  if(idx<list.length)requestAnimationFrame(step);};
+ step();}
+async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
- list.sort((a,b)=>sort==='freedom'?freeMonths(b.p)-freeMonths(a.p):sort==='name'?a.p.name.localeCompare(b.p.name):a.p.costMid-b.p.costMid);
+ const {seq,list:raw}=await computeList(sort);
+ if(seq!==_computeSeq)return; // stale result, newer render in flight
+ const list=raw.map(x=>({p:PLACES[x.i],i:x.i}));
  $('#hint').textContent=t('placesCount',{n:list.length});
- _gridList=list;_feedList=list;if(viewMode==='feed')renderFeed();
- if(viewMode==='feed'){const g0=$('#grid');if(g0)g0.innerHTML='';return;}
+ _gridList=list;_feedList=list;
+ if(viewMode==='feed'){renderFeed();const g0=$('#grid');if(g0)g0.innerHTML='';return;}
  _gridShown=Math.min(GRID_BATCH,list.length);
  const grid=$('#grid');grid.setAttribute('aria-busy','false');
  grid.innerHTML=list.length?list.slice(0,_gridShown).map(cardHtml).join('')+(_gridShown<list.length?'<div class="grid-sentinel" id="gridSentinel"></div>':'')
@@ -1023,7 +1104,7 @@ function initSettings(){
  $('#langSel').innerHTML=(window.AtlasI18n?AtlasI18n.LANGS:[{code:'zh-CN',name:'简体中文'}]).map(l=>'<option value="'+l.code+'">'+l.name+'</option>').join('');
  $('#savings').addEventListener('input',e=>{S.setSavingsIn(+e.target.value||0);renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();});
  $('#currencySel').addEventListener('change',e=>{S.setCurrency(e.target.value);refreshAll();});
- $('#langSel').addEventListener('change',async e=>{const lang=e.target.value;try{await ensureLang(lang);}catch(err){}S.setLang(lang);refreshAll();});
+ $('#langSel').addEventListener('change',async e=>{const lang=e.target.value;try{await ensureLang(lang);}catch(err){}S.setLang(lang);initWorker();refreshAll();});
  $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderGrid();renderMarkers();});
  $('#sortSel').addEventListener('change',renderGrid);
 }
@@ -1072,7 +1153,7 @@ try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('ch
   await Promise.all([ensureLang(S.state.lang),loadScript('places-index.js')]);
   PLACES=window.PLACES||[];
   booted=true;
-  initSettings();applyI18n();syncSettingsUI();renderTags();renderGrid();setView(initialView);
+  initSettings();applyI18n();syncSettingsUI();renderTags();initWorker();renderGrid();setView(initialView);
   S.loadRates().then(()=>{syncSettingsUI();renderGrid();renderMarkers();});
   // idle-prefetch the agent bundle so the first Agent tap feels instant;
   // skipped on data-saver / slow connections, never blocks first paint
