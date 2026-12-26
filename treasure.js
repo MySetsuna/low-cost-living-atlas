@@ -5,20 +5,20 @@
 (function (root) {
 'use strict';
 const CATS = [
- {key:'market', icon:'🧺', test:t=>t.amenity==='marketplace'},
- {key:'food', icon:'🍜', test:t=>/restaurant|cafe|fast_food|food_court/.test(t.amenity||'')},
- {key:'fitness', icon:'🏃', test:t=>/fitness_centre|sports_centre|pitch|swimming_pool/.test(t.leisure||'')},
- {key:'park', icon:'🌳', test:t=>/park|garden|nature_reserve/.test(t.leisure||'')},
- {key:'beach', icon:'🏖️', test:t=>t.natural==='beach'},
- {key:'temple', icon:'🛕', test:t=>t.amenity==='place_of_worship'},
- {key:'station', icon:'🚉', test:t=>t.public_transport==='station'||/bus_station|ferry_terminal/.test(t.amenity||'')||t.railway==='station'},
- {key:'medical', icon:'🏥', test:t=>/hospital|clinic|pharmacy|doctors/.test(t.amenity||'')},
- {key:'library', icon:'📚', test:t=>t.amenity==='library'||t.amenity==='university'},
- {key:'shop', icon:'🛒', test:t=>!!t.shop},
- {key:'sight', icon:'✨', test:t=>!!t.tourism}
+ {key:'market', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9l1.5-4h13L20 9"/><path d="M4 9h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0z"/><path d="M6 14v6h12v-6"/></svg>', test:t=>t.amenity==='marketplace'},
+ {key:'food', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3"/><path d="M7 3v18"/><path d="M17 3c-2 0-3 2.5-3 5 0 2 1 3.5 3 3.5V21"/></svg>', test:t=>/restaurant|cafe|fast_food|food_court/.test(t.amenity||'')},
+ {key:'fitness', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m13 8-3 3 2 3-1 6"/><path d="m10 11-4 2"/><path d="m12 14 3 2 1 5"/></svg>', test:t=>/fitness_centre|sports_centre|pitch|swimming_pool/.test(t.leisure||'')},
+ {key:'park', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 7 10h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/></svg>', test:t=>/park|garden|nature_reserve/.test(t.leisure||'')},
+ {key:'beach', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8z"/><path d="M12 12v6a2 2 0 0 0 4 0"/></svg>', test:t=>t.natural==='beach'},
+ {key:'temple', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20v-7M10 20v-7M14 20v-7M18 20v-7"/><path d="m3 13 9-7 9 7z"/></svg>', test:t=>t.amenity==='place_of_worship'},
+ {key:'station', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="12" rx="2"/><path d="M5 11h14"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/><path d="m8 20 2-4m6 4-2-4"/></svg>', test:t=>t.public_transport==='station'||/bus_station|ferry_terminal/.test(t.amenity||'')||t.railway==='station'},
+ {key:'medical', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/><rect x="4" y="4" width="16" height="16" rx="3"/></svg>', test:t=>/hospital|clinic|pharmacy|doctors/.test(t.amenity||'')},
+ {key:'library', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>', test:t=>t.amenity==='library'||t.amenity==='university'},
+ {key:'shop', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2l2.5 11h10L21 8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>', test:t=>!!t.shop},
+ {key:'sight', icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7L19 21l-.7-1.6-2-.7 2-.7z"/></svg>', test:t=>!!t.tourism}
 ];
 function catOf(tags){ for (const c of CATS) if (c.test(tags||{})) return c.key; return 'sight'; }
-function iconOf(cat){ const c=CATS.find(x=>x.key===cat); return c?c.icon:'✨'; }
+function iconOf(cat){ const c=CATS.find(x=>x.key===cat); return c?c.icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7L19 21l-.7-1.6-2-.7 2-.7z"/></svg>'; }
 function distM(a,b,c,d){ const R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180;
  const h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;
  return Math.round(2*R*Math.asin(Math.sqrt(h))); }

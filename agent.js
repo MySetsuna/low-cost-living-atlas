@@ -176,7 +176,7 @@ function landingScenes(p,live){
    mkScene(p,T('L3t'),T('L3x'),
     [ch(T('L3a'),T('L3as'),30,7,2,6,'cost'),ch(T('L3b'),T('L3bs'),50,6,2,4,'cost'),ch(T('L3c'),T('L3cs'),-40,2,2,0,'cost')],'cost'),
    mkScene(p,T('L4t'),T('L4x',{level:inc.level,detail:inc.detail,redline:inc.redline}),
-    [ch(T('L4a'),T('L4as'),80,6,2,2,'gig'),ch(T('L4b'),T('L4bs'),40,6,3,4,'gig'),ch(T('L4c'),'⚠️ '+T('L4cs'),-100,-10,-4,0,'gig')],'gig'),
+    [ch(T('L4a'),T('L4as'),80,6,2,2,'gig'),ch(T('L4b'),T('L4bs'),40,6,3,4,'gig'),ch(T('L4c'),''+T('L4cs'),-100,-10,-4,0,'gig')],'gig'),
    mkScene(p,T('L5t'),T('L5x'),
     [ch(T('L5a'),T('L5as'),60,7,6,12,'food'),ch(T('L5b'),T('L5bs'),-90,5,2,0,'food'),ch(T('L5c'),T('L5cs'),-40,8,5,15,'farm')],'food')
   ];

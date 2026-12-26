@@ -13,8 +13,8 @@ const SKILL_NAMES=new Proxy({},{get:(t,k)=>_zh()?SKILL_NAMES_ZH[k]:SKILL_NAMES_E
 const level=xp=>Math.floor(Math.sqrt(xp/20))+1;
 const SPOT_DEEP={home:['food','learning'],farm:['nature','community'],market:['food','entertainment'],neighbor:['social','community'],work:['gig','learning'],clinic:['medical','fitness'],nature:['nature','fitness']};
 const SPOT_SKILL={home:'cook',farm:'craft',market:'cook',neighbor:'social',work:'lang',clinic:'fit',nature:'fit'};
-const CAT_NAMES_ZH={entertainment:'🎭 娱乐',fitness:'🏃 健身',learning:'📚 学习',social:'👋 社交',food:'🍜 美食',nature:'🌄 自然',medical:'🏥 医疗',gig:'💻 零工/自由职业',community:'🤝 社区',festival:'🎉 节庆'};
-const CAT_NAMES_EN={entertainment:'🎭 Entertainment',fitness:'🏃 Fitness',learning:'📚 Learning',social:'👋 Social',food:'🍜 Food',nature:'🌄 Nature',medical:'🏥 Medical',gig:'💻 Gigs / freelance',community:'🤝 Community',festival:'🎉 Festivals'};
+const CAT_NAMES_ZH={entertainment:'娱乐',fitness:'健身',learning:'学习',social:'社交',food:'美食',nature:'自然',medical:'医疗',gig:'零工/自由职业',community:'社区',festival:'节庆'};
+const CAT_NAMES_EN={entertainment:'Entertainment',fitness:'Fitness',learning:'Learning',social:'Social',food:'Food',nature:'Nature',medical:'Medical',gig:'Gigs / freelance',community:'Community',festival:'Festivals'};
 const CAT_NAMES=new Proxy({},{get:(t,k)=>_zh()?CAT_NAMES_ZH[k]:CAT_NAMES_EN[k],ownKeys:()=>Object.keys(CAT_NAMES_ZH),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
 function parsePrice(s){if(!s)return -20;const m=String(s).replace(/,/g,'').match(/¥?\s*(\d+(?:\.\d+)?)/);if(!m)return -20;let v=+m[1];if(/免费|free/i.test(s))return 0;if(v>500)v=Math.round(v/30);return -Math.min(120,Math.max(0,Math.round(v)));}
 function deepItems(p,cat){return (p.deep&&p.deep[cat])||[];}
@@ -92,10 +92,10 @@ function agentPlan(p,day,savings){
  const daily=Math.round(p.costMid/30);
  const place=D?D.displayName(p,lang):p.name;
  const lines=[
-  {agent:'🧭 '+T('planner'),text:T('planToday',{place:place,daily:'¥'+daily,likes:likes})},
-  {agent:'🗺️ '+T('localGuide'),text:T('planGuide',{fit:fit?fit.name:'—',learn:learn?learn.name:'—',soc:soc?soc.name:'—'})},
-  {agent:'🧾 '+T('ledgerMgr'),text:T('planLedger',{net:(day.money>=0?'+':'')+day.money,self:day.self})},
-  {agent:'💬 '+T('socialCoach'),text:T('planSocial',{favor:favorLevel(p)})}];
+  {agent:''+T('planner'),text:T('planToday',{place:place,daily:'¥'+daily,likes:likes})},
+  {agent:''+T('localGuide'),text:T('planGuide',{fit:fit?fit.name:'—',learn:learn?learn.name:'—',soc:soc?soc.name:'—'})},
+  {agent:''+T('ledgerMgr'),text:T('planLedger',{net:(day.money>=0?'+':'')+day.money,self:day.self})},
+  {agent:''+T('socialCoach'),text:T('planSocial',{favor:favorLevel(p)})}];
  const plan=[
   {spot:'nature',label:cat('fitness')+': '+(fit?fit.name:'—')},
   {spot:'work',label:cat('learning')+'/'+cat('gig')+': '+(learn?learn.name:(gig?gig.name:'—'))},
