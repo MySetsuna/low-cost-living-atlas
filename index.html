@@ -659,10 +659,13 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .feed-vid-badge{position:absolute;top:calc(108px + env(safe-area-inset-top));left:12px;z-index:5;background:rgba(10,14,8,.5);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 
-/* v20261226o video sound toggle */
+/* v20261226t sound default on, topbar sound button */
 /* v20261226p: no left/right photo buttons; swipe, dots, arrow keys only */
-.feed-sound-btn{position:absolute;top:calc(100px + env(safe-area-inset-top));right:12px;z-index:6;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,14,8,.5);color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.feed-sound-btn[hidden]{display:none}
+#soundBtn .snd-slash{display:none}
+#soundBtn[aria-pressed="false"] .snd-waves{display:none}
+#soundBtn[aria-pressed="false"] .snd-slash{display:block}
+#soundBtn[aria-pressed="false"]{opacity:.75}
+@media(max-width:480px){.toolbar{gap:4px;padding-left:8px;padding-right:8px}.feed-top-btn{width:40px;height:40px;flex-basis:40px}#langBtn{width:40px;height:40px;min-width:40px}.viewtoggle button{min-width:38px;padding:6px 6px}}
 
 /* v20261226n embed video click-to-load */
 .vid-embed{margin:12px 0}
@@ -701,7 +704,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <button id="installBtn" type="button" hidden style="min-height:44px;border:0;border-radius:999px;padding:10px 16px;background:var(--brand);color:var(--brand-ink);font-weight:800;cursor:pointer">⬇ Install app</button><span class="rate-note" id="rateNote"></span><span id="hint" class="meta"></span>
 </div></header>
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
-<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
+<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button class="feed-top-btn" id="soundBtn" aria-label="Video sound" title="Video sound" aria-pressed="true" onclick="toggleFeedSound(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"/><path class="snd-slash" d="m15 9.5 5 5m0-5-5 5"/></svg></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
 <!-- NOSCRIPT:START generated by build-seo.py 2026-12-26 -->
 <noscript><section aria-label="About the Low-Cost Living Atlas">
@@ -805,7 +808,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226s</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226t</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1212,7 +1215,7 @@ function feedItemHtml({p,i},idx,active){
  const ph=carouselPhotos(p);
  const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
  const vid=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
- const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(vid.poster||urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video>'+phTag(p,vid,'ph-feed feed-vid-badge')+'<button class="feed-sound-btn" onclick="toggleFeedSound(event)" aria-label="Toggle video sound" aria-pressed="'+(_soundPref?'true':'false')+'">'+(_soundPref&&_soundUnlocked?'🔊':'🔇')+'</button></div>':'';
+ const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(vid.poster||urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video>'+phTag(p,vid,'ph-feed feed-vid-badge')+'</div>':'';
  const slides=vidSlide+(ph.length?ph.map((x,j)=>{
    const eager=active&&j===0&&!vidSlide;
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(x.url,feedImgW())+'" onload="this.classList.add(\'ld\')">'+phTag(p,x,'ph-feed')+'</div>';
@@ -1316,14 +1319,13 @@ function feedReleaseItem(it){
 // user taps the speaker to unmute, preference is remembered and later
 // videos play with sound. On a fresh visit with sound remembered, the
 // first tap anywhere unlocks audio (autoplay policy) without a re-tap.
-let _soundPref=false;try{_soundPref=localStorage.getItem('atlas-sound')==='1';}catch(e){}
+let _soundPref=true;try{_soundPref=localStorage.getItem('atlas-sound')!=='0';}catch(e){}
 let _soundUnlocked=false,_soundUnlockAt=0;
 function _soundEffective(){return _soundPref&&_soundUnlocked;}
 function _applySound(){
  document.querySelectorAll('#feed .feed-item video').forEach(v=>{v.muted=!_soundEffective();v.volume=1;});
- document.querySelectorAll('.feed-sound-btn').forEach(b=>{
-  b.textContent=_soundEffective()?'🔊':'🔇';
-  b.setAttribute('aria-pressed',_soundPref?'true':'false');});}
+ const sb=document.getElementById('soundBtn');
+ if(sb)sb.setAttribute('aria-pressed',_soundPref?'true':'false');}
 window.toggleFeedSound=function(ev){
  if(ev){ev.stopPropagation();ev.preventDefault();}
  // Tap that merely unlocked remembered sound should not toggle it off.
@@ -1334,6 +1336,7 @@ window.toggleFeedSound=function(ev){
 addEventListener('pointerdown',()=>{
  if(_soundPref&&!_soundUnlocked){_soundUnlocked=true;_soundUnlockAt=Date.now();_applySound();feedSyncVideo();}
 },{passive:true});
+_applySound();
 window.feedVideoMeta=function(v){
  // Hide the speaker when the clip provably has no audio track; unknown
  // (some browsers expose nothing) keeps the button.
@@ -1343,7 +1346,6 @@ window.feedVideoMeta=function(v){
  else if(typeof v.webkitAudioDecodedByteCount==='number')has=v.webkitAudioDecodedByteCount>0;
  if(has===false){
   const slide=v.closest('.feed-slide');if(!slide)return;
-  const btn=slide.querySelector('.feed-sound-btn');if(btn)btn.hidden=true;
   const badge=slide.querySelector('.feed-vid-badge .ph-name');
   if(badge&&!/🔇/.test(badge.textContent))badge.textContent+=' · 🔇';}};
 function feedSyncVideo(){
