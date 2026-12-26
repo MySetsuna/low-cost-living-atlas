@@ -847,7 +847,10 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 .optrow button small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .optrow button:hover{border-color:var(--brand);color:var(--brand)}
 @media(max-width:640px){.srcrow,.media-card,.optgroup{margin-inline-start:0}}
-/* v20261226ae share + routing */
+/* v20261226af agent-info LLM panel shares settings component */
+details.agentinfo .llm-config{margin-top:10px;color:var(--ink)}
+details.agentinfo .llm-grid input,details.agentinfo .llm-grid select{background:var(--surface,#fff)}
+/* v20261226af share + routing */
 .share-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:4000;background:rgba(16,24,14,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:86vw;text-align:center}
 .share-toast.on{opacity:1;transform:translateX(-50%)}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
@@ -976,7 +979,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226ae</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226af</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -990,8 +993,19 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 </div>
 <details class="agentinfo"><summary id="sysTitle"></summary><pre id="sysPrompt"></pre>
 <p id="keyNote"></p>
-<input id="heroKey" type="password" placeholder="LLM API key" style="padding:9px;border-radius:10px;border:0;width:60%">
-<button id="saveKeyBtn" onclick="saveHeroKey()" style="padding:9px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:700">Save key</button></details>
+<div class="llm-config" id="heroLlmConfig">
+<div class="llm-mode" role="tablist"><button type="button" id="heroLlmModeProvider" class="on">① 选供应商</button><button type="button" id="heroLlmModeCustom">② 填访问链接</button></div>
+<div class="llm-grid">
+<label id="heroLlmRowProvider"><span id="heroLlmProviderLbl">Provider</span><select id="heroLlmProvider"></select></label>
+<label id="heroLlmRowProtocol"><span id="heroLlmProtocolLbl">Protocol</span><select id="heroLlmProtocol"></select></label>
+<label id="heroLlmRowBase"><span id="heroLlmBaseLbl">Base URL</span><input id="heroLlmBaseUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://api.example.com/v1"></label>
+<label><span id="heroLlmModelLbl">Model</span><input id="heroLlmModel" type="text" autocomplete="off" placeholder="model-name"></label>
+<label><span>API Key</span><input id="heroLlmApiKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+</div>
+<div class="llm-actions"><button type="button" id="heroLlmSaveBtn">Save</button><button type="button" class="secondary" id="heroLlmTestBtn">Test connection</button><button type="button" class="secondary" id="heroLlmClearBtn">Clear key</button></div>
+<div class="llm-status" id="heroLlmEndpoint" style="word-break:break-all"></div>
+<div class="llm-status" id="heroLlmStatus" role="status" aria-live="polite"></div>
+<p class="llm-note" id="heroLlmNote"></p></div></details>
 </div></section>
 <section id="agentChat"><div class="chatlog" id="chatLog" role="log" aria-live="polite" aria-label="Agent conversation"></div><div id="simZone"></div></section>
 </div>
@@ -1219,7 +1233,7 @@ function commentBtn(i){const p=PLACES[i];return '<button class="comment-btn" onc
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
 const SHARE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>';
 function shareBtn(i){const p=PLACES[i];return '<button class="comment-btn share-btn" onclick="sharePlace('+i+',event)" aria-label="'+dt('share')+' · '+D.displayName(p,S.state.lang)+'">'+SHARE_ICON+'<span>'+dt('share')+'</span></button>';}
-// ===== v20261226ae share + hash routing =====
+// ===== v20261226af share + hash routing =====
 // Routes: #feed/<slug> (share target, direct to that place in feed),
 // #feed, #cards, #map, #place-<slug> (legacy detail deep link, kept).
 // Share URL carries ?lang= so the recipient lands in the same language.
@@ -2058,7 +2072,6 @@ async function liveHere(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const
  chatMsg('agent',at('fetching',{place:D.displayName(p,S.state.lang)}));
  try{await ensureAgent();}catch(e){}
  lastIntent={duration:'week',place:p};startSim(p,'week');}
-async function saveHeroKey(){const v=$('#heroKey').value.trim();if(!v)return;try{await ensureAgent();}catch(e){}if(window.AtlasLLM){const c=AtlasLLM.getConfig();const det=AtlasLLM.detectProvider(v);if(det&&det!==c.provider){const p=AtlasLLM.preset(det);c.provider=p.id;c.protocol=p.protocol;c.baseUrl=p.baseUrl;c.model=p.model;}c.key=v;AtlasLLM.saveConfig(c);syncLlmUI();}alert(at('keySaved'));}
 async function agentSend(textOverride,displayText){
  const text=(textOverride||$('#agentInput').value).trim();if(!text||!booted)return;
  if(dockState==='collapsed')setDock('expanded');$('#agentChat').style.display='block';$('#simZone').innerHTML='';
@@ -2163,7 +2176,7 @@ function refreshDock(){ // bottom AI bar: every visible string, no stale cache
  const inp=$('#agentInput');if(inp)inp.placeholder=t('agentPlaceholder');
  const send=$('#dockSend span');if(send)send.textContent=t('arrange');
  renderDockChips();setDock(dockState);
- const hk=$('#heroKey');if(hk&&at('keyPh')!=='keyPh')hk.placeholder=at('keyPh');}
+}
 function applyI18n(){const lang=S.state.lang;
  const meta=(window.AtlasI18n?AtlasI18n.LANGS:[]).find(l=>l.code===lang)||{};
  document.documentElement.lang=lang;document.documentElement.dir=meta.dir||'ltr';
@@ -2173,7 +2186,7 @@ function applyI18n(){const lang=S.state.lang;
  if(window.AtlasAgent)AtlasAgent.setLang(lang);
  $('#heroTitle').innerHTML=agIcon('spark')+'<span>'+t('agentTitle')+'</span>';$('#heroBody').textContent=at('heroBody');
  $('#sysTitle').textContent=at('sysTitle');$('#sysPrompt').textContent=at('sysBody');
- syncLlmUI();$('#keyNote').textContent=at('keyNote');$('#saveKeyBtn').textContent=at('saveKey');
+ syncLlmUI();$('#keyNote').textContent=at('keyNote');
  refreshDock();
  [['#vtFeed','feedView'],['#vtList','listView'],['#vtMap','mapView']].forEach(([sel,k])=>{const b=$(sel);if(b){b.setAttribute('aria-label',dt(k));b.title=dt(k);}});
  setDock(dockState);}
@@ -2189,49 +2202,52 @@ const LLM_TXT={
  en:{summary:'LLM access (bring your own key)',provider:'Provider',protocol:'Protocol',model:'Model',save:'Save',test:'Test connection',clear:'Clear key',testing:'Sending a real test request…',saved:'Saved in this browser (localStorage) only; never uploaded to this site.',cleared:'Key cleared. Local templates are used without a key.',ok:(ms,txt)=>'Connected ('+ms+'ms), model replied: '+txt,note:'Key stays in localStorage and is sent only to your Base URL. Picking a provider auto-fills its official Base URL and default model — just add your key; custom relay addresses still work. Browser-direct calls are subject to CORS: OpenAI/Anthropic/Gemini/OpenRouter usually work; if DeepSeek/Qwen/Kimi/GLM fail with a network/CORS error, use a CORS-enabled relay/proxy Base URL (OpenAI-compatible protocol). Without a key the agent uses local templates.',cors:'Network error (usually CORS or unreachable URL): the browser cannot call this Base URL directly. Use a CORS-enabled relay/proxy or check the Base URL. Detail: ',cfg:'Incomplete config: fill Base URL, model and API key.',http:'Server rejected: ',parse:'Unrecognized response (wrong protocol?): '}
 };
 const llmTxt=()=>llmZh()?LLM_TXT.zh:LLM_TXT.en;
-function llmReadForm(){return{provider:llmMode==='custom'?'custom':$('#llmProvider').value,protocol:$('#llmProtocol').value,baseUrl:$('#llmBaseUrl').value.trim(),model:$('#llmModel').value.trim(),key:$('#llmApiKey').value.trim()};}
-function llmStatus(msg,cls){const el=$('#llmStatus');if(el){el.textContent=msg;el.className='llm-status '+(cls||'');}}
-let llmMode='provider';
-function llmApplyMode(){const prov=llmMode==='provider';
- $('#llmModeProvider').classList.toggle('on',prov);$('#llmModeCustom').classList.toggle('on',!prov);
- $('#llmModeProvider').textContent=llmZh()?'① 选供应商（自动官方地址）':'① Pick provider (official URL auto-filled)';
- $('#llmModeCustom').textContent=llmZh()?'② 填访问链接（自定义）':'② Paste access URL (custom)';
- $('#llmRowProvider').style.display=prov?'':'none';
- $('#llmRowProtocol').style.display=prov?'none':'';
- $('#llmRowBase').style.display=prov?'none':'';
- $('#llmBaseLbl').textContent=llmZh()?'访问链接 Base URL':'Access URL (Base URL)';}
-function syncLlmUI(){if(!window.AtlasLLM||!$('#llmProvider'))return;const t=llmTxt(),cfg=AtlasLLM.getConfig();
- $('#llmSummary').textContent=t.summary+(AtlasLLM.hasKey(cfg)?' ✓':'');
- $('#llmProviderLbl').textContent=t.provider;$('#llmProtocolLbl').textContent=t.protocol;$('#llmModelLbl').textContent=t.model;
- $('#llmSaveBtn').textContent=t.save;$('#llmTestBtn').textContent=t.test;$('#llmClearBtn').textContent=t.clear;
- $('#llmNote').textContent=t.note;
- if(!$('#llmProvider').options.length){
-  $('#llmProvider').innerHTML=AtlasLLM.PROVIDERS.map(p=>'<option value="'+p.id+'">'+p.label+'</option>').join('');
-  $('#llmProtocol').innerHTML=AtlasLLM.PROTOCOLS.map(p=>'<option value="'+p.id+'">'+p.label+'</option>').join('');}
- $('#llmProvider').value=AtlasLLM.PROVIDERS.some(p=>p.id===cfg.provider)?cfg.provider:'custom';
- $('#llmProtocol').value=cfg.protocol;$('#llmBaseUrl').value=cfg.baseUrl;$('#llmModel').value=cfg.model;
- llmMode=cfg.provider==='custom'?'custom':'provider';llmApplyMode();
- $('#llmApiKey').value=cfg.key?'********':'';
- const ep=$('#llmEndpoint');if(ep){const r=AtlasLLM.buildRequest(cfg,[{role:'user',content:'x'}],{});ep.textContent=(llmZh()?'实际请求地址：':'Request URL: ')+r.url+' · '+(llmZh()?'模型 ':'model ')+cfg.model;}}
+const LLM_PANELS=[{pre:'llm',mode:'provider'},{pre:'heroLlm',mode:'provider'}];
+const llmEl=(p,suf)=>document.getElementById(p.pre+suf);
+function llmReadForm(p){return{provider:p.mode==='custom'?'custom':llmEl(p,'Provider').value,protocol:llmEl(p,'Protocol').value,baseUrl:llmEl(p,'BaseUrl').value.trim(),model:llmEl(p,'Model').value.trim(),key:llmEl(p,'ApiKey').value.trim()};}
+function llmStatus(p,msg,cls){const el=llmEl(p,'Status');if(el){el.textContent=msg;el.className='llm-status '+(cls||'');}}
+function llmApplyMode(p){const prov=p.mode==='provider';
+ llmEl(p,'ModeProvider').classList.toggle('on',prov);llmEl(p,'ModeCustom').classList.toggle('on',!prov);
+ llmEl(p,'ModeProvider').textContent=llmZh()?'① 选供应商（自动官方地址）':'① Pick provider (official URL auto-filled)';
+ llmEl(p,'ModeCustom').textContent=llmZh()?'② 填访问链接（自定义）':'② Paste access URL (custom)';
+ llmEl(p,'RowProvider').style.display=prov?'':'none';
+ llmEl(p,'RowProtocol').style.display=prov?'none':'';
+ llmEl(p,'RowBase').style.display=prov?'none':'';
+ llmEl(p,'BaseLbl').textContent=llmZh()?'访问链接 Base URL':'Access URL (Base URL)';}
+function syncLlmUI(){if(!window.AtlasLLM)return;const t=llmTxt(),cfg=AtlasLLM.getConfig();
+ const sum=$('#llmSummary');if(sum)sum.textContent=t.summary+(AtlasLLM.hasKey(cfg)?' ✓':'');
+ LLM_PANELS.forEach(p=>{if(!llmEl(p,'Provider'))return;
+  llmEl(p,'ProviderLbl').textContent=t.provider;llmEl(p,'ProtocolLbl').textContent=t.protocol;llmEl(p,'ModelLbl').textContent=t.model;
+  llmEl(p,'SaveBtn').textContent=t.save;llmEl(p,'TestBtn').textContent=t.test;llmEl(p,'ClearBtn').textContent=t.clear;
+  llmEl(p,'Note').textContent=t.note;
+  if(!llmEl(p,'Provider').options.length){
+   llmEl(p,'Provider').innerHTML=AtlasLLM.PROVIDERS.map(x=>'<option value="'+x.id+'">'+x.label+'</option>').join('');
+   llmEl(p,'Protocol').innerHTML=AtlasLLM.PROTOCOLS.map(x=>'<option value="'+x.id+'">'+x.label+'</option>').join('');}
+  llmEl(p,'Provider').value=AtlasLLM.PROVIDERS.some(x=>x.id===cfg.provider)?cfg.provider:'custom';
+  llmEl(p,'Protocol').value=cfg.protocol;llmEl(p,'BaseUrl').value=cfg.baseUrl;llmEl(p,'Model').value=cfg.model;
+  p.mode=cfg.provider==='custom'?'custom':'provider';llmApplyMode(p);
+  llmEl(p,'ApiKey').value=cfg.key?'********':'';
+  const ep=llmEl(p,'Endpoint');if(ep){const r=AtlasLLM.buildRequest(cfg,[{role:'user',content:'x'}],{});ep.textContent=(llmZh()?'实际请求地址：':'Request URL: ')+r.url+' · '+(llmZh()?'模型 ':'model ')+cfg.model;}});}
 function initLlm(){
- if(!window.AtlasLLM||!$('#llmProvider'))return;syncLlmUI();
- $('#llmModeProvider').addEventListener('click',()=>{llmMode='provider';let v=$('#llmProvider').value;if(v==='custom'){v='openai';$('#llmProvider').value=v;}const p=AtlasLLM.preset(v);$('#llmProtocol').value=p.protocol;$('#llmBaseUrl').value=p.baseUrl;$('#llmModel').value=p.model;llmApplyMode();llmStatus(llmZh()?'已自动填官方地址，填 Key 即可':'Official URL filled — just add your key','ok');});
- $('#llmModeCustom').addEventListener('click',()=>{llmMode='custom';llmApplyMode();llmStatus(llmZh()?'填访问链接、模型名和 Key，协议选对即可':'Paste the access URL, model and key, pick the protocol');$('#llmBaseUrl').focus();});
- $('#llmProvider').addEventListener('change',e=>{const p=AtlasLLM.preset(e.target.value);
-  if(p.id!=='custom'){$('#llmProtocol').value=p.protocol;$('#llmBaseUrl').value=p.baseUrl;$('#llmModel').value=p.model;
-   const ep=$('#llmEndpoint');if(ep)ep.textContent=(llmZh()?'已自动填官方地址：':'Official address filled: ')+p.baseUrl+' · '+(llmZh()?'模型 ':'model ')+p.model+(llmZh()?'，填 Key 即可':' — just add your key');}
-  llmStatus('');});
- const collect=()=>{const cfg=llmReadForm();if(cfg.key==='********')cfg.key=AtlasLLM.getConfig().key;return cfg;};
- $('#llmSaveBtn').addEventListener('click',()=>{AtlasLLM.saveConfig(collect());syncLlmUI();llmStatus(llmTxt().saved,'ok');});
- $('#llmClearBtn').addEventListener('click',()=>{const cfg=collect();cfg.key='';AtlasLLM.saveConfig(cfg);syncLlmUI();llmStatus(llmTxt().cleared,'ok');});
- $('#llmTestBtn').addEventListener('click',async()=>{const cfg=collect();AtlasLLM.saveConfig(cfg);const t=llmTxt();
-  llmStatus(t.testing);$('#llmTestBtn').disabled=true;
-  const r=await AtlasLLM.testConnection(cfg);$('#llmTestBtn').disabled=false;syncLlmUI();
-  if(r.ok)llmStatus(t.ok(r.ms,String(r.text).slice(0,80)),'ok');
-  else if(r.kind==='config')llmStatus(t.cfg,'err');
-  else if(r.kind==='network')llmStatus(t.cors+r.error,'err');
-  else if(r.kind==='parse')llmStatus(t.parse+r.error,'err');
-  else llmStatus(t.http+r.error,'err');});}
+ if(!window.AtlasLLM)return;syncLlmUI();
+ LLM_PANELS.forEach(p=>{if(!llmEl(p,'Provider')||llmEl(p,'Provider').dataset.bound)return;llmEl(p,'Provider').dataset.bound='1';
+  llmEl(p,'ModeProvider').addEventListener('click',()=>{p.mode='provider';let v=llmEl(p,'Provider').value;if(v==='custom'){v='openai';llmEl(p,'Provider').value=v;}const pr=AtlasLLM.preset(v);llmEl(p,'Protocol').value=pr.protocol;llmEl(p,'BaseUrl').value=pr.baseUrl;llmEl(p,'Model').value=pr.model;llmApplyMode(p);llmStatus(p,llmZh()?'已自动填官方地址，填 Key 即可':'Official URL filled — just add your key','ok');});
+  llmEl(p,'ModeCustom').addEventListener('click',()=>{p.mode='custom';llmApplyMode(p);llmStatus(p,llmZh()?'填访问链接、模型名和 Key，协议选对即可':'Paste the access URL, model and key, pick the protocol');llmEl(p,'BaseUrl').focus();});
+  llmEl(p,'Provider').addEventListener('change',e=>{const pr=AtlasLLM.preset(e.target.value);
+   if(pr.id!=='custom'){llmEl(p,'Protocol').value=pr.protocol;llmEl(p,'BaseUrl').value=pr.baseUrl;llmEl(p,'Model').value=pr.model;
+    const ep=llmEl(p,'Endpoint');if(ep)ep.textContent=(llmZh()?'已自动填官方地址：':'Official address filled: ')+pr.baseUrl+' · '+(llmZh()?'模型 ':'model ')+pr.model+(llmZh()?'，填 Key 即可':' — just add your key');}
+   llmStatus(p,'');});
+  const collect=()=>{const cfg=llmReadForm(p);if(cfg.key==='********')cfg.key=AtlasLLM.getConfig().key;return cfg;};
+  llmEl(p,'SaveBtn').addEventListener('click',()=>{AtlasLLM.saveConfig(collect());syncLlmUI();llmStatus(p,llmTxt().saved,'ok');});
+  llmEl(p,'ClearBtn').addEventListener('click',()=>{const cfg=collect();cfg.key='';AtlasLLM.saveConfig(cfg);syncLlmUI();llmStatus(p,llmTxt().cleared,'ok');});
+  llmEl(p,'TestBtn').addEventListener('click',async()=>{const cfg=collect();AtlasLLM.saveConfig(cfg);const t=llmTxt();
+   llmStatus(p,t.testing);llmEl(p,'TestBtn').disabled=true;
+   const r=await AtlasLLM.testConnection(cfg);llmEl(p,'TestBtn').disabled=false;syncLlmUI();
+   if(r.ok)llmStatus(p,t.ok(r.ms,String(r.text).slice(0,80)),'ok');
+   else if(r.kind==='config')llmStatus(p,t.cfg,'err');
+   else if(r.kind==='network')llmStatus(p,t.cors+r.error,'err');
+   else if(r.kind==='parse')llmStatus(p,t.parse+r.error,'err');
+   else llmStatus(p,t.http+r.error,'err');});});}
 // Agent chat: real LLM answer when a key is configured; local template otherwise.
 async function llmChatAnswer(text,context){
  if(!window.AtlasLLM||!AtlasLLM.hasKey())return null;
