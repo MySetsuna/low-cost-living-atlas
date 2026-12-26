@@ -595,7 +595,7 @@ body.view-feed::before{display:none!important;filter:none!important}
  display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 #langBtn .lc{display:none}
 
-/* ===== v20261226l: card photo carousel (h-swipe, dots, lazy current only) ===== */
+/* ===== v20261226m: card photo carousel (h-swipe, dots, lazy current only) ===== */
 .card-media{position:relative;overflow:hidden;background:linear-gradient(160deg,#e8e2cf,#d8d2bd)}
 .card-photos{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
  touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;cursor:pointer}
@@ -617,7 +617,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226l</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226m</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -642,7 +642,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <div class="dock-chips-row" id="dockChipsRow"><span class="lbl" id="chipsLbl"></span><div id="dockChips" role="group" aria-label="Quick prompts"></div><button class="chips-toggle" id="chipsHide" onclick="toggleChips(false)" aria-label="Hide"></button></div>
 <div class="dock-row">
 <label class="visually-hidden" for="agentInput">Agent</label><input id="agentInput" data-i18n-ph="agentPlaceholder" placeholder="告诉 AI：你想在哪生活？预算多少、住多久…" onkeydown="if(event.key==='Enter')agentSend()">
-<button class="dock-btn" id="dockSend" onclick="agentSend()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span data-i18n="arrange">AI 安排</span></button>
+<button class="dock-btn" id="dockSend" onclick="agentSend()"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg><span data-i18n="arrange">AI规划</span></button>
 <button class="dock-icon" id="chipsShow" onclick="toggleChips(true)" aria-label="Quick prompts"></button>
 <button class="dock-icon" id="dockToggle" aria-expanded="false" aria-label="Expand" onclick="toggleDock()"></button>
 <button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button>
@@ -657,7 +657,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226l';
+const _loaded={};const ASSET_V='20261226m';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -677,7 +677,9 @@ let _fullP=null;
 function ensureFull(){if(_fullP)return _fullP;
  _fullP=loadData('places-full','places-full.js','__PLACES_FULL__').then(()=>{
   const full=window.__PLACES_FULL__||[];
-  PLACES.forEach((p,i)=>{if(full[i])Object.assign(p,full[i]);});});
+  PLACES.forEach((p,i)=>{if(full[i]){const keep=p._zh;Object.assign(p,full[i]);p._zh=keep;
+   if(p._zh)LOCALE_FIELDS.forEach(f=>{if(full[i][f]!==undefined)p._zh[f]=full[i][f];});}});
+  applyPlaceLocales();});
  return _fullP;}
 const ensurePhotos=()=>loadData('photos','photos.js','AtlasPhotos');
 const ensureSources=()=>loadData('sources','sources.js','AtlasSources');
@@ -693,18 +695,41 @@ function loadData(name,url,globalName){
  return _dataP[name];}
 
 let _agentP=null;
-function ensureAgent(){if(window.AtlasAgent)return Promise.resolve();
+function ensureAgent(){ensureLocales(true);if(window.AtlasAgent)return Promise.resolve();
  if(_agentP)return _agentP;
  _agentP=Promise.all([ensureFull(),ensurePhotos(),ensureTreasure(),
    loadScript('agent-i18n/'+S.state.lang+'.js')])
   .then(()=>loadAll(['game.js','agent.js','runtime.js']))
   .then(()=>{if(window.AtlasAgent)AtlasAgent.setLang(S.state.lang);});
  return _agentP;}
-function ensureDetail(){return Promise.all([ensureFull(),ensurePhotos(),ensureSources(),ensureAgent()]);}
+function ensureDetail(){return Promise.all([ensureFull(),ensurePhotos(),ensureSources(),ensureAgent(),ensureLocales(true)]);}
 async function ensureLang(lang){await loadAll(['i18n/'+lang+'.js','agent-i18n/'+lang+'.js','data-i18n/'+lang+'.js']);}
 const dt=k=>D?D.t(k,S.state.lang):k;
+// Locale resolution chain for place data: target lang -> en -> zh source.
+// en data: locales/en-light.js (cards/feed) + locales/en-full.js (detail/agent).
+// Other languages fall back to en data.
+const LOCALE_FIELDS=['name','country','tag','subTags','rent','cost','climate','visa','medical','internet','feature','suitable','risk','guide','deep'];
+let _locLightP=null,_locFullP=null;
+function ensureLocales(full){
+ if(!S||S.state.lang==='zh-CN')return Promise.resolve();
+ if(full){if(!_locFullP)_locFullP=loadScript('locales/en-full.js').then(applyPlaceLocales).catch(()=>{});return _locFullP;}
+ if(!_locLightP)_locLightP=loadScript('locales/en-light.js').then(applyPlaceLocales).catch(()=>{});
+ return _locLightP;}
+function applyPlaceLocales(){
+ const en=window.AtlasLocales&&AtlasLocales.en;if(!en||!S)return;
+ const zh=S.state.lang==='zh-CN';
+ PLACES.forEach(p=>{
+  if(!p._zh){p._zh={};LOCALE_FIELDS.forEach(f=>{if(p[f]!==undefined)p._zh[f]=p[f];});}
+  const e=en[p.nameEn];
+  LOCALE_FIELDS.forEach(f=>{
+   if(zh){if(p._zh[f]!==undefined)p[f]=p._zh[f];}
+   else if(e&&e[f]!==undefined)p[f]=e[f];
+   else if(p._zh[f]!==undefined)p[f]=p._zh[f];});});}
+const _isZh=()=>!S||S.state.lang==='zh-CN';
 const t=(k,v)=>{let x=window.AtlasI18n&&S?AtlasI18n.t(k,S.state.lang):k;if(v)for(const a in v)x=x.replace('{'+a+'}',v[a]);return x;};
 const fmt=cny=>S.fmt(cny);
+function fmtDate(d){if(!d)return '';const t0=Date.parse(d);if(isNaN(t0))return d;
+ try{return new Intl.DateTimeFormat(S.state.lang,{year:'numeric',month:'short',day:'numeric'}).format(t0);}catch(e){return d;}}
 const savings=()=>S.state.savingsCNY;
 const freeMonths=p=>Math.floor(savings()/(p.costMid||3000));
 const fmtFree=m=>m>=24?(m/12).toFixed(1)+' '+t('years','年'):m+' '+t('months','个月');
@@ -734,9 +759,12 @@ const INFO_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="current
 function commentBtn(i){return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>';}
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
 function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
- return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" src="'+thumbAt(x.url,500)+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a><figcaption>'+(x.title||'')+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
+ return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" src="'+thumbAt(x.url,500)+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a><figcaption>'+((_isZh()||!/[㐀-鿿]/.test(x.title||''))?(x.title||''):D.displayName(p,S.state.lang))+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
+const _SRC_REPL=[[/（英文旅行指南）/g,'(travel guide)'],[/（英文）/g,'(English)'],[/（中文）/g,'(Chinese)'],[/类别：/g,'category: '],[/地图/g,'map'],[/搜索入口/g,'search entry'],[/官方/g,'official'],[/新闻/g,'news'],[/本地社媒/g,'local social'],[/视频/g,'video'],[/攻略/g,'guides'],[/验证页面存在/g,'page verified'],[/验证类别存在/g,'category verified'],[/抓取时约/g,'approx. '],[/个文件/g,' files'],[/自由许可照片来源，逐张看许可/g,'free-license photos; check each license'],[/概况、历史、行政与参考链接入口/g,'overview, history, admin & references'],[/交通\/住宿\/景点\/安全等旅行信息（更新时间不一，需交叉核对）/g,'transport/stay/sights/safety (dates vary; cross-check)'],[/；/g,'; '],[/，/g,', '],[/：/g,': '],[/（/g,' ('],[/）/g,')']];
+function srcTx(s){if(_isZh()||!s)return s||'';let o=String(s);_SRC_REPL.forEach(([r,v])=>{o=o.replace(r,v);});
+ return o.replace(/[㐀-鿿]+/g,'').replace(/\s{2,}/g,' ').trim();}
 function sourcesHtml(p){const src=sourcesFor(p);if(!src.length)return '';
- return '<h3>'+at('sourcesTitle')+'</h3><div class="src-list">'+src.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+x.label+'</a>'+(x.note?'<br><span class="note">'+x.note+'</span>':'')+(x.date?'<br><span class="note">'+x.date+'</span>':'')+'</span></div>').join('')+'</div>';}
+ return '<h3>'+at('sourcesTitle')+'</h3><div class="src-list">'+src.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>').join('')+'</div>';}
 function fallbackImg(p){const t=(p.tag||'')+(p.subTags||[]).join('');
  if(/海|岛|渔|冲浪|红海|湖/.test(t))return 'assets/seaside.webp';
  if(/梯田|山|高原|峡谷|雪/.test(t))return 'assets/terrace.webp';
@@ -777,7 +805,7 @@ function renderMarkers(){if(!worldMap||!window.L)return;markers.forEach(m=>world
  PLACES.forEach((p,i)=>{if(!visible(p))return;
   const icon=L.divIcon({className:'',html:'<div class="price-pin">'+fmt(p.costMid)+'</div>',iconSize:[64,24],iconAnchor:[32,12]});
   markers.push(L.marker([p.lat,p.lng],{icon}).addTo(worldMap)
-   .bindTooltip(D.displayName(p,S.state.lang)+' · '+(S.state.lang==='zh-CN'?p.tag:D.facetKeys(p).slice(0,2).map(k=>dt(k)).join(' · '))+' · '+t('freedom')+' '+fmtFree(freeMonths(p))).on('click',()=>openPlace(i)));});}
+   .bindTooltip(D.displayName(p,S.state.lang)+' · '+p.tag+' · '+t('freedom')+' '+fmtFree(freeMonths(p))).on('click',()=>openPlace(i)));});}
 function facetCount(k){if(_facetCounts)return _facetCounts[k]||0;return PLACES.filter(p=>D.facetKeys(p).includes(k)).length;}
 function tagBtn(k){const on=activeFacet===k;const label=k==='all'?t('all'):dt(k);
  const cnt=k==='all'?PLACES.length:facetCount(k);
@@ -842,9 +870,9 @@ function cardMediaHtml(p,i,idx){
  return '<div class="card-media" data-i="'+i+'"><div class="card-photos" data-photo="0" aria-label="'+name+'">'+slides+'</div>'+dots+'</div>';}
 function cardHtml({p,i},idx){
   return '<article class="card">'+cardMediaHtml(p,i,idx)+'<button class="card-main" onclick="openPlace('+i+')" aria-label="'+D.displayName(p,S.state.lang)+'"><span class="b"><h3>'+D.displayName(p,S.state.lang)+'</h3>'+
-  '<span class="meta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</span>'+
+  '<span class="meta">'+(p.country+' · '+p.tag)+'</span>'+
   '<span><span class="cost">'+t('monthlyCost')+' '+fmt(p.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></span>'+
-  '<span class="meta">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' · '))+'</span></span></button>'+
+  '<span class="meta">'+(p.feature||'')+'</span></span></button>'+
   ((photosFor(p).length||p.photoCount)?'<span class="photo-count">'+CAM_ICON+(photosFor(p).length||p.photoCount)+'</span>':'')+
   '<div class="card-actions">'+liveCapsule(i)+commentBtn(i)+'</div></article>';}
 // Card carousel: h-swipe switches photo, dots follow, only current +-1
@@ -910,10 +938,10 @@ function feedItemHtml({p,i},idx,active){
  return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
- '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' \u00b7 '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' \u00b7 '))+'</div>'+
+ '<div class="fmeta">'+(p.country+' \u00b7 '+p.tag)+'</div>'+
  '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">\u00b7 '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
- '<div class="ffeat">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' \u00b7 '))+'</div>'+
- ((p.subTags&&p.subTags.length&&S.state.lang==='zh-CN')?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
+ '<div class="ffeat">'+(p.feature||'')+'</div>'+
+ ((p.subTags&&p.subTags.length)?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
  '</div><div class="feed-rail">'+
  '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' \u00b7 '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
@@ -1019,21 +1047,21 @@ function renderSheet(){const p=cur;let body='';
  if(tab==='live')body=renderTreasure(p);
  else if(tab==='deep')body=renderDeep(p);
  else if(tab==='agents')body=renderAgents(p);
- else if(tab==='intel')body=(S.state.lang!=='zh-CN'?'<p class="lang-note">'+dt('contentZh')+'</p>':'')+'<div class="kv">'+
+ else if(tab==='intel')body='<div class="kv">'+
   [[t('monthlyCost'),p.cost],[t('rent'),p.rent],[t('climate'),p.climate],[t('visa'),p.visa],[t('medical'),p.medical],[t('internet'),p.internet],[t('feature'),p.feature],[t('suitable'),p.suitable],[t('risk'),p.risk]]
   .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>'+
   '<div class="credit">'+at('photoCredit')+'</div>'+sourcesHtml(p);
  else if(tab==='goals'){const G=AtlasGame,done=G.S.quests[p.nameEn||p.name]||[];
-  body='<h3>生存 / 收入 / 降本清单</h3>'+G.questsFor(p).map(q=>'<label class="goal"><input type="checkbox" disabled '+(done.includes(q.id)?'checked':'')+'> '+q.text+'</label>').join('')+
-  '<h3>生存技能进度</h3><div class="meters">'+Object.entries(G.S.skills).map(([k,v])=>'<span>'+G.SKILL_NAMES[k]+' Lv'+G.level(v)+'（'+v+'xp）</span>').join('')+'</div>'+
-  '<h3>准备清单</h3>'+(()=>{const c=G.checklists(p);return '<p class="meta"><b>生存技能</b>：'+c.survival.join('；')+'<br><b>收入渠道</b>：'+c.income.join('；')+'<br><b>成本优化</b>：'+c.cost.join('；')+'</p>';})()+
-  '<h3>真实进度</h3>'+(G.S.achievements.map(a=>'<span class="badge">'+a+'</span>').join('')||'暂无记录，去探索积累')+
-  '<h3>探索记录</h3><p class="meta">已探索 '+G.S.stamps.length+' 地 · 本地经验 '+G.S.collection.length+' 项 · 社区融入 '+G.favorLevel(p)+'</p>'+
-  '<p class="meta">'+G.S.collection.slice(-12).join('、')+'</p>';}
- else{const g=p.guide||{};body=(S.state.lang!=='zh-CN'?'<p class="lang-note">'+dt('contentZh')+'</p>':'')+'<div class="kv">'+[[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]]
+  body='<h3>'+t('goalsTitle')+'</h3>'+G.questsFor(p).map(q=>'<label class="goal"><input type="checkbox" disabled '+(done.includes(q.id)?'checked':'')+'> '+q.text+'</label>').join('')+
+  '<h3>'+t('skillsTitle')+'</h3><div class="meters">'+Object.entries(G.S.skills).map(([k,v])=>'<span>'+G.SKILL_NAMES[k]+' Lv'+G.level(v)+' ('+v+'xp)</span>').join('')+'</div>'+
+  '<h3>'+t('prepTitle')+'</h3>'+(()=>{const c=G.checklists(p);return '<p class="meta"><b>'+t('skillsTitle')+'</b>: '+c.survival.join('; ')+'<br><b>'+(t('goalsTitle').split('/')[1]||'')+'</b>: '+c.income.join('; ')+'<br><b>'+(t('goalsTitle').split('/')[2]||'')+'</b>: '+c.cost.join('; ')+'</p>';})()+
+  '<h3>'+t('progressTitle')+'</h3>'+(G.S.achievements.map(a=>'<span class="badge">'+(G.achName?G.achName(a):a)+'</span>').join('')||t('noRecord'))+
+  '<h3>'+t('exploreTitle')+'</h3><p class="meta">'+t('exploredFmt',{n:G.S.stamps.length,m:G.S.collection.length,f:G.favorLevel(p)})+'</p>'+
+  '<p class="meta">'+G.S.collection.slice(-12).join(' · ')+'</p>';}
+ else{const g=p.guide||{};body='<div class="kv">'+[[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]]
   .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>';}
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+'<button class="close" onclick="closeSheet()">✕</button>'+
-  '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
+  '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
   '<div class="sheet-actions">'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+'</div>'+
   galleryHtml(p)+'<div class="tabs">'+[['live','🗺️ '+at('treasureMap')],['agents','🤖 '+t('agents')],['deep',t('deep')],['intel',t('intel')],['goals',t('checklist')],['guide',t('guide')]]
   .map(([k,t])=>'<button class="'+(tab===k?'on':'')+'" onclick="switchTab(\''+k+'\')">'+t+'</button>').join('')+'</div>'+
@@ -1056,7 +1084,7 @@ function guideLinksHtml(p){
  const seen=new Set(),items=[];
  sourcesFor(p).forEach(x=>{if(!seen.has(x.url)){seen.add(x.url);items.push(x);}});
  AtlasTreasure.guideLinks(p).forEach(x=>{if(!seen.has(x.url)){seen.add(x.url);items.push({type:x.type,label:x.label,url:x.url});}});
- return '<div class="src-list">'+items.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+x.label+'</a>'+(x.note?'<br><span class="note">'+x.note+'</span>':'')+(x.date?'<br><span class="note">'+x.date+'</span>':'')+'</span></div>').join('')+'</div>';
+ return '<div class="src-list">'+items.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>').join('')+'</div>';
 }
 async function mountTreasure(){
  const el=document.getElementById('liveMap');if(!el||!cur)return;
@@ -1119,11 +1147,10 @@ function renderAgents(p){const ap=AtlasGame.agentPlan(p,day,savings()),G=AtlasGa
  '<input class="ask" id="llmKey" type="password" placeholder="LLM API key" value="'+(G.S.llm.key?'********':'')+'"> <button class="tag" onclick="saveKey()">'+at('saveKey')+'</button> <button class="tag" onclick="genEvent()">'+at('genEvent')+'</button><div id="llmOut" class="act" style="display:none"></div>';}
 function askGuide(){const q=document.getElementById('askQ').value,a=document.getElementById('askA');a.style.display='block';a.textContent=AtlasAgent.askAgent(cur,q,simLive);}
 function saveKey(){const v=document.getElementById('llmKey').value;if(v&&v!=='********'){AtlasGame.S.llm.key=v;AtlasGame.save();alert(at('keySaved'));}}
-async function genEvent(){const o=document.getElementById('llmOut');o.style.display='block';o.textContent='生成中…';
- const t=await AtlasGame.llmEvent(cur);o.textContent=t||'未填 key：规则引擎事件——'+AtlasGame.weeklyEvent(cur).title+'：'+AtlasGame.weeklyEvent(cur).text;}
-function renderDeep(p){const G=AtlasGame;if(!p.deep)return '<p>深挖资料整理中。</p>';
- return (S.state.lang!=='zh-CN'?'<p class="lang-note">'+dt('contentZh')+'</p>':'')+
- Object.keys(G.CAT_NAMES).map(cat=>{const items=G.deepItems(p,cat);if(!items.length)return '';
+async function genEvent(){const o=document.getElementById('llmOut');o.style.display='block';o.textContent=t('generating');
+ const _txt=await AtlasGame.llmEvent(cur);const _ev=AtlasGame.weeklyEvent(cur);o.textContent=_txt||(t('noKeyEvent')+_ev.title+': '+_ev.text);}
+function renderDeep(p){const G=AtlasGame;if(!p.deep)return '<p>'+t('deepLoading')+'</p>';
+ return Object.keys(G.CAT_NAMES).map(cat=>{const items=G.deepItems(p,cat);if(!items.length)return '';
   return '<div class="deepcat"><h4>'+dt('cat_'+cat)+'</h4>'+items.map(it=>'<div class="deepitem"><b>'+it.name+'</b> · '+(it.price||it.when||at('priceUnknown'))+(it.note?'<br><span class="meta">'+it.note+'</span>':'')+(it.source?'<br><a class="src" href="'+it.source+'" target="_blank" rel="noopener">'+at('sourcesTitle')+'</a>':'')+'</div>').join('')+'</div>';}).join('')+sourcesHtml(p);}
 
 
@@ -1222,7 +1249,7 @@ async function agentSend(textOverride,displayText){
  chatMsg('agent',at('recIntro',{dur:durName}));
  const wrap=document.createElement('div');wrap.className='recgrid';
  wrap.innerHTML=recs.map((r,i)=>'<button class="reccard" onclick="pickRec('+i+')">'+coverImg(r.place)+
-  '<div class="b"><h3>'+D.displayName(r.place,S.state.lang)+'</h3><div class="meta">'+(S.state.lang==='zh-CN'?r.place.country+' · '+r.place.tag:D.facetKeys(r.place).slice(0,3).map(k=>dt(k)).join(' · '))+'</div>'+
+  '<div class="b"><h3>'+D.displayName(r.place,S.state.lang)+'</h3><div class="meta">'+(r.place.country+' · '+r.place.tag)+'</div>'+
   '<div><span class="cost">'+t('monthlyCost')+' '+fmt(r.place.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(r.freedomMonths)+'</span></div>'+
   '<div class="meta">'+r.reasons.join('; ')+'</div>'+
   '<div class="meta">▶ '+at('liveHere')+' · '+durName+'</div></div></button>').join('');
@@ -1271,6 +1298,11 @@ function simAskGo(){const q=$('#simAsk').value.trim();if(!q)return;const a=$('#s
  a.style.display='block';a.textContent='🤖 '+AtlasAgent.askAgent(sim.place,q,simLive);}
 
 
+function refreshDock(){ // bottom AI bar: every visible string, no stale cache
+ const inp=$('#agentInput');if(inp)inp.placeholder=t('agentPlaceholder');
+ const send=$('#dockSend span');if(send)send.textContent=t('arrange');
+ renderDockChips();setDock(dockState);
+ const hk=$('#heroKey');if(hk&&at('keyPh')!=='keyPh')hk.placeholder=at('keyPh');}
 function applyI18n(){const lang=S.state.lang;
  const meta=(window.AtlasI18n?AtlasI18n.LANGS:[]).find(l=>l.code===lang)||{};
  document.documentElement.lang=lang;document.documentElement.dir=meta.dir||'ltr';
@@ -1281,12 +1313,12 @@ function applyI18n(){const lang=S.state.lang;
  $('#heroTitle').textContent='🤖 '+t('agentTitle');$('#heroBody').textContent=at('heroBody');
  $('#sysTitle').textContent=at('sysTitle');$('#sysPrompt').textContent=at('sysBody');
  $('#keyNote').textContent=at('keyNote');$('#saveKeyBtn').textContent=at('saveKey');
- renderDockChips();
+ refreshDock();
  [['#vtFeed','feedView'],['#vtList','listView'],['#vtMap','mapView']].forEach(([sel,k])=>{const b=$(sel);if(b){b.setAttribute('aria-label',dt(k));b.title=dt(k);}});
  setDock(dockState);}
 function syncSettingsUI(){$('#savings').value=Math.round(S.savingsIn()*100)/100;
  $('#currencySel').value=S.state.currency;syncLangBtn();
- $('#rateNote').textContent=(S.state.rateSource==='frankfurter.app'?t('rateLive'):t('rateFallback'))+' · '+S.state.rateDate;}
+ $('#rateNote').textContent=(S.state.rateSource==='frankfurter.app'?t('rateLive'):t('rateFallback'))+' · '+fmtDate(S.state.rateDate);}
 function refreshAll(){applyI18n();syncSettingsUI();renderTags();renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();}
 function initSettings(){
  $('#currencySel').innerHTML=S.CURRENCIES.map(c=>'<option value="'+c.code+'">'+c.code+' '+c.symbol+' '+c.name+'</option>').join('');
@@ -1314,7 +1346,12 @@ window.selectLang=async function(lang){const pop=document.getElementById('langPo
  const b=document.getElementById('langBtn');if(b)b.setAttribute('aria-expanded','false');
  if(!S||lang===S.state.lang)return;
  try{await ensureLang(lang);}catch(err){}
- S.setLang(lang);initWorker();refreshAll();};
+ S.setLang(lang);
+ if(window.AtlasAgent)AtlasAgent.setLang(lang);
+ try{await ensureLocales(false);if(window.__PLACES_FULL__)await ensureLocales(true);}catch(err){}
+ applyPlaceLocales();initWorker();refreshAll();refreshDock();
+ if(sim)renderSim();
+ if($('#commentOverlay').style.display==='block')closeComments();};
 document.addEventListener('click',e=>{const pop=document.getElementById('langPop');
  if(pop&&pop.classList.contains('open')&&!pop.contains(e.target)&&e.target.id!=='langBtn'&&!(e.target.closest&&e.target.closest('#langBtn'))){
   pop.classList.remove('open');const b=document.getElementById('langBtn');if(b)b.setAttribute('aria-expanded','false');}});
@@ -1372,8 +1409,8 @@ try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('ch
  try{
   await loadAll(['settings.js','i18n-core.js','agent-i18n-core.js','data-i18n-core.js']);
   S=window.AtlasSettings;D=window.AtlasDataI18n;
-  await Promise.all([ensureLang(S.state.lang),loadScript('places-index.js')]);
-  PLACES=window.PLACES||[];
+  await Promise.all([ensureLang(S.state.lang),loadScript('places-index.js'),S.state.lang!=='zh-CN'?loadScript('locales/en-light.js').catch(()=>{}):Promise.resolve()]);
+  PLACES=window.PLACES||[];applyPlaceLocales();
   booted=true;
   initSettings();applyI18n();syncSettingsUI();renderTags();initWorker();renderGrid();setView(initialView);
   S.loadRates().then(()=>{syncSettingsUI();renderGrid();renderMarkers();});

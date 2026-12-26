@@ -122,8 +122,8 @@ function incomeAssessment(p){
 function survivalDifficulty(p){
   let score=0;const notes=[];
   if(p.costMid<=2200){score+=2;notes.push(T('noteLowCost'));}else if(p.costMid>3000){score-=1;notes.push(T('noteCostEdge'));}
-  if(/有限|弱|去.*(市|省会|海口|Ajmer)/.test(p.medical||'')){score-=2;notes.push(T('noteMedWeak'));}else if(p.medical){score+=1;notes.push(T('noteMedOk'));}
-  if(/未知|估算|无coworking|有限/.test(p.internet||'')){score-=1;notes.push(T('noteNet'));}else score+=1;
+  if(/有限|弱|去.*(市|省会|海口|Ajmer)|limited|weak|go to/i.test(p.medical||'')){score-=2;notes.push(T('noteMedWeak'));}else if(p.medical){score+=1;notes.push(T('noteMedOk'));}
+  if(/未知|估算|无coworking|有限|unknown|estimate|no coworking|limited/i.test(p.internet||'')){score-=1;notes.push(T('noteNet'));}else score+=1;
   if(!isChina(p)){score-=1;notes.push(T('noteVisa'));}
   const label=score>=3?T('surEasy'):score>=1?T('surMid'):T('surHard');
   return {label:label,score:score,notes:notes};
@@ -143,7 +143,7 @@ function sceneFor(p, phaseLabel, cat, idx, live, pois) {
   const weatherLine = live && live.weather ? T('weatherLive',{time:live.fetchedAt,weather:live.weather})+' ' : '';
   const poiLine = poi ? T('simPoi',{name:poi.name,cat:T('poi_'+poi.cat),d:(root.AtlasTreasure?root.AtlasTreasure.fmtDist(poi.dist):poi.dist+' m')})+' ' : '';
   const base = weatherLine + poiLine + (it
-    ? T('sceneItem',{place:placeName(p),item:it.name,price:(it.price||it.when||T('priceUnknown'))}) + (LANG!=='zh-CN' ? ' ['+T('contentZh')+']' : '') + (it.detail&&LANG==='zh-CN'?' '+it.detail:'')
+    ? T('sceneItem',{place:placeName(p),item:it.name,price:(it.price||it.when||T('priceUnknown'))}) + (it.detail?' '+it.detail:'')
     : T('sceneNoData',{place:placeName(p),cat:catLabel(cat)}));
   const choices = (poi ? [{label:T('choicePoi',{name:poi.name}),sub:T('poi_'+poi.cat),cat:cat,item:poi.name,money:-10,mood:9,health:cat==='fitness'?7:3,self:3}] : []).concat(it ? [
     {label:T('choiceGo',{item:it.name}), sub:(it.price||T('priceUnknown')), cat:cat, item:it.name, money:parseMoney(it.price), mood:8, health:cat==='fitness'?7:2, self:cat==='community'?4:2},
@@ -284,7 +284,7 @@ function askAgent(p, q, live) {
     const items=(p.deep&&p.deep[cat])||[];
     if (items.length) return T('askCat',{place:placeName(p),cat:catLabel(cat)})
       + items.map(i=>i.name+' ('+(i.price||i.when||T('priceUnknown'))+')').join('; ')
-      + (LANG!=='zh-CN'?' ['+T('contentZh')+']':'');
+;
     return T('askUnknown');
   }
   if (/租|房|rent|alquiler|loyer|miete|家賃|월세|аренда|إيجار|किराया|เช่า|thuê|sewa/.test(low)) return T('askRent',{rent:p.rent||''});
