@@ -24,7 +24,7 @@
     set: function (k, v) { try { localStorage.setItem('atlas.' + k, v); } catch (e) {} }
   };
   var state = {
-    lang: store.get('lang', (navigator.language || 'zh-CN').slice(0, 2) === 'zh' ? 'zh-CN' : 'en'),
+    lang: store.get('lang', 'en'), // first visit defaults to English (contest judges); saved choice respected
     currency: store.get('currency', 'CNY'),
     savingsCNY: Math.max(0, +store.get('savingsCNY', 50000) || 0),
     rates: {}, rateSource: 'fallback', rateDate: '2026-12 approx.'
