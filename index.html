@@ -343,6 +343,11 @@ body.chips-hidden #chipsShow{display:inline-flex}
 .card-actions{display:flex;gap:8px;align-items:center;padding:0 12px 12px;flex-wrap:wrap}
 .comment-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:40px}
 .comment-btn .ic{width:15px;height:15px}
+.ck-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.ck-count:empty{display:none}
+.ck-count.loading{background:rgba(127,127,127,.35);color:transparent;min-width:18px}
+.rail-btn{position:relative}
+.rail-btn .ck-count{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border:2px solid rgba(255,255,255,.85);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .sheet-actions{display:flex;gap:8px;align-items:center;padding:12px 16px 0;flex-wrap:wrap}
 .grid{grid-template-columns:1fr;gap:14px}
 .card img{height:205px;aspect-ratio:auto}
@@ -836,7 +841,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226w</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226x</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1046,7 +1051,38 @@ const LIVE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="current
 const CAM_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 const COMMENT_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 const INFO_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
-function commentBtn(i){return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>';}
+// ===== v20261226x: check-in count badge, async + cached, never blocks paint =====
+// Source: GitHub Discussions REST API (anonymous, CORS *). One giscus thread
+// per place, discussion title == term, `comments` == check-in count.
+// Limits: unauthenticated 60 req/hour/IP -> one request serves all places,
+// cached 10 min in localStorage; failure hides the badge, never errors.
+function ckTerm(p){return 'place-'+String(p.nameEn||p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+let _ckCounts=null,_ckPromise=null;
+function ckBadge(p){const term=ckTerm(p);
+ if(_ckCounts)return '<b class="ck-count" data-ck="'+term+'" aria-hidden="true">'+(_ckCounts[term]||0)+'</b>';
+ ckLoadCounts();
+ return '<b class="ck-count loading" data-ck="'+term+'" aria-hidden="true">…</b>';}
+function ckPaint(){document.querySelectorAll('[data-ck]').forEach(el=>{
+ const n=_ckCounts?_ckCounts[el.dataset.ck]||0:null;
+ el.classList.remove('loading');el.textContent=n==null?'':n;});}
+function ckLoadCounts(){if(_ckCounts||_ckPromise)return _ckPromise;
+ try{const c=JSON.parse(localStorage.getItem('atlas-ck-counts')||'null');
+  if(c&&Date.now()-c.t<600000&&c.d){_ckCounts=c.d;return Promise.resolve(_ckCounts);}}catch(e){}
+ _ckPromise=new Promise(res=>{const go=()=>{
+  const map={};let page=1;
+  const step=()=>fetch('https://api.github.com/repos/MySetsuna/low-cost-living-atlas/discussions?per_page=100&page='+page,
+    {headers:{Accept:'application/vnd.github+json'}})
+   .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+   .then(list=>{list.forEach(d=>{if(d&&d.title)map[d.title]=d.comments||0;});
+     if(list.length===100&&page<5){page++;return step();}
+     _ckCounts=map;
+     try{localStorage.setItem('atlas-ck-counts',JSON.stringify({t:Date.now(),d:map}));}catch(e){}
+     ckPaint();res(map);})
+   .catch(()=>{_ckPromise=null;ckPaint();res(null);});
+  step();};
+  if(window.requestIdleCallback)window.requestIdleCallback(go,{timeout:2500});else setTimeout(go,600);});
+ return _ckPromise;}
+function commentBtn(i){const p=PLACES[i];return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(p,S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span>'+ckBadge(p)+'</button>';}
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
 
 // Embed videos: click-to-load iframe (no preload cost). Data: videos-embed.js
@@ -1279,7 +1315,7 @@ function feedItemHtml({p,i},idx,active){
  '</div><div class="feed-rail">'+
  '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' \u00b7 '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
- '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
+ '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span>'+ckBadge(p)+'</button>'+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
 // Horizontal photo swipe: load current +-1 slide, release the rest.
 function feedLoadSlides(item,cur){
@@ -1612,7 +1648,7 @@ const GISCUS={repo:'MySetsuna/low-cost-living-atlas',repoId:'R_kgDOWiOl_g',
 let _commentTimer=null;
 function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p=PLACES[i];if(!p)return;
  const name=D.displayName(p,S.state.lang);
- const term='place-'+String(p.nameEn||p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const term=ckTerm(p);
  const gLang=['zh-CN','en','es','fr','de','pt','ja','ko','ru','ar','hi','th','vi','id'].includes(S.state.lang)?S.state.lang:'en';
  $('#commentSheet').innerHTML='<div class="comment-head"><h3>'+dt('comments')+' · '+name+'</h3>'+
   '<button onclick="closeComments()" aria-label="'+dt('closeTx')+'">✕</button></div>'+
