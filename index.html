@@ -847,6 +847,9 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 .optrow button small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .optrow button:hover{border-color:var(--brand);color:var(--brand)}
 @media(max-width:640px){.srcrow,.media-card,.optgroup{margin-inline-start:0}}
+/* v20261226ae share + routing */
+.share-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(8px);z-index:4000;background:rgba(16,24,14,.92);color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:86vw;text-align:center}
+.share-toast.on{opacity:1;transform:translateX(-50%)}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -973,7 +976,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226ad</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226ae</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1214,6 +1217,80 @@ function ckLoadCounts(){if(_ckCounts||_ckPromise)return _ckPromise;
  return _ckPromise;}
 function commentBtn(i){const p=PLACES[i];return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(p,S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span>'+ckBadge(p)+'</button>';}
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
+const SHARE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>';
+function shareBtn(i){const p=PLACES[i];return '<button class="comment-btn share-btn" onclick="sharePlace('+i+',event)" aria-label="'+dt('share')+' · '+D.displayName(p,S.state.lang)+'">'+SHARE_ICON+'<span>'+dt('share')+'</span></button>';}
+// ===== v20261226ae share + hash routing =====
+// Routes: #feed/<slug> (share target, direct to that place in feed),
+// #feed, #cards, #map, #place-<slug> (legacy detail deep link, kept).
+// Share URL carries ?lang= so the recipient lands in the same language.
+function placeSlug(p){return String(p.nameEn||p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function shareUrl(i){return location.origin+location.pathname+'?lang='+encodeURIComponent(S.state.lang)+'#feed/'+placeSlug(PLACES[i]);}
+let _shareToastT=null;
+function shareToast(msg){let el=document.getElementById('shareToast');
+ if(!el){el=document.createElement('div');el.id='shareToast';el.className='share-toast';el.setAttribute('role','status');document.body.appendChild(el);}
+ el.textContent=msg;el.classList.add('on');clearTimeout(_shareToastT);
+ _shareToastT=setTimeout(()=>el.classList.remove('on'),2200);}
+window.sharePlace=async function(i,ev){if(ev){ev.stopPropagation();ev.preventDefault();}
+ const p=PLACES[i],name=D.displayName(p,S.state.lang),url=shareUrl(i);
+ const text=name+' · '+p.country+' · '+t('monthlyCost')+' '+fmt(p.costMid);
+ if(navigator.share){try{await navigator.share({title:name+' · Low-Cost Living Atlas',text:text,url:url});return;}
+  catch(e){if(e&&e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(url);shareToast(dt('linkCopied'));return;}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();shareToast(dt('linkCopied'));}
+ catch(e){shareToast(url);}};
+let _routeApplying=false,_routeBooting=true,_routeActive=false,_pendingFeedSlug=null,_lastRoute='';
+function currentRouteHash(){
+ const ov=document.getElementById('overlay');
+ if(ov&&ov.style.display==='block'&&cur)return '#place-'+placeSlug(cur);
+ if(viewMode==='feed'){const x=_feedList[_feedIdx];return x?'#feed/'+placeSlug(x.p):'#feed';}
+ if(viewMode==='map')return '#map';
+ return '#cards';}
+function syncRoute(push,force){
+ if(_routeApplying||_routeBooting||!booted)return;
+ if(!force&&!_routeActive)return;
+ _routeActive=true;
+ const hash=currentRouteHash();
+ if(hash===location.hash){_lastRoute=hash;return;}
+ try{history[push?'pushState':'replaceState'](null,'',location.pathname+location.search+hash);}catch(e){}
+ _lastRoute=hash;}
+function parseRoute(){
+ const h=location.hash||'';
+ let m=h.match(/^#feed\/([a-z0-9-]+)$/);if(m)return{mode:'feed',slug:m[1]};
+ if(h==='#feed')return{mode:'feed'};
+ if(h==='#cards'||h==='#list')return{mode:'list'};
+ if(h==='#map')return{mode:'map'};
+ m=h.match(/^#(?:place-|detail\/)([a-z0-9-]+)$/);if(m)return{mode:'detail',slug:m[1]};
+ return null;}
+function applyRouteFromUrl(){
+ if(!booted)return;
+ const r=parseRoute();
+ if(!r){if(_routeActive){_routeApplying=true;try{
+   const ov=document.getElementById('overlay');
+   if(ov&&ov.style.display==='block')closeSheet();
+   if(viewMode!==initialView)setView(initialView);
+  }finally{_routeApplying=false;}}return;}
+ if(location.hash===_lastRoute&&!_routeBooting)return;
+ _routeActive=true;_lastRoute=location.hash;
+ _routeApplying=true;
+ try{
+  const ov=document.getElementById('overlay');
+  if(r.mode==='detail'){
+   const i=PLACES.findIndex(p=>placeSlug(p)===r.slug);
+   if(i>-1&&!(ov&&ov.style.display==='block'&&cur===PLACES[i]))openPlace(i);
+  }else{
+   if(ov&&ov.style.display==='block')closeSheet();
+   if(r.mode==='feed'){
+    if(r.slug){_pendingFeedSlug=r.slug;_feedResults=false;
+     if(query||activeFacet!=='all'){query='';activeFacet='all';
+      const sb=document.getElementById('searchBox');if(sb)sb.value='';renderTags();syncFilterDot();}}
+    if(viewMode!=='feed')setView('feed');else renderGrid();
+   }else if(viewMode!==r.mode)setView(r.mode);
+  }
+ }finally{_routeApplying=false;}}
+addEventListener('popstate',applyRouteFromUrl);
+addEventListener('hashchange',applyRouteFromUrl);
+
 
 // Embed videos: click-to-load iframe (no preload cost). Data: videos-embed.js
 function embedHtml(p){
@@ -1373,7 +1450,7 @@ function cardHtml({p,i},idx){
   '<span><span class="cost">'+t('monthlyCost')+' '+fmt(p.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></span>'+
   '<span class="meta">'+(p.feature||'')+'</span></span></button>'+
   ((photosFor(p).length||p.photoCount)?'<span class="photo-count">'+CAM_ICON+(photosFor(p).length||p.photoCount)+'</span>':'')+
-  '<div class="card-actions">'+liveCapsule(i)+commentBtn(i)+'</div></article>';}
+  '<div class="card-actions">'+liveCapsule(i)+commentBtn(i)+shareBtn(i)+'</div></article>';}
 // Card carousel: h-swipe switches photo, dots follow, only current +-1
 // slide loads, far slides release. Drag suppresses the detail click.
 function cardLoadSlides(sc,cur){
@@ -1446,6 +1523,7 @@ function feedItemHtml({p,i},idx,active){
  '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' \u00b7 '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
  '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span>'+ckBadge(p)+'</button>'+
+ '<button class="rail-btn" onclick="sharePlace('+i+',event)" aria-label="'+dt('share')+' \u00b7 '+name+'">'+SHARE_ICON+'<span>'+dt('share')+'</span></button>'+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
 // Horizontal photo swipe: load current +-1 slide, release the rest.
 function feedLoadSlides(item,cur){
@@ -1555,7 +1633,7 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
    requestAnimationFrame(()=>{tick=false;
     const H2=feedH(),pos=feed.scrollTop/H2,idx=Math.round(pos);
     if(idx!==_feedIdx&&Math.abs(pos-idx)<0.06&&idx>=0&&idx<_feedList.length){
-     _feedIdx=idx;feed._settling=true;renderFeed();feed._settling=false;}});},{passive:true});
+     _feedIdx=idx;feed._settling=true;renderFeed();feed._settling=false;_routeActive=true;syncRoute(false);}});},{passive:true});
   let rzT=null;
   addEventListener('resize',()=>{if(viewMode!=='feed')return;
    clearTimeout(rzT);rzT=setTimeout(()=>renderFeed(),200);});}
@@ -1618,11 +1696,11 @@ window.feedGo=function(dir){
  if(!_feedList.length)return;
  const target=Math.max(0,Math.min(_feedList.length-1,_feedIdx+dir));
  if(target===_feedIdx)return;
- if(Math.abs(target-_feedIdx)>1){_feedIdx=target;renderFeed();return;}
+ if(Math.abs(target-_feedIdx)>1){_feedIdx=target;renderFeed();_routeActive=true;syncRoute(false);return;}
  const feed=$('#feed');
  feed.scrollTo({top:target*feedH(),behavior:_reduceMotion()?'auto':'smooth'});};
 let _feedResults=true;
-window.locateInFeed=function(i){_feedResults=false;const k=_feedList.findIndex(x=>x.i===i);if(k>=0)_feedIdx=k;document.body.classList.remove('filter-open');renderGrid();};
+window.locateInFeed=function(i){_feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);document.body.classList.remove('filter-open');renderGrid();};
 function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');}
 function showFeedResults(list){
  const r=document.getElementById('feedResults'),g=document.getElementById('frGrid');if(!r||!g)return;
@@ -1643,9 +1721,11 @@ async function renderGrid(){
  const list=raw.map(x=>({p:PLACES[x.i],i:x.i}));
  $('#hint').textContent=t('placesCount',{n:list.length});
  _gridList=list;_feedList=feedOrdered(list);
+ if(_pendingFeedSlug){const k=_feedList.findIndex(x=>placeSlug(x.p)===_pendingFeedSlug);
+  if(k>=0)_feedIdx=k;_pendingFeedSlug=null;}
  if(viewMode==='feed'){
   if((query||activeFacet!=='all')&&_feedResults){showFeedResults(list);}
-  else{hideFeedResults();renderFeed();}
+  else{hideFeedResults();renderFeed();syncRoute(false);}
   const g0=$('#grid');if(g0)g0.innerHTML='';return;}
  hideFeedResults();
  _gridShown=Math.min(GRID_BATCH,list.length);
@@ -1674,8 +1754,8 @@ async function openPlace(i){if(!booted)return;lastFocus=document.activeElement;c
  $('#sheet').innerHTML='<div class="sheet-loading" role="status">⏳ '+D.displayName(cur,S.state.lang)+'…</div>';
  try{await ensureDetail();}catch(e){}
  if($('#overlay').style.display!=='block'||cur!==PLACES[i])return;
- renderSheet();const c=document.querySelector('#sheet .close');if(c)c.focus();}
-function closeSheet(){$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+ renderSheet();syncRoute(true,true);const c=document.querySelector('#sheet .close');if(c)c.focus();}
+function closeSheet(){$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 function renderSheet(){const p=cur;let body='';
  if(tab==='live')body=renderTreasure(p);
  else if(tab==='deep')body=renderDeep(p);
@@ -1695,7 +1775,7 @@ function renderSheet(){const p=cur;let body='';
   .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>';}
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()">✕</button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
-  '<div class="sheet-actions">'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+'</div>'+
+  '<div class="sheet-actions">'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+shareBtn(PLACES.indexOf(p))+'</div>'+
   embedHtml(p)+galleryHtml(p)+'<div class="tabs">'+[['live','🗺️ '+at('treasureMap')],['agents',t('agents')],['deep',t('deep')],['intel',t('intel')],['goals',t('checklist')],['guide',t('guide')]]
   .map(([k,t])=>'<button class="'+(tab===k?'on':'')+'" onclick="switchTab(\''+k+'\')">'+t+'</button>').join('')+'</div>'+
   '<div class="body">'+body+'</div>';
@@ -2193,6 +2273,7 @@ window.selectLang=async function(lang){const pop=document.getElementById('langPo
  if(window.AtlasAgent)AtlasAgent.setLang(lang);
  try{await ensureLocales(false);if(window.__PLACES_FULL__)await ensureLocales(true);}catch(err){}
  applyPlaceLocales();initWorker();refreshAll();refreshDock();
+ try{history.replaceState(null,'',location.pathname+'?lang='+encodeURIComponent(lang)+location.hash);}catch(e){}
  if(sim)renderSim();
  if($('#commentOverlay').style.display==='block')closeComments();};
 document.addEventListener('click',e=>{const pop=document.getElementById('langPop');
@@ -2252,7 +2333,8 @@ window.setView=function(v){const _wasFeed=viewMode==='feed';document.body.classL
  if(v==='map'&&booted)initWorld();
  else if(v==='feed'&&booted){if(!_wasFeed){reshuffleFeed();_feedIdx=0;}renderGrid();}
  else if(v==='list'&&booted)renderGrid();
- else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
+ else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);
+ syncRoute(true,true);};
 // default: remembered choice, else feed on mobile / cards on desktop
 let initialView='list';
 try{const saved=localStorage.getItem('atlas-view');
@@ -2272,6 +2354,7 @@ try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('ch
   PLACES=window.PLACES||[];applyPlaceLocales();
   booted=true;
   initSettings();applyI18n();syncSettingsUI();renderTags();initWorker();renderGrid();setView(initialView);
+  applyRouteFromUrl();_routeBooting=false;
   S.loadRates().then(()=>{syncSettingsUI();renderGrid();renderMarkers();});
   // idle-prefetch the agent bundle so the first Agent tap feels instant;
   // skipped on data-saver / slow connections, never blocks first paint
