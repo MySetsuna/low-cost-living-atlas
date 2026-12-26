@@ -979,7 +979,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226af</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226ag</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1028,7 +1028,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226s';
+const _loaded={};const ASSET_V='20261226ag';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1872,7 +1872,7 @@ function renderAgents(p){const ap=AtlasGame.agentPlan(p,day,savings()),G=AtlasGa
  '<h3>'+at('localGuide')+'</h3><input class="ask" id="askQ" placeholder="'+at('askGuidePh')+'"> <button class="tag" onclick="askGuide()">'+at('askBtn')+'</button><div id="askA" class="act" style="display:none"></div>'+
  '<h3>'+t('optionalAI')+'</h3><p class="meta">'+at('keyNote')+'</p>'+
  '<input class="ask" id="llmKey" type="password" placeholder="LLM API key" value="'+(G.S.llm.key?'********':'')+'"> <button class="tag" onclick="saveKey()">'+at('saveKey')+'</button> <button class="tag" onclick="genEvent()">'+at('genEvent')+'</button><div id="llmOut" class="act" style="display:none"></div>';}
-async function askGuide(){const q=document.getElementById('askQ').value,a=document.getElementById('askA');a.style.display='block';a.textContent='…';const ans=await llmChatAnswer(q,cur?D.displayName(cur,S.state.lang)+', ~CNY '+cur.costMid+'/month':'').catch(()=>null);a.textContent=ans||AtlasAgent.askAgent(cur,q,simLive);}
+async function askGuide(){const q=document.getElementById('askQ').value,a=document.getElementById('askA');a.style.display='block';a.textContent='…';const ans=await llmChatAnswer(q,cur?D.displayName(cur,S.state.lang)+', ~CNY '+cur.costMid+'/month':'').catch(()=>null);a.textContent=ans||(hasLLM()?agTxt().llmFail:AtlasAgent.askAgent(cur,q,simLive));}
 function saveKey(){const v=document.getElementById('llmKey').value;if(v&&v!=='********'&&window.AtlasLLM){const c=AtlasLLM.getConfig();c.key=v;AtlasLLM.saveConfig(c);syncLlmUI();alert(at('keySaved'));}}
 async function genEvent(){const o=document.getElementById('llmOut');o.style.display='block';o.textContent=t('generating');
  const _txt=await AtlasGame.llmEvent(cur);const _ev=AtlasGame.weeklyEvent(cur);o.textContent=_txt||(t('noKeyEvent')+_ev.title+': '+_ev.text);}
@@ -1945,11 +1945,11 @@ document.addEventListener('keydown',e=>{
 // ===== Agent entry: chat + recommendation + life simulation =====
 let sim=null,simLive=null,lastIntent=null;
 const AG_TXT={
- 'zh-CN':{think:['理解你的需求','查 80 个地点','核对预算与收入','整理建议'],aiSrc:'AI 生成 · 基于本地 80 地点数据，成本为估算',localSrc:'本地规则 · 未接模型，在设置里加 Key 后由模型深度回答',planSrc:'AI 计划 · 数字来自本地数据，签证须核官方',
+ 'zh-CN':{think:['理解你的需求','查 80 个地点','核对预算与收入','整理建议'],aiSrc:'AI 生成 · 基于本地 80 地点数据，成本为估算',localSrc:'本地规则 · 未接模型，在设置里加 Key 后由模型深度回答',planSrc:'AI 计划 · 数字来自本地数据，签证须核官方',llmFail:'模型这会儿没回上（连接或额度问题），检查设置里的 Key/地址后再发一次。我没有拿本地模板糊弄你。',
   follow:['预算再低一点','换个海边的地方','做一个月计划','在那里怎么合法赚钱？'],clarify:['预算每月 2000 以内','住一个月','想去海边','国内优先','国外也可以'],liveHd:'实时公开源',mapCap:'在地图上看',videoHd:'视频',
   optQ:['你的月预算大概多少？','更想要哪种生活？'],optBudget:[['¥2,000 以内','极致低成本','预算每月2000以内，推荐地点'],['¥2,000–2,800','舒服一点','预算每月2800以内，推荐地点'],['¥3,400 以内','选择更多','预算每月3400以内，推荐地点']],
   optLife:[['海边慢活','看海、渔村','想在海边过一个月'],['种地自给','田园、菜园','预算2000想种地，过一周'],['健身社交','运动、交朋友','找个能健身社交的地方过一周'],['安静躺平','慢活、冥想','国外安静慢活，预算2500，过一个月']]},
- en:{think:['Understanding your needs','Searching 80 places','Checking budget and income','Putting it together'],aiSrc:'AI-generated · grounded in local data for 80 places; costs are estimates',localSrc:'Local rules · no model connected; add a key in Settings for deeper answers',planSrc:'AI plan · figures from local data; check visas officially',
+ en:{think:['Understanding your needs','Searching 80 places','Checking budget and income','Putting it together'],aiSrc:'AI-generated · grounded in local data for 80 places; costs are estimates',localSrc:'Local rules · no model connected; add a key in Settings for deeper answers',planSrc:'AI plan · figures from local data; check visas officially',llmFail:'The model did not respond (connection or quota). Check the key/address in Settings and send again — no local template substituted.',
   follow:['Lower budget','Somewhere by the sea','Make a one-month plan','How can I earn legally there?'],clarify:['Under ¥2,000/month','Stay one month','By the sea','China first','Abroad is fine'],liveHd:'Live public sources',mapCap:'View on map',videoHd:'Video',
   optQ:['What is your monthly budget?','What kind of life do you want?'],optBudget:[['Under ¥2,000','Lowest cost','budget 2000 per month, recommend places'],['¥2,000–2,800','A bit more comfort','budget 2800 per month, recommend places'],['Under ¥3,400','More choice','budget 3400 per month, recommend places']],
   optLife:[['Slow life by the sea','Beach, fishing villages','I want a month by the sea'],['Grow my own food','Garden, self-sufficient','budget 2000, farming, one week'],['Fitness and people','Sport, community','fitness and social, one week'],['Quiet and slow','Rest, meditation','quiet slow living abroad, budget 2500, one month']]}};
@@ -2035,20 +2035,22 @@ function renderSources(list){if(!list||!list.length)return null;
   '<a href="'+_escA(x.url)+'" target="_blank" rel="noopener"><span class="from">'+_escA(x.source)+(x.date?' · '+x.date:'')+'</span><span>'+_escA(x.title)+(x.snippet?' <span class="sn">'+_escA(x.snippet)+'</span>':'')+'</span></a>').join('');
  $('#chatLog').appendChild(w);return w;}
 // In-chat media: photo strip + map card + click-to-load video.
-function mediaCard(place){const w=document.createElement('div');w.className='media-card';
- const ph=photosFor(place).slice(0,6);
+function mediaCard(place,media){const want=media||['photos','map','video'];
+ const w=document.createElement('div');w.className='media-card';
+ const ph=want.includes('photos')?photosFor(place).slice(0,6):[];
  let h='';
  if(ph.length)h+='<div class="media-strip">'+ph.map(x=>'<img loading="lazy" decoding="async" src="'+thumbAt(x.url,500)+'" alt="'+_escA(x.title||D.displayName(place,S.state.lang))+'">').join('')+'</div>';
- if(place.lat!=null){const z=11,n=Math.pow(2,z);
+ if(want.includes('map')&&place.lat!=null){const z=11,n=Math.pow(2,z);
   const tx=Math.floor((place.lng+180)/360*n);
   const ty=Math.floor((1-Math.log(Math.tan(place.lat*Math.PI/180)+1/Math.cos(place.lat*Math.PI/180))/Math.PI)/2*n);
   h+='<button type="button" class="mapcard" aria-label="'+_escA(agTxt().mapCap)+'"><img loading="lazy" src="https://tile.openstreetmap.org/'+z+'/'+tx+'/'+ty+'.png" alt="">'+
    '<span class="pin">'+agIcon('pin')+'</span><span class="cap">'+agIcon('pin')+' '+D.displayName(place,S.state.lang)+' · '+agTxt().mapCap+'</span></button>';}
- h+='<div class="media-vid"></div>';
+ if(want.includes('video'))h+='<div class="media-vid"></div>';
+ if(!h)return null;
  w.innerHTML=h;
  const mc=w.querySelector('.mapcard');if(mc)mc.onclick=()=>openPlace(PLACES.indexOf(place));
  $('#chatLog').appendChild(w);
- loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').then(()=>{
+ if(want.includes('video'))loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').then(()=>{
   const v=w.querySelector('.media-vid');if(v&&window.AtlasEmbedVideos)v.innerHTML=embedHtml(place);}).catch(()=>{});
  return w;}
 const CHIP_INTENTS=['我想在海边过一个月','预算2000想种地，过一周','找个能健身社交的地方过一周','海南哪里便宜？过一天看看','国外安静慢活，预算2500，过一个月','我想去博卡拉过一周'];
@@ -2072,6 +2074,62 @@ async function liveHere(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const
  chatMsg('agent',at('fetching',{place:D.displayName(p,S.state.lang)}));
  try{await ensureAgent();}catch(e){}
  lastIntent={duration:'week',place:p};startSim(p,'week');}
+function renderRecCards(recs){
+ const wrap=document.createElement('div');wrap.className='recgrid';
+ wrap.innerHTML=recs.map((r,i)=>'<button class="reccard" onclick="pickRec('+i+')">'+coverImg(r.place)+
+  '<div class="b"><h3>'+D.displayName(r.place,S.state.lang)+'</h3><div class="meta">'+(r.place.country+' · '+r.place.tag)+'</div>'+
+  '<div><span class="cost">'+t('monthlyCost')+' '+fmt(r.place.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(r.freedomMonths)+'</span></div>'+
+  (r.reasons&&r.reasons.length?'<div class="meta">'+r.reasons.slice(0,2).join('; ')+'</div>':'')+'</div>'+
+  '<span class="go" aria-hidden="true">'+agIcon('arrow')+'</span></button>').join('');
+ $('#chatLog').appendChild(wrap);wrap.querySelectorAll('img').forEach(loadCover);
+ window._recs=recs;return wrap;}
+// Model-connected path: the model understands the request and decides the
+// reply shape via a structured directive (AtlasAgent.parseDirective).
+// Cards/map/video/options/sources render ONLY when the directive asks for
+// them. The keyword template below runs only with no model connected.
+async function llmDirective(text,intent){
+ const catalog=PLACES.map(pl=>placeSlug(pl)+'|'+(pl.nameEn||pl.name)+'|'+pl.name+'|'+pl.country+'|~CNY'+pl.costMid+'/mo|'+pl.tag+'|'+(pl.subTags||[]).join('/')).join('\n');
+ const sys='You are the Low-Cost Living Atlas agent: a calm, practical mentor for living well on little money. '+
+  'First understand what the user actually wants, then decide the reply shape yourself. '+
+  'Reply with ONLY one JSON object, no markdown fences, exactly this schema: '+
+  '{"mode":"chat|answer|clarify|recommend|simulate","reply":"...","places":[{"slug":"...","media":["photos"|"map"|"video"],"reason":"..."}],"optionsQuestion":"...","options":[{"label":"...","sub":"...","value":"..."}],"followups":["..."],"sources":false,"duration":"day|week|month"}. '+
+  'Mode rules: chat = greeting/small talk/off-topic, reply only, places and options empty. '+
+  'answer = a factual question, reply only; attach no cards or media unless seeing the place genuinely helps, then use recommend. '+
+  'clarify = a key fact is missing and you cannot reasonably proceed: short reply plus 2-4 options (value = the full user reply that choice sends), places empty. '+
+  'recommend = the user wants place suggestions or a comparison: 1-4 places chosen by slug from the catalog only, each with a short reason; per place choose media purposefully (often [] or one type; video only if asked or strongly relevant; never dump photos+map+video by default). '+
+  'simulate = the user explicitly wants to experience/plan living in one specific place: exactly 1 place and a duration. '+
+  'sources=true only when live/current public information matters. followups: 0-3 short next messages the user might send, only when useful. '+
+  'Never invent slugs, prices, rents or visas; figures only from the catalog/context. Costs are Dec 2026 frugal single-person estimates incl. rent; visa notes are general information, not legal advice; local work usually needs a permit, remote income first. '+
+  'Write reply, reasons, options and followups in language '+(S?S.state.lang:'en')+'. Lead with the conclusion, be concrete and warm, no template filler. Remember earlier turns.';
+ const hints='User savings about CNY '+savings()+'. Parsed hints (not decisions): duration '+intent.duration+
+  (intent.budget?', budget CNY '+intent.budget+'/month':'')+(intent.prefs.length?', prefs '+intent.prefs.join(','):'')+
+  (intent.regions.length?', regions '+intent.regions.join(','):'')+
+  (intent.place?', mentioned place slug '+placeSlug(intent.place):'')+'.\nCatalog (slug|nameEn|name|country|cost|tag|subTags):\n'+catalog;
+ const hist=chatHistory.slice(-10).filter(m=>m.content&&m.content!==text);
+ const r=await AtlasLLM.chat([{role:'system',content:sys}].concat(hist,[{role:'user',content:hints+'\n\nUser: '+text}]),
+  {maxTokens:1100,temperature:0.5});
+ return r.ok?r.text:null;}
+async function agentSendLLM(text,intent,think){
+ const raw=await llmDirective(text,intent).catch(()=>null);
+ think.stop();
+ if(raw==null){chatMsg('agent',agTxt().llmFail,{src:agTxt().aiSrc});return;}
+ const d=AtlasAgent.parseDirective(raw,PLACES.map(placeSlug));
+ if(!d){await streamMsg(raw,agTxt().aiSrc);return;} // model answered in plain text: text only, no template
+ await streamMsg(d.reply,agTxt().aiSrc);
+ const chosen=d.places.map(x=>({place:PLACES.find(pl=>placeSlug(pl)===x.slug),media:x.media,reason:x.reason})).filter(x=>x.place);
+ if(d.mode==='simulate'&&chosen.length){
+   lastIntent={duration:d.duration,place:chosen[0].place};
+   startSim(chosen[0].place,d.duration);return;}
+ if(d.mode==='recommend'&&chosen.length){
+   lastIntent={duration:d.duration||intent.duration};
+   renderRecCards(chosen.map(x=>({place:x.place,reasons:x.reason?[x.reason]:[],
+     freedomMonths:Math.floor(savings()/(x.place.costMid||3000))})));
+   let mediaShown=0;
+   for(const x of chosen){if(x.media.length&&mediaShown<2){if(mediaCard(x.place,x.media))mediaShown++;}}}
+ if(d.sources){const live=await liveSearch(chosen.length?chosen[0].place:null,text).catch(()=>[]);renderSources(live);}
+ if(d.mode==='clarify'&&d.options.length)
+   optionGroup(d.optionsQuestion||d.reply,d.options.map(o=>[o.label,o.sub,o.value]));
+ else if(d.followups.length)suggestRow(d.followups);}
 async function agentSend(textOverride,displayText){
  const text=(textOverride||$('#agentInput').value).trim();if(!text||!booted)return;
  if(dockState==='collapsed')setDock('expanded');$('#agentChat').style.display='block';$('#simZone').innerHTML='';
@@ -2079,6 +2137,7 @@ async function agentSend(textOverride,displayText){
  const think=thinkingMsg();
  try{await ensureAgent();}catch(e){}
  const intent=AtlasAgent.parseIntent(text,PLACES);lastIntent=intent;
+ if(hasLLM()){await agentSendLLM(text,intent,think);return;}
  const durName=at(intent.duration==='month'?'durMonth':intent.duration==='week'?'durWeek':'durDay');
  if(intent.place){think.stop();
    chatMsg('agent',at('goPlace',{place:D.displayName(intent.place,S.state.lang),dur:durName}));
@@ -2087,31 +2146,13 @@ async function agentSend(textOverride,displayText){
  const liveP=liveSearch(recs[0]&&recs[0].place,text).catch(()=>[]);
  think.stop();
  chatMsg('agent',at('recIntro',{dur:durName}));
- const wrap=document.createElement('div');wrap.className='recgrid';
- wrap.innerHTML=recs.map((r,i)=>'<button class="reccard" onclick="pickRec('+i+')">'+coverImg(r.place)+
-  '<div class="b"><h3>'+D.displayName(r.place,S.state.lang)+'</h3><div class="meta">'+(r.place.country+' · '+r.place.tag)+'</div>'+
-  '<div><span class="cost">'+t('monthlyCost')+' '+fmt(r.place.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(r.freedomMonths)+'</span></div>'+
-  '<div class="meta">'+r.reasons.slice(0,2).join('; ')+'</div></div>'+
-  '<span class="go" aria-hidden="true">'+agIcon('arrow')+'</span></button>').join('');
- $('#chatLog').appendChild(wrap);wrap.querySelectorAll('img').forEach(loadCover);
- window._recs=recs;
+ renderRecCards(recs);
  if(recs[0])mediaCard(recs[0].place);
  const vague=!intent.budget&&!intent.prefs.length&&!intent.regions.length;
- const ctx='User savings about CNY '+savings()+', duration '+intent.duration+(intent.budget?', budget CNY '+intent.budget+'/month':'')+'.\nLocal data candidates:\n'+
-  recs.map(r=>'- '+D.displayName(r.place,S.state.lang)+' ('+r.place.country+', '+r.place.tag+'): ~CNY '+r.place.costMid+'/month incl. rent; rent: '+(r.place.rent||'n/a')+'; freedom '+r.freedomMonths+' months on savings; income: '+r.income.level+' — '+r.income.detail+'; survival: '+r.survival.label+' ('+r.survival.notes.join(', ')+'); climate: '+(r.place.climate||'n/a')+'; visa: '+(r.place.visa||'n/a')).join('\n');
  const live=await liveP;
- if(hasLLM()){
-   const t2=thinkingMsg();
-   const a=await llmChatAnswer(text,ctx+(live.length?'\nLive public sources (cite source and date when used):\n'+live.map(x=>'- ['+x.source+' '+x.date+'] '+x.title+' '+x.snippet).join('\n'):'')+(vague?'\nThe request is vague: still give a first pick, then ask ONE clarifying question (budget, duration, sea/mountain/city, China or abroad).':'')).catch(()=>null);
-   t2.stop();
-   if(a)await streamMsg(a,agTxt().aiSrc);
-   renderSources(live);
-   if(vague)askOptions();else suggestRow(agTxt().follow);
- }else{
-   chatMsg('agent','',{src:agTxt().localSrc}).querySelector('.txt').remove();
-   renderSources(live);
-   if(vague)askOptions();else suggestRow(agTxt().follow);
- }
+ chatMsg('agent','',{src:agTxt().localSrc}).querySelector('.txt').remove();
+ renderSources(live);
+ if(vague)askOptions();else suggestRow(agTxt().follow);
 }
 function pickRec(i){const r=window._recs[i];chatMsg('user',at('picked',{place:D.displayName(r.place,S.state.lang)}));
  chatMsg('agent',at('fetching',{place:D.displayName(r.place,S.state.lang)}));startSim(r.place,lastIntent?lastIntent.duration:'day');}
@@ -2170,7 +2211,7 @@ async function simAskGo(){const q=$('#simAsk').value.trim();if(!q)return;const a
    src.style.cssText='display:flex;gap:5px;align-items:center;margin-top:7px;font-size:11px;color:var(--muted)';
    src.innerHTML=agIcon('info')+agTxt().aiSrc;a.appendChild(src);
    chatHistory.push({role:'assistant',content:ans.slice(0,600)});return;}}
- a.textContent=AtlasAgent.askAgent(sim.place,q,simLive);}
+ a.textContent=hasLLM()?agTxt().llmFail:AtlasAgent.askAgent(sim.place,q,simLive);}
 
 function refreshDock(){ // bottom AI bar: every visible string, no stale cache
  const inp=$('#agentInput');if(inp)inp.placeholder=t('agentPlaceholder');

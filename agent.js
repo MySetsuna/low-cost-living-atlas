@@ -321,8 +321,46 @@ async function llmNarrate(p, scene) {
     {temperature:0.7,maxTokens:300});
   return r.ok ? r.text : null;
 }
+// Model decision directive: when an LLM is connected the model decides
+// whether/what/how to render; the frontend only executes this structure.
+// Returns a normalized directive, or null when the reply is not usable
+// JSON (caller then shows the plain text only — never the keyword template).
+const DIRECTIVE_MODES = ['chat','answer','clarify','recommend','simulate'];
+const DIRECTIVE_MEDIA = ['photos','map','video'];
+function parseDirective(raw, validSlugs) {
+  if (!raw || typeof raw !== 'string') return null;
+  let txt = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch (e) { return null; }
+  if (!j || typeof j !== 'object' || typeof j.reply !== 'string' || !j.reply.trim()) return null;
+  const valid = new Set(validSlugs || []);
+  const mode = DIRECTIVE_MODES.includes(j.mode) ? j.mode : 'answer';
+  const places = (Array.isArray(j.places) ? j.places : [])
+    .filter(x => x && typeof x.slug === 'string' && valid.has(x.slug))
+    .slice(0, 4)
+    .map(x => ({slug: x.slug,
+      media: (Array.isArray(x.media) ? x.media : []).filter(m => DIRECTIVE_MEDIA.includes(m)),
+      reason: String(x.reason || '').slice(0, 160)}));
+  const options = (Array.isArray(j.options) ? j.options : [])
+    .filter(x => x && typeof x.label === 'string' && x.label.trim())
+    .slice(0, 4)
+    .map(x => ({label: String(x.label).slice(0, 60), sub: String(x.sub || '').slice(0, 60),
+      value: String(x.value || x.label).slice(0, 200)}));
+  const followups = (Array.isArray(j.followups) ? j.followups : [])
+    .filter(x => typeof x === 'string' && x.trim()).slice(0, 3).map(x => x.slice(0, 80));
+  return {mode: mode, reply: j.reply.trim(),
+    // Guardrails: cards/media only when the model chose recommend/simulate,
+    // option buttons only when it chose clarify.
+    places: (mode === 'recommend' || mode === 'simulate') ? places : [],
+    options: mode === 'clarify' ? options : [],
+    optionsQuestion: String(j.optionsQuestion || '').slice(0, 120),
+    followups: followups,
+    sources: j.sources === true && (mode === 'recommend' || mode === 'answer'),
+    duration: ['day','week','month'].includes(j.duration) ? j.duration : 'day'};
+}
 const api = {SYSTEM_PROMPT,systemPrompt,setLang,getLang,T,PREF_RULES,parseIntent,recommend,scorePlace,incomeAssessment,survivalDifficulty,buildSimulation,
-  applySimChoice,simSummary,askAgent,fetchLive,llmNarrate,sceneFor,placeName};
+  applySimChoice,simSummary,askAgent,fetchLive,llmNarrate,sceneFor,placeName,parseDirective};
 root.AtlasAgent = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
