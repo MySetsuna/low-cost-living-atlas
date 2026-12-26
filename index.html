@@ -563,17 +563,15 @@ body.filter-open #tagPanel{display:block}
 body.view-feed::before{display:none!important;filter:none!important}
 #feed{overflow:hidden!important;scroll-snap-type:none!important}
 .feed-photos{overflow:hidden!important;scroll-snap-type:none!important}
-.feed-photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:64px;border:0;border-radius:12px;background:rgba(10,14,8,.45);color:#fff;font-size:26px;cursor:pointer}
-.feed-photo-nav.prev{left:8px}.feed-photo-nav.next{right:8px}
 .feed-nav{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:5;display:flex;flex-direction:column;gap:8px}
 .feed-nav button{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,8,.45);color:#fff;font-size:18px;cursor:pointer}
 
 /* ===== v20261226k: glass back (small area), virtual snap feed, h-scroll photos, 文/A lang ===== */
 *{backdrop-filter:none;-webkit-backdrop-filter:none}
-.viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-photo-nav,.feed-nav button,#dockChips button,.dock-row input{
+.viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-nav button,#dockChips button,.dock-row input{
  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- .viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-photo-nav,.feed-nav button,#dockChips button{background:rgba(10,14,8,.62)}}
+ .viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-nav button,#dockChips button{background:rgba(10,14,8,.62)}}
 @media(prefers-reduced-transparency:reduce){
  .viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,#dockChips button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,8,.78)}}
 /* vertical snap feed: only current +-1 items in DOM, spacers hold the rest */
@@ -615,6 +613,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-vid-badge{position:absolute;top:calc(108px + env(safe-area-inset-top));left:12px;z-index:5;background:rgba(10,14,8,.5);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 
 /* v20261226o video sound toggle */
+/* v20261226p: no left/right photo buttons; swipe, dots, arrow keys only */
 .feed-sound-btn{position:absolute;top:calc(100px + env(safe-area-inset-top));right:12px;z-index:6;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,14,8,.5);color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .feed-sound-btn[hidden]{display:none}
 
@@ -637,7 +636,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226o</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226p</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -677,7 +676,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226n';
+const _loaded={};const ASSET_V='20261226p';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -978,8 +977,7 @@ function feedItemHtml({p,i},idx,active){
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(u,feedImgW())+'" onload="this.classList.add(\'ld\')"></div>';
   }).join('')
   :'<div class="feed-slide"><img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'"></div>');
- const nav=(urls.length+(vidSlide?1:0))>1?'<button class="feed-photo-nav prev" onclick="feedPhoto('+i+',-1,event)" aria-label="Previous photo">\u2039</button><button class="feed-photo-nav next" onclick="feedPhoto('+i+',1,event)" aria-label="Next photo">\u203a</button>'
-  +'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+(vidSlide?1:0)},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ const nav=(urls.length+(vidSlide?1:0))>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+(vidSlide?1:0)},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
  return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
@@ -1325,6 +1323,8 @@ document.addEventListener('keydown',e=>{
  if(viewMode!=='feed'||$('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
  const tag=(e.target&&e.target.tagName)||'';
  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();if(_feedList.length)feedPhoto(_feedList[_feedIdx],e.key==='ArrowRight'?1:-1);return;}
  if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='PageDown'||e.key==='PageUp'){
   e.preventDefault();feedGo((e.key==='ArrowDown'||e.key==='PageDown')?1:-1);}});
 
