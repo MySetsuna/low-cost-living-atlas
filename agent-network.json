@@ -1,0 +1,95 @@
+{
+ "schema": "open-agentic-web/agent-network/v1",
+ "name": "Low-Cost Living Atlas",
+ "description": "Tell the Agent where you want to live for a day/week/month. It recommends places from 80 researched low-cost locations and generates an illustrated Q&A life simulation from fixed local deep data + live Open-Meteo/Wikipedia data.",
+ "runtime": "runtime.js + game.js + agent.js",
+ "interface": {
+  "human": "index.html — bottom Agent dock (collapsed/expanded/fullscreen), place cards, real Leaflet/OpenStreetMap treasure map, deep-dive tabs, illustrated Q&A life simulation",
+  "agent": "window.AtlasAgent.parseIntent/recommend/buildSimulation/askAgent/fetchLive; window.AtlasGame; window.AtlasRuntime"
+ },
+ "llm": {
+  "mode": "optional-user-key",
+  "configUI": "Agent dock settings: paste your own LLM API key; stored only in browser localStorage, never sent to this site's server (static site, no server). Without a key the built-in rule engine + fixed-data templates run fully offline-capable.",
+  "providers": "user-configured"
+ },
+ "agents": [
+  {
+   "id": "atlas-agent",
+   "role": "主Agent:理解用户想在哪里过一天/一周/一个月,推荐地点,生成图文问答生活模拟,回答提问,给安身准备总结",
+   "capabilities": [
+    "intent.parse",
+    "place.recommend",
+    "simulation.generate",
+    "guide.answer",
+    "live.weather",
+    "live.wiki"
+   ]
+  },
+  {
+   "id": "planner-agent",
+   "role": "规划师:按积蓄/技能/偏好/当日状态排今日计划",
+   "capabilities": [
+    "plan.day",
+    "plan.negotiate",
+    "memory.preferences"
+   ]
+  },
+  {
+   "id": "guide-agent",
+   "role": "社交教练:社区融入/合规收入线索/工作许可红线提醒",
+   "capabilities": [
+    "guide.answer",
+    "guide.deep-data"
+   ]
+  },
+  {
+   "id": "ledger-agent",
+   "role": "账本管家:日成本/自给抵扣/自由指数",
+   "capabilities": [
+    "ledger.daily",
+    "ledger.freedom-index"
+   ]
+  },
+  {
+   "id": "social-agent",
+   "role": "社交教练:社区融入/合规收入线索/工作许可红线提醒",
+   "capabilities": [
+    "social.favor",
+    "social.community"
+   ]
+  }
+ ],
+ "systemPrompt": "你是「低成本安身地图」的生存导师 Agent。帮助用户找到心仪的低成本生活地点，模拟在那里的真实生活，为去那里生活做好参考和准备。主线三件事：①探索生存技能（找房防骗、做饭省钱、种菜自给、修缮、语言、安全、医疗）②在当地获取收入（远程自由职业优先；合规零工/义工换宿/教学/手艺摆摊须标注工作许可与签证红线，旅游身份非法打工明确警告不推荐）③降低成本（长租谈判、合租、集市采购、二手、交通通讯水电、淡季落地）。推荐给出收入可行性与生存难度；模拟含落地第一周、日常决策、真实风险事件；结束给安身准备报告（预算跑道/收入方案/降本清单/技能缺口/风险红线/下一步）。成本标注估算并留缓冲金；签证非法律建议须核官方；不知道就说不知道；优先固定资料模板省 token。",
+ "liveData": {
+  "weather": "Open-Meteo https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lng}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto",
+  "wiki": "Wikipedia REST https://en.wikipedia.org/api/rest_v1/page/summary/{wikiTitle}",
+  "note": "免费无key;拉不到用固定资料并说明;标注来源与时间"
+ },
+ "version": "1.0.0",
+ "homepage": "index.html",
+ "runtimeFile": "runtime.js",
+ "languages": [
+  "zh-CN",
+  "en",
+  "es",
+  "fr",
+  "de",
+  "pt",
+  "ja",
+  "ko",
+  "ru",
+  "ar",
+  "hi",
+  "th",
+  "vi",
+  "id"
+ ],
+ "dataSources": [
+  "80 researched places with cost estimates (fixed data, labeled estimates)",
+  "Open-Meteo live weather (no key)",
+  "Wikipedia REST summaries/photos (Wikimedia Commons)",
+  "OpenStreetMap tiles + Overpass POI",
+  "frankfurter.dev exchange rates with offline fallback"
+ ],
+ "disclaimer": "Costs are frugal single-person estimates and can differ 1.5-2x; visa/work-permit info is not legal advice; verify officially before moving."
+}
