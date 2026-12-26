@@ -10,14 +10,14 @@ var PROTOCOLS = [
   { id: 'gemini', label: 'Gemini generateContent' }
 ];
 var PROVIDERS = [
-  { id: 'openai', label: 'OpenAI', protocol: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', cors: 'ok' },
-  { id: 'anthropic', label: 'Anthropic Claude', protocol: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-4-5', cors: 'ok' },
-  { id: 'gemini', label: 'Google Gemini', protocol: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.0-flash', cors: 'ok' },
-  { id: 'deepseek', label: 'DeepSeek', protocol: 'openai', baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', cors: 'maybe' },
+  { id: 'openai', label: 'OpenAI', protocol: 'openai', baseUrl: 'https://api.openai.com/v1', model: 'gpt-6.1-terra', cors: 'ok' },
+  { id: 'anthropic', label: 'Anthropic Claude', protocol: 'anthropic', baseUrl: 'https://api.anthropic.com', model: 'claude-sonnet-5-5', cors: 'ok' },
+  { id: 'gemini', label: 'Google Gemini', protocol: 'gemini', baseUrl: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.8-flash', cors: 'ok' },
+  { id: 'deepseek', label: 'DeepSeek', protocol: 'openai', baseUrl: 'https://api.deepseek.com', model: 'deepseek-v4-flash', cors: 'maybe' },
   { id: 'qwen', label: '通义千问 Qwen', protocol: 'openai', baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus', cors: 'maybe' },
-  { id: 'kimi', label: 'Kimi (Moonshot)', protocol: 'openai', baseUrl: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k', cors: 'maybe' },
-  { id: 'zhipu', label: '智谱 GLM', protocol: 'openai', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash', cors: 'maybe' },
-  { id: 'openrouter', label: 'OpenRouter', protocol: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: 'openai/gpt-4o-mini', cors: 'ok' },
+  { id: 'kimi', label: 'Kimi (Moonshot)', protocol: 'openai', baseUrl: 'https://api.moonshot.cn/v1', model: 'kimi-k3.1-pro', cors: 'maybe' },
+  { id: 'zhipu', label: '智谱 GLM', protocol: 'openai', baseUrl: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4.7-flash', cors: 'maybe' },
+  { id: 'openrouter', label: 'OpenRouter', protocol: 'openai', baseUrl: 'https://openrouter.ai/api/v1', model: '~google/gemini-flash-latest', cors: 'ok' },
   { id: 'custom', label: '自定义 OpenAI 兼容 / Custom', protocol: 'openai', baseUrl: '', model: '', cors: 'maybe' }
 ];
 var LS = 'atlas.llm';
@@ -37,6 +37,19 @@ function getConfig() {
   cfg.baseUrl = String(cfg.baseUrl || '').trim();
   cfg.model = String(cfg.model || '').trim();
   cfg.key = String(cfg.key || '');
+  // Auto-repair: a preset provider must always carry its official address
+  // and a live default model, so filling only the key works. Retired
+  // default models saved by older versions are migrated; a model/base the
+  // user typed themselves (not a known retired default) is left alone.
+  var RETIRED = { 'gpt-4o-mini':1, 'gpt-5-mini':1, 'claude-sonnet-4-5':1, 'gemini-2.0-flash':1,
+    'deepseek-chat':1, 'deepseek-reasoner':1, 'moonshot-v1-8k':1, 'moonshot-v1-32k':1,
+    'moonshot-v1-128k':1, 'glm-4-flash':1, 'openai/gpt-4o-mini':1 };
+  var pr = PROVIDERS.find(function (x) { return x.id === cfg.provider; });
+  if (pr && pr.id !== 'custom') {
+    if (!cfg.baseUrl) cfg.baseUrl = pr.baseUrl;
+    if (!cfg.model || RETIRED[cfg.model]) cfg.model = pr.model;
+    if (!cfg.protocol) cfg.protocol = pr.protocol;
+  }
   return cfg;
 }
 function saveConfig(cfg) {
@@ -47,6 +60,16 @@ function saveConfig(cfg) {
   } catch (e) {}
   return cfg;
 }
+// Recognize provider from key prefix so a bare key fill lands on the
+// right official address: sk-ant- -> Anthropic, sk-or- -> OpenRouter,
+// AIza -> Gemini. Returns provider id or null.
+function detectProvider(key) {
+  key = String(key || '').trim();
+  if (/^sk-ant-/.test(key)) return 'anthropic';
+  if (/^sk-or-/.test(key)) return 'openrouter';
+  if (/^AIza/.test(key)) return 'gemini';
+  return null;
+}
 function hasKey(cfg) { cfg = cfg || getConfig(); return !!(cfg.key && cfg.baseUrl && cfg.model); }
 
 // Build {url, headers, body} for one chat turn. messages: [{role,content}]
@@ -55,20 +78,20 @@ function buildRequest(cfg, messages, opts) {
   opts = opts || {};
   var base = String(cfg.baseUrl || '').replace(/\/+$/, '');
   var maxTokens = opts.maxTokens || 800;
-  var temperature = opts.temperature == null ? 0.7 : opts.temperature;
+  var temperature = opts.temperature; // omit by default: newer models reject custom temperature
   if (cfg.protocol === 'anthropic') {
     var system = messages.filter(function (m) { return m.role === 'system'; }).map(function (m) { return m.content; }).join('\n');
     var msgs = messages.filter(function (m) { return m.role !== 'system'; })
       .map(function (m) { return { role: m.role === 'assistant' ? 'assistant' : 'user', content: m.content }; });
     if (!msgs.length) msgs = [{ role: 'user', content: 'Hello' }];
-    var body = { model: cfg.model, max_tokens: maxTokens, temperature: temperature, messages: msgs };
+    var body = { model: cfg.model, max_tokens: maxTokens, messages: msgs };
     if (system) body.system = system;
     return {
       url: base + '/v1/messages',
       headers: {
         'Content-Type': 'application/json',
         'x-api-key': cfg.key,
-        'anthropic-version': '2023-06-01',
+        'anthropic-version': base.indexOf('api.anthropic.com') >= 0 ? '2026-10-21' : '2023-06-01',
         'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: body
@@ -79,7 +102,7 @@ function buildRequest(cfg, messages, opts) {
     var contents = messages.filter(function (m) { return m.role !== 'system'; })
       .map(function (m) { return { role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] }; });
     if (!contents.length) contents = [{ role: 'user', parts: [{ text: 'Hello' }] }];
-    var gbody = { contents: contents, generationConfig: { temperature: temperature, maxOutputTokens: maxTokens } };
+    var gbody = { contents: contents, generationConfig: { maxOutputTokens: maxTokens } };
     if (sys) gbody.systemInstruction = { parts: [{ text: sys }] };
     return {
       url: base + '/models/' + encodeURIComponent(cfg.model) + ':generateContent',
@@ -88,10 +111,14 @@ function buildRequest(cfg, messages, opts) {
     };
   }
   // openai-compatible (default)
+  var obody = { model: cfg.model, messages: messages };
+  if (/api\.openai\.com/.test(base) || /^gpt-[56]/.test(cfg.model || '')) obody.max_completion_tokens = maxTokens;
+  else obody.max_tokens = maxTokens;
+  if (temperature != null && !/^gpt-[56]/.test(cfg.model || '')) obody.temperature = temperature;
   return {
     url: base + '/chat/completions',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-    body: { model: cfg.model, messages: messages, temperature: temperature, max_tokens: maxTokens }
+    body: obody
   };
 }
 function parseResponse(cfg, j) {
@@ -147,7 +174,7 @@ async function testConnection(cfg) {
   res.ms = Date.now() - t0;
   return res;
 }
-var api = { PROVIDERS: PROVIDERS, PROTOCOLS: PROTOCOLS, preset: preset, getConfig: getConfig, saveConfig: saveConfig, hasKey: hasKey, buildRequest: buildRequest, parseResponse: parseResponse, chat: chat, testConnection: testConnection };
+var api = { PROVIDERS: PROVIDERS, PROTOCOLS: PROTOCOLS, preset: preset, getConfig: getConfig, saveConfig: saveConfig, hasKey: hasKey, detectProvider: detectProvider, buildRequest: buildRequest, parseResponse: parseResponse, chat: chat, testConnection: testConnection };
 root.AtlasLLM = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

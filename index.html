@@ -742,6 +742,7 @@ body.view-feed #feedResults .grid{display:grid}
 /* v20261226z LLM provider/protocol config */
 .llm-config{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface,#fff)}
 .llm-config summary{cursor:pointer;font-weight:800;min-height:32px;display:flex;align-items:center;gap:8px}
+.llm-mode{display:flex;gap:6px;margin-top:8px}.llm-mode button{flex:1;min-height:42px;border:1px solid var(--line);border-radius:12px;background:transparent;color:inherit;font-weight:700;cursor:pointer;padding:8px}.llm-mode button.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .llm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .llm-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700}
 .llm-grid input,.llm-grid select{min-height:40px;border:1px solid var(--line);border-radius:10px;padding:8px;background:transparent;color:inherit;font-size:14px;width:100%;box-sizing:border-box}
@@ -853,14 +854,16 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 <label class="field"><span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg>¥/$ <span data-i18n="currency">货币</span></span><select id="currencySel" aria-label="Currency"></select></label>
 
 <details class="llm-config" id="llmConfig"><summary id="llmSummary">LLM</summary>
+<div class="llm-mode" role="tablist"><button type="button" id="llmModeProvider" class="on">① 选供应商</button><button type="button" id="llmModeCustom">② 填访问链接</button></div>
 <div class="llm-grid">
-<label><span id="llmProviderLbl">Provider</span><select id="llmProvider"></select></label>
-<label><span id="llmProtocolLbl">Protocol</span><select id="llmProtocol"></select></label>
-<label><span>Base URL</span><input id="llmBaseUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://api.example.com/v1"></label>
+<label id="llmRowProvider"><span id="llmProviderLbl">Provider</span><select id="llmProvider"></select></label>
+<label id="llmRowProtocol"><span id="llmProtocolLbl">Protocol</span><select id="llmProtocol"></select></label>
+<label id="llmRowBase"><span id="llmBaseLbl">Base URL</span><input id="llmBaseUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://api.example.com/v1"></label>
 <label><span id="llmModelLbl">Model</span><input id="llmModel" type="text" autocomplete="off" placeholder="model-name"></label>
 <label><span>API Key</span><input id="llmApiKey" type="password" autocomplete="off" placeholder="sk-…"></label>
 </div>
 <div class="llm-actions"><button type="button" id="llmSaveBtn">Save</button><button type="button" class="secondary" id="llmTestBtn">Test connection</button><button type="button" class="secondary" id="llmClearBtn">Clear key</button></div>
+<div class="llm-status" id="llmEndpoint" style="word-break:break-all"></div>
 <div class="llm-status" id="llmStatus" role="status" aria-live="polite"></div>
 <p class="llm-note" id="llmNote"></p></details>
 <button id="installBtn" type="button" hidden style="min-height:44px;border:0;border-radius:999px;padding:10px 16px;background:var(--brand);color:var(--brand-ink);font-weight:800;cursor:pointer">⬇ Install app</button><span class="rate-note" id="rateNote"></span><span id="hint" class="meta"></span>
@@ -970,7 +973,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226ab</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226ac</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1975,7 +1978,7 @@ async function liveHere(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const
  chatMsg('agent',at('fetching',{place:D.displayName(p,S.state.lang)}));
  try{await ensureAgent();}catch(e){}
  lastIntent={duration:'week',place:p};startSim(p,'week');}
-async function saveHeroKey(){const v=$('#heroKey').value.trim();if(!v)return;try{await ensureAgent();}catch(e){}if(window.AtlasLLM){const c=AtlasLLM.getConfig();c.key=v;AtlasLLM.saveConfig(c);syncLlmUI();}alert(at('keySaved'));}
+async function saveHeroKey(){const v=$('#heroKey').value.trim();if(!v)return;try{await ensureAgent();}catch(e){}if(window.AtlasLLM){const c=AtlasLLM.getConfig();const det=AtlasLLM.detectProvider(v);if(det&&det!==c.provider){const p=AtlasLLM.preset(det);c.provider=p.id;c.protocol=p.protocol;c.baseUrl=p.baseUrl;c.model=p.model;}c.key=v;AtlasLLM.saveConfig(c);syncLlmUI();}alert(at('keySaved'));}
 async function agentSend(textOverride,displayText){
  const text=(textOverride||$('#agentInput').value).trim();if(!text||!booted)return;
  if(dockState==='collapsed')setDock('expanded');$('#agentChat').style.display='block';$('#simZone').innerHTML='';
@@ -2102,12 +2105,21 @@ function refreshAll(){applyI18n();syncSettingsUI();renderTags();renderGrid();ren
 // ===== v20261226z LLM config: provider/protocol/base/model all editable =====
 const llmZh=()=>S&&S.state.lang==='zh-CN';
 const LLM_TXT={
- zh:{summary:'LLM 接入（自带 Key）',provider:'供应商',protocol:'协议类型',model:'模型名',save:'保存',test:'测试连接',clear:'清除 Key',testing:'正在发真实请求测试…',saved:'已保存到本机浏览器（localStorage），不会上传到本站。',cleared:'Key 已清除，无 Key 时用本地模板。',ok:(ms,txt)=>'连接成功（'+ms+'ms），模型回复：'+txt,note:'Key 只存本机 localStorage，只发送到你填的 Base URL。预设只是快捷填充，供应商/协议/Base URL/模型都可改。浏览器直连受 CORS 限制：OpenAI/Anthropic/Gemini/OpenRouter 一般可直连；DeepSeek/通义/Kimi/智谱等若测试报网络/CORS 错误，需改用支持 CORS 的中转/代理 Base URL（协议选 OpenAI 兼容）。无 Key 时 Agent 用本地模板，完整可用。',cors:'网络错误（多为 CORS 拦截或地址不可达）：浏览器不允许直连该 Base URL。请换支持 CORS 的中转/代理地址，或核对 Base URL。详情：',cfg:'配置不完整：请填 Base URL、模型名和 API Key。',http:'服务端拒绝：',parse:'响应无法解析（协议可能选错）：'},
- en:{summary:'LLM access (bring your own key)',provider:'Provider',protocol:'Protocol',model:'Model',save:'Save',test:'Test connection',clear:'Clear key',testing:'Sending a real test request…',saved:'Saved in this browser (localStorage) only; never uploaded to this site.',cleared:'Key cleared. Local templates are used without a key.',ok:(ms,txt)=>'Connected ('+ms+'ms), model replied: '+txt,note:'Key stays in localStorage and is sent only to your Base URL. Presets are shortcuts — provider/protocol/Base URL/model are all editable. Browser-direct calls are subject to CORS: OpenAI/Anthropic/Gemini/OpenRouter usually work; if DeepSeek/Qwen/Kimi/GLM fail with a network/CORS error, use a CORS-enabled relay/proxy Base URL (OpenAI-compatible protocol). Without a key the agent uses local templates.',cors:'Network error (usually CORS or unreachable URL): the browser cannot call this Base URL directly. Use a CORS-enabled relay/proxy or check the Base URL. Detail: ',cfg:'Incomplete config: fill Base URL, model and API key.',http:'Server rejected: ',parse:'Unrecognized response (wrong protocol?): '}
+ zh:{summary:'LLM 接入（自带 Key）',provider:'供应商',protocol:'协议类型',model:'模型名',save:'保存',test:'测试连接',clear:'清除 Key',testing:'正在发真实请求测试…',saved:'已保存到本机浏览器（localStorage），不会上传到本站。',cleared:'Key 已清除，无 Key 时用本地模板。',ok:(ms,txt)=>'连接成功（'+ms+'ms），模型回复：'+txt,note:'Key 只存本机 localStorage，只发送到你填的 Base URL。选供应商会自动填官方 Base URL 与默认模型，填 Key 即可用；也可改成自定义中转地址。浏览器直连受 CORS 限制：OpenAI/Anthropic/Gemini/OpenRouter 一般可直连；DeepSeek/通义/Kimi/智谱等若测试报网络/CORS 错误，需改用支持 CORS 的中转/代理 Base URL（协议选 OpenAI 兼容）。无 Key 时 Agent 用本地模板，完整可用。',cors:'网络错误（多为 CORS 拦截或地址不可达）：浏览器不允许直连该 Base URL。请换支持 CORS 的中转/代理地址，或核对 Base URL。详情：',cfg:'配置不完整：请填 Base URL、模型名和 API Key。',http:'服务端拒绝：',parse:'响应无法解析（协议可能选错）：'},
+ en:{summary:'LLM access (bring your own key)',provider:'Provider',protocol:'Protocol',model:'Model',save:'Save',test:'Test connection',clear:'Clear key',testing:'Sending a real test request…',saved:'Saved in this browser (localStorage) only; never uploaded to this site.',cleared:'Key cleared. Local templates are used without a key.',ok:(ms,txt)=>'Connected ('+ms+'ms), model replied: '+txt,note:'Key stays in localStorage and is sent only to your Base URL. Picking a provider auto-fills its official Base URL and default model — just add your key; custom relay addresses still work. Browser-direct calls are subject to CORS: OpenAI/Anthropic/Gemini/OpenRouter usually work; if DeepSeek/Qwen/Kimi/GLM fail with a network/CORS error, use a CORS-enabled relay/proxy Base URL (OpenAI-compatible protocol). Without a key the agent uses local templates.',cors:'Network error (usually CORS or unreachable URL): the browser cannot call this Base URL directly. Use a CORS-enabled relay/proxy or check the Base URL. Detail: ',cfg:'Incomplete config: fill Base URL, model and API key.',http:'Server rejected: ',parse:'Unrecognized response (wrong protocol?): '}
 };
 const llmTxt=()=>llmZh()?LLM_TXT.zh:LLM_TXT.en;
-function llmReadForm(){return{provider:$('#llmProvider').value,protocol:$('#llmProtocol').value,baseUrl:$('#llmBaseUrl').value.trim(),model:$('#llmModel').value.trim(),key:$('#llmApiKey').value.trim()};}
+function llmReadForm(){return{provider:llmMode==='custom'?'custom':$('#llmProvider').value,protocol:$('#llmProtocol').value,baseUrl:$('#llmBaseUrl').value.trim(),model:$('#llmModel').value.trim(),key:$('#llmApiKey').value.trim()};}
 function llmStatus(msg,cls){const el=$('#llmStatus');if(el){el.textContent=msg;el.className='llm-status '+(cls||'');}}
+let llmMode='provider';
+function llmApplyMode(){const prov=llmMode==='provider';
+ $('#llmModeProvider').classList.toggle('on',prov);$('#llmModeCustom').classList.toggle('on',!prov);
+ $('#llmModeProvider').textContent=llmZh()?'① 选供应商（自动官方地址）':'① Pick provider (official URL auto-filled)';
+ $('#llmModeCustom').textContent=llmZh()?'② 填访问链接（自定义）':'② Paste access URL (custom)';
+ $('#llmRowProvider').style.display=prov?'':'none';
+ $('#llmRowProtocol').style.display=prov?'none':'';
+ $('#llmRowBase').style.display=prov?'none':'';
+ $('#llmBaseLbl').textContent=llmZh()?'访问链接 Base URL':'Access URL (Base URL)';}
 function syncLlmUI(){if(!window.AtlasLLM||!$('#llmProvider'))return;const t=llmTxt(),cfg=AtlasLLM.getConfig();
  $('#llmSummary').textContent=t.summary+(AtlasLLM.hasKey(cfg)?' ✓':'');
  $('#llmProviderLbl').textContent=t.provider;$('#llmProtocolLbl').textContent=t.protocol;$('#llmModelLbl').textContent=t.model;
@@ -2118,11 +2130,16 @@ function syncLlmUI(){if(!window.AtlasLLM||!$('#llmProvider'))return;const t=llmT
   $('#llmProtocol').innerHTML=AtlasLLM.PROTOCOLS.map(p=>'<option value="'+p.id+'">'+p.label+'</option>').join('');}
  $('#llmProvider').value=AtlasLLM.PROVIDERS.some(p=>p.id===cfg.provider)?cfg.provider:'custom';
  $('#llmProtocol').value=cfg.protocol;$('#llmBaseUrl').value=cfg.baseUrl;$('#llmModel').value=cfg.model;
- $('#llmApiKey').value=cfg.key?'********':'';}
+ llmMode=cfg.provider==='custom'?'custom':'provider';llmApplyMode();
+ $('#llmApiKey').value=cfg.key?'********':'';
+ const ep=$('#llmEndpoint');if(ep){const r=AtlasLLM.buildRequest(cfg,[{role:'user',content:'x'}],{});ep.textContent=(llmZh()?'实际请求地址：':'Request URL: ')+r.url+' · '+(llmZh()?'模型 ':'model ')+cfg.model;}}
 function initLlm(){
  if(!window.AtlasLLM||!$('#llmProvider'))return;syncLlmUI();
+ $('#llmModeProvider').addEventListener('click',()=>{llmMode='provider';let v=$('#llmProvider').value;if(v==='custom'){v='openai';$('#llmProvider').value=v;}const p=AtlasLLM.preset(v);$('#llmProtocol').value=p.protocol;$('#llmBaseUrl').value=p.baseUrl;$('#llmModel').value=p.model;llmApplyMode();llmStatus(llmZh()?'已自动填官方地址，填 Key 即可':'Official URL filled — just add your key','ok');});
+ $('#llmModeCustom').addEventListener('click',()=>{llmMode='custom';llmApplyMode();llmStatus(llmZh()?'填访问链接、模型名和 Key，协议选对即可':'Paste the access URL, model and key, pick the protocol');$('#llmBaseUrl').focus();});
  $('#llmProvider').addEventListener('change',e=>{const p=AtlasLLM.preset(e.target.value);
-  if(p.id!=='custom'){$('#llmProtocol').value=p.protocol;$('#llmBaseUrl').value=p.baseUrl;$('#llmModel').value=p.model;}
+  if(p.id!=='custom'){$('#llmProtocol').value=p.protocol;$('#llmBaseUrl').value=p.baseUrl;$('#llmModel').value=p.model;
+   const ep=$('#llmEndpoint');if(ep)ep.textContent=(llmZh()?'已自动填官方地址：':'Official address filled: ')+p.baseUrl+' · '+(llmZh()?'模型 ':'model ')+p.model+(llmZh()?'，填 Key 即可':' — just add your key');}
   llmStatus('');});
  const collect=()=>{const cfg=llmReadForm();if(cfg.key==='********')cfg.key=AtlasLLM.getConfig().key;return cfg;};
  $('#llmSaveBtn').addEventListener('click',()=>{AtlasLLM.saveConfig(collect());syncLlmUI();llmStatus(llmTxt().saved,'ok');});
