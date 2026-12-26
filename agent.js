@@ -313,18 +313,13 @@ async function fetchLive(p) {
   return out;
 }
 async function llmNarrate(p, scene) {
-  const G = root.AtlasGame;
-  if (!G || !G.S || !G.S.llm || !G.S.llm.key) return null;
-  try {
-    const r = await fetch(G.S.llm.endpoint,{method:'POST',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+G.S.llm.key},
-      body:JSON.stringify({model:G.S.llm.model,messages:[
-        {role:'system',content:systemPrompt()},
-        {role:'user',content:placeName(p)+' ('+p.country+'). '+scene.title+'. '+scene.text+' Rewrite in <=80 words in language '+LANG+', do not invent prices or places.'}],
-        temperature:0.7})});
-    const j = await r.json();
-    return j.choices && j.choices[0] && j.choices[0].message.content;
-  } catch(e){ return null; }
+  // User-configured provider/protocol via AtlasLLM (llm.js); null = local template.
+  if (!root.AtlasLLM || !root.AtlasLLM.hasKey()) return null;
+  const r = await root.AtlasLLM.chat([
+    {role:'system',content:systemPrompt()},
+    {role:'user',content:placeName(p)+' ('+p.country+'). '+scene.title+'. '+scene.text+' Rewrite in <=80 words in language '+LANG+', do not invent prices or places.'}],
+    {temperature:0.7,maxTokens:300});
+  return r.ok ? r.text : null;
 }
 const api = {SYSTEM_PROMPT,systemPrompt,setLang,getLang,T,PREF_RULES,parseIntent,recommend,scorePlace,incomeAssessment,survivalDifficulty,buildSimulation,
   applySimChoice,simSummary,askAgent,fetchLive,llmNarrate,sceneFor,placeName};

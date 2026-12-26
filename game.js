@@ -135,12 +135,10 @@ function askGuide(p,q){
  return p.feature+' 你可以问我：健身、学习、社交、美食、节庆、房租、签证、零工。';
 }
 async function llmEvent(p){
- if(!S.llm.key)return null;
- try{
-  const r=await fetch(S.llm.endpoint,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.llm.key},
-   body:JSON.stringify({model:S.llm.model,messages:[{role:'user',content:'Create a daily-life mini event in '+(p.nameEn||p.name)+' ('+p.country+') for a low-cost living game, with 2 choices, in language '+_lang()+', under 80 words. Local flavor: '+p.feature}],temperature:0.8})});
-  const j=await r.json();return j.choices&&j.choices[0]&&j.choices[0].message.content;
- }catch(e){return (_zh()?'LLM 调用失败，已回退规则引擎：':'LLM call failed, fell back to rules: ')+e.message;}
+ if(!window.AtlasLLM||!AtlasLLM.hasKey())return null;
+ const r=await AtlasLLM.chat([{role:'user',content:'Create a daily-life mini event in '+(p.nameEn||p.name)+' ('+p.country+') for a low-cost living game, with 2 choices, in language '+_lang()+', under 80 words. Local flavor: '+p.feature}],{temperature:0.8,maxTokens:300});
+ if(r.ok)return r.text;
+ return (_zh()?'LLM 调用失败，已回退规则引擎：':'LLM call failed, fell back to rules: ')+r.error;
 }
 const ACH_EN={'已探索1地':'Explored 1 place','已探索5地':'Explored 5 places','已探索10地':'Explored 10 places','自给率过半':'Over 50% self-sufficient','生存技能进阶':'Survival skill level up','本地经验积累20项':'20 local tips collected','月成本两千内':'Under ¥2,000/month'};
 const achName=a=>_zh()?a:(ACH_EN[a]||a);
