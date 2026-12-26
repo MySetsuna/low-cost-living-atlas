@@ -918,6 +918,14 @@ body.view-feed #verBadge{bottom:calc(4px + env(safe-area-inset-bottom))}
 .dock-head{position:sticky;top:0;z-index:6;display:flex;justify-content:flex-end;padding:8px 10px 2px;background:linear-gradient(180deg,var(--bg) 55%,transparent);pointer-events:none}
 .dock-head .dock-icon{pointer-events:auto;background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 10px rgba(20,30,16,.12)}
 #langBtn .ic{width:20px;height:20px}
+/* v20261227b detail->feed entry, search-result feed order, top-left back */
+.page-back{position:fixed;top:calc(10px + env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));z-index:2700;width:42px;height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,8,.48);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(0,0,0,.22)}
+.page-back[hidden]{display:none}
+.page-back .ic{width:22px;height:22px}
+body.has-page-back .toolbar{padding-left:60px}
+body.has-page-back .comment-head{padding-left:54px}
+body.has-page-back #feedResults .fr-head{padding-left:54px}
+.feed-entry-btn{background:var(--brand);color:var(--brand-ink);border-color:transparent;font-weight:800}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -1044,7 +1052,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227a</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227b</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1083,6 +1091,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 </div>
 </div>
 </div>
+<button class="page-back" id="pageBack" hidden onclick="pageBack()" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
 <div id="commentOverlay" role="dialog" aria-modal="true" aria-label="Check-in"><div class="comment-sheet" id="commentSheet"></div></div>
 <div id="overlay" role="dialog" aria-modal="true" aria-label="Place details"><div class="sheet" id="sheet"></div></div>
 <script>
@@ -1091,7 +1100,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227a';
+const _loaded={};const ASSET_V='20261227b';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1475,7 +1484,7 @@ function renderTags(){if(!D)return;
    '<div class="tag-group"><h4>'+dt(g.key)+'</h4><div class="tag-row" style="margin-top:0">'+
    g.facets.map(f=>tagBtn(f.key)).join('')+'</div></div>').join('');
  }
- document.querySelectorAll('#tagBody .tag').forEach(b=>b.onclick=()=>{activeFacet=b.dataset.f;_feedResults=true;renderTags();renderGrid();renderMarkers();});syncFilterDot();}
+ document.querySelectorAll('#tagBody .tag').forEach(b=>b.onclick=()=>{activeFacet=b.dataset.f;_feedResults=true;clearFeedSequence();renderTags();renderGrid();renderMarkers();});syncFilterDot();}
 function toggleTags(){tagsExpanded=!tagsExpanded;renderTags();}
 
 // ===== Compute worker: filter/search/sort/freedom/facet counts off main thread =====
@@ -1568,13 +1577,60 @@ let viewMode='list',_feedList=[];
 // Feed order: Fisher-Yates shuffle of place indices, generated once per
 // page load / feed entry. Fixed during a browse session (no jumping);
 // filtered subsets keep shuffle rank, so random with no repeats.
-let _feedRank=null;
+let _feedRank=null,_feedSequence=null,_navStack=[];
 function shuffleIdx(n){const a=Array.from({length:n},(_,i)=>i);
  for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
  return a;}
 function reshuffleFeed(){const order=shuffleIdx(PLACES.length);_feedRank=new Map(order.map((v,k)=>[v,k]));}
-function feedOrdered(list){if(!_feedRank)reshuffleFeed();
+function feedOrdered(list){
+ // Search-result feed: exact displayed result order, never reshuffled.
+ if(_feedSequence&&_feedSequence.length){const rank=new Map(_feedSequence.map((v,k)=>[v,k]));
+  return list.filter(x=>rank.has(x.i)).sort((a,b)=>rank.get(a.i)-rank.get(b.i));}
+ if(!_feedRank)reshuffleFeed();
  return list.slice().sort((a,b)=>(_feedRank.get(a.i)??a.i)-(_feedRank.get(b.i)??b.i));}
+function clearFeedSequence(){_feedSequence=null;_navStack=[];updatePageBack();}
+function currentPageFrame(){
+ const co=document.getElementById('commentOverlay'),ov=document.getElementById('overlay'),fr=document.getElementById('feedResults');
+ if(co&&co.style.display==='block')return{type:'comments'};
+ if(ov&&ov.style.display==='block'&&cur)return{type:'detail',i:PLACES.indexOf(cur)};
+ if(fr&&!fr.hidden)return{type:'results'};
+ if(viewMode==='feed'&&_feedList[_feedIdx])return{type:'feed',i:_feedList[_feedIdx].i};
+ return{type:'view',mode:viewMode};}
+function updatePageBack(){
+ const b=document.getElementById('pageBack');if(!b)return;
+ const ov=document.getElementById('overlay'),co=document.getElementById('commentOverlay'),fr=document.getElementById('feedResults');
+ const show=!!((co&&co.style.display==='block')||(ov&&ov.style.display==='block')||(fr&&!fr.hidden)||(viewMode==='feed'&&_navStack.length));
+ b.hidden=!show;document.body.classList.toggle('has-page-back',show);
+ if(typeof D!=='undefined'&&D&&S)b.setAttribute('aria-label',dt('back'));}
+window.pageBack=function(){
+ const co=document.getElementById('commentOverlay'),ov=document.getElementById('overlay'),fr=document.getElementById('feedResults');
+ if(co&&co.style.display==='block'){closeComments();return;}
+ if(ov&&ov.style.display==='block'){
+  const frame=_navStack.pop();closeSheet({keepStack:true});
+  if(frame)restorePageFrame(frame);updatePageBack();return;}
+ if(fr&&!fr.hidden){resetFilters();return;}
+ const frame=_navStack.pop();
+ if(frame){restorePageFrame(frame);updatePageBack();return;}
+ if(history.length>1)history.back();else setView('list');};
+function restorePageFrame(frame){
+ if(!frame)return;
+ if(frame.type==='results'){_feedResults=true;if(viewMode!=='feed')setView('feed',{keepSeq:true});else renderGrid();}
+ else if(frame.type==='detail'){openPlace(frame.i,{noPush:true});}
+ else if(frame.type==='feed'){_feedResults=false;_pendingFeedSlug=placeSlug(PLACES[frame.i]);
+  if(viewMode!=='feed')setView('feed',{keepSeq:true});else renderGrid();}
+ else if(frame.type==='view'){setView(frame.mode,{keepSeq:true});}
+ updatePageBack();}
+window.openFeedFromDetail=function(i,ev){if(ev)ev.stopPropagation();if(!PLACES[i])return;
+ // Filtered/search context keeps the displayed result order in the feed.
+ if(query||activeFacet!=='all')_feedSequence=_gridList.map(x=>x.i);
+ else if(viewMode==='feed'&&_feedList.length&&!_feedSequence)_feedSequence=_feedList.map(x=>x.i);
+ _navStack.push({type:'detail',i});
+ const ov=document.getElementById('overlay');if(ov)ov.style.display='none';
+ document.body.style.overflow='';unmountTreasure();
+ _feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);
+ document.body.classList.remove('filter-open');
+ if(viewMode!=='feed')setView('feed',{keepSeq:true});else renderGrid();
+ updatePageBack();};
 const _reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function feedItemHtml({p,i},idx,active){
  const name=D.displayName(p,S.state.lang);
@@ -1776,20 +1832,20 @@ window.feedGo=function(dir){
  const feed=$('#feed');
  feed.scrollTo({top:target*feedH(),behavior:_reduceMotion()?'auto':'smooth'});};
 let _feedResults=true;
-window.locateInFeed=function(i){_feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);document.body.classList.remove('filter-open');renderGrid();};
-function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');}
+window.locateInFeed=function(i){_feedSequence=_gridList.map(x=>x.i);_navStack.push({type:'results'});_feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);document.body.classList.remove('filter-open');renderGrid();updatePageBack();};
+function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');updatePageBack();}
 function showFeedResults(list){
  const r=document.getElementById('feedResults'),g=document.getElementById('frGrid');if(!r||!g)return;
  r.hidden=false;document.body.classList.add('feed-results');
  document.getElementById('frCount').textContent=t('placesCount',{n:list.length});
  document.getElementById('frReset').textContent=t('resetFilters');
- const loc=S&&S.state.lang==='zh-CN'?'在信息流查看':'View in feed';
+ const loc=dt('videoFeed');
  g.innerHTML=list.length?list.map((x,j)=>cardHtml(x,j).replace('</article>','<button class="feed-locate" onclick="locateInFeed('+x.i+')">↓ '+loc+'</button></article>')).join('')
   :'<div class="empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
  g.querySelectorAll('.card-slide:first-child img').forEach(img=>io.observe(img));
  bindCardCarousels(g);
  if(!window.AtlasPhotos)ensurePhotos().then(()=>{if(!r.hidden)renderGrid();}).catch(()=>{});
- document.querySelectorAll('#feed .feed-item video').forEach(v=>{try{v.pause();}catch(e){}});}
+ document.querySelectorAll('#feed .feed-item video').forEach(v=>{try{v.pause();}catch(e){}});updatePageBack();}
 async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  const {seq,list:raw}=await computeList(sort);
@@ -1823,15 +1879,15 @@ const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  else if(sen)gridIo.observe(sen);
 }),{rootMargin:'600px'});
 // v20261226j: View Transition removed (full-page snapshot on iOS)
-function resetFilters(){activeFacet='all';query='';_feedResults=true;$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
+function resetFilters(){activeFacet='all';query='';_feedResults=true;clearFeedSequence();$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
 let lastFocus=null;
-async function openPlace(i){if(!booted)return;lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
+async function openPlace(i,opts){if(!booted)return;opts=opts||{};if(!opts.noPush&&$('#overlay').style.display!=='block')_navStack.push(currentPageFrame());lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
  $('#overlay').style.display='block';document.body.style.overflow='hidden';
  $('#sheet').innerHTML='<div class="sheet-loading" role="status">⏳ '+D.displayName(cur,S.state.lang)+'…</div>';
  try{await ensureDetail();}catch(e){}
  if($('#overlay').style.display!=='block'||cur!==PLACES[i])return;
- renderSheet();syncRoute(true,true);const c=document.querySelector('#sheet .close');if(c)c.focus();}
-function closeSheet(){$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+ renderSheet();syncRoute(true,true);updatePageBack();const c=document.querySelector('#sheet .close');if(c)c.focus();}
+function closeSheet(opts){opts=opts||{};if(!opts.keepStack)_navStack=[];$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);updatePageBack();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 function renderSheet(){const p=cur;let body='';
  if(tab==='live')body=renderTreasure(p);
  else if(tab==='deep')body=renderDeep(p);
@@ -1851,7 +1907,7 @@ function renderSheet(){const p=cur;let body='';
   .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>';}
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
-  '<div class="sheet-actions">'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+shareBtn(PLACES.indexOf(p))+'</div>'+
+   '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+PLACES.indexOf(p)+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg><span>'+dt('videoFeed')+'</span></button>'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+shareBtn(PLACES.indexOf(p))+'</div>'+
   embedHtml(p)+galleryHtml(p)+'<div class="tabs">'+[['live',at('treasureMap')],['agents',t('agents')],['deep',t('deep')],['intel',t('intel')],['goals',t('checklist')],['guide',t('guide')]]
   .map(([k,t])=>'<button class="'+(tab===k?'on':'')+'" onclick="switchTab(\''+k+'\')">'+t+'</button>').join('')+'</div>'+
   '<div class="body">'+body+'</div>';
@@ -1960,7 +2016,7 @@ function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p
   '<p class="giscus-note">'+dt('commentsNote')+'<br><span id="giscusStatus"></span>'+
   '<a href="https://github.com/'+GISCUS.repo+'/discussions" target="_blank" rel="noopener">GitHub Discussions</a></p>'+
   '<div id="giscusZone"></div>';
- $('#commentOverlay').style.display='block';
+ $('#commentOverlay').style.display='block';updatePageBack();
  const sc=document.createElement('script');
  sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
  const attrs={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,
@@ -1972,7 +2028,7 @@ function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p
  clearTimeout(_commentTimer);
  _commentTimer=setTimeout(()=>{const z=$('#giscusZone'),st=$('#giscusStatus');
   if(z&&st&&!z.querySelector('iframe'))st.textContent=dt('commentsSetup')+' ';},9000);}
-function closeComments(){$('#commentOverlay').style.display='none';clearTimeout(_commentTimer);
+function closeComments(){$('#commentOverlay').style.display='none';clearTimeout(_commentTimer);updatePageBack();
  const z=$('#giscusZone');if(z)z.innerHTML='';}
 $('#commentOverlay').addEventListener('click',e=>{if(e.target.id==='commentOverlay')closeComments();});
 
@@ -2290,7 +2346,7 @@ function applyI18n(){const lang=S.state.lang;
 function syncSettingsUI(){$('#savings').value=Math.round(S.savingsIn()*100)/100;
  $('#currencySel').value=S.state.currency;syncLangBtn();
  $('#rateNote').textContent=(S.state.rateSource==='frankfurter.app'?t('rateLive'):t('rateFallback'))+' · '+fmtDate(S.state.rateDate);}
-function refreshAll(){applyI18n();syncSettingsUI();renderTags();renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();}
+function refreshAll(){applyI18n();updatePageBack();syncSettingsUI();renderTags();renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();}
 
 // ===== v20261226z LLM config: provider/protocol/base/model all editable =====
 const llmZh=()=>S&&S.state.lang==='zh-CN';
@@ -2360,7 +2416,7 @@ function initSettings(){initLlm();
  $('#currencySel').innerHTML=S.CURRENCIES.map(c=>'<option value="'+c.code+'">'+c.code+' '+c.symbol+' '+c.name+'</option>').join('');
  $('#savings').addEventListener('input',e=>{S.setSavingsIn(+e.target.value||0);renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();});
  $('#currencySel').addEventListener('change',e=>{S.setCurrency(e.target.value);refreshAll();});
- $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();_feedResults=true;syncFilterDot();renderGrid();renderMarkers();});
+ $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();_feedResults=true;clearFeedSequence();syncFilterDot();renderGrid();renderMarkers();});
  $('#sortSel').addEventListener('change',renderGrid);
 }
 
@@ -2433,7 +2489,7 @@ window.toggleFeedSearch=function(ev){if(ev)ev.stopPropagation();toggleFilter(tru
   const el=document.getElementById('feedSettingsBtn');if(el)el.setAttribute('aria-expanded','false');});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){
   document.body.classList.remove('feed-settings-open');}});})();
-window.setView=function(v){const _wasFeed=viewMode==='feed';document.body.classList.remove('feed-settings-open','feed-search-open','filter-open');const _lp=document.getElementById('langPop');if(_lp)_lp.classList.remove('open');viewMode=v;
+window.setView=function(v,opts){opts=opts||{};if(!opts.keepSeq)clearFeedSequence();const _wasFeed=viewMode==='feed';document.body.classList.remove('feed-settings-open','feed-search-open','filter-open');const _lp=document.getElementById('langPop');if(_lp)_lp.classList.remove('open');viewMode=v;
  if(v!=='feed'){if(typeof carStop==='function')carStop();
   const _f=$('#feed');if(_f)_f.innerHTML='';_feedList=[];
   document.body.style.removeProperty('--feed-bg');_feedCur=-1;}
@@ -2444,10 +2500,10 @@ window.setView=function(v){const _wasFeed=viewMode==='feed';document.body.classL
  const tb=document.querySelector('.toolbar');
  if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(v==='map'&&booted)initWorld();
- else if(v==='feed'&&booted){if(!_wasFeed){reshuffleFeed();_feedIdx=0;}renderGrid();}
+ else if(v==='feed'&&booted){if(!_wasFeed&&!_feedSequence&&!_pendingFeedSlug){reshuffleFeed();_feedIdx=0;}renderGrid();}
  else if(v==='list'&&booted)renderGrid();
  else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);
- syncRoute(true,true);};
+ syncRoute(true,true);updatePageBack();};
 // default: remembered choice, else feed on mobile / cards on desktop
 let initialView='list';
 try{const saved=localStorage.getItem('atlas-view');
