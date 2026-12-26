@@ -968,7 +968,7 @@ function feedItemHtml({p,i},idx,active){
  const ph=photosFor(p);
  const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
  const vid=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
- const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" aria-label="'+name+' video"></video></div>':'';
+ const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" aria-label="'+name+' video"></video><span class="feed-vid-badge">'+((vid.artist||'')+' · '+(vid.license||'Commons'))+'</span></div>':'';
  const slides=vidSlide+(urls.length?urls.map((u,j)=>{
    const eager=active&&j===0;
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(u,feedImgW())+'" onload="this.classList.add(\'ld\')"></div>';
