@@ -728,6 +728,16 @@ body.view-feed::before{display:none!important;filter:none!important}
 .toolbar #langBtn .lang-glyph{font-size:13px}
 .toolbar #feedSearchBtn{margin-inline-start:0}
 @media(max-width:380px){.toolbar{gap:3px;padding-left:6px;padding-right:6px}.toolbar .feed-top-btn{width:36px;height:36px;flex-basis:36px}.toolbar #langBtn{width:36px;height:36px;min-width:36px}.toolbar .viewtoggle button{min-width:33px;padding:4px 5px}}
+
+/* v20261226y: feed search/filter results as card list */
+#feedResults{position:fixed;inset:0;z-index:1100;overflow-y:auto;background:var(--bg,#f7f5ee);padding:calc(var(--tbh,60px) + 14px) 14px calc(var(--dock-h,120px) + 24px);-webkit-overflow-scrolling:touch}
+#feedResults[hidden]{display:none}
+body.view-feed #feedResults .grid{display:grid}
+.fr-head{display:flex;align-items:center;gap:10px;max-width:1180px;margin:0 auto 12px}
+.fr-head .fr-count{font-weight:700}
+.fr-head .spacer{flex:1}
+.fr-grid{max-width:1180px;margin:0 auto}
+.feed-locate{margin:0 12px 12px;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:var(--surface,#fff);cursor:pointer}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -738,7 +748,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 </div></header>
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter(false,event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button class="feed-top-btn" id="soundBtn" aria-label="Video sound" title="Video sound" aria-pressed="true" onclick="toggleFeedSound(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"/><path class="snd-slash" d="m15 9.5 5 5m0-5-5 5"/></svg></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
-<div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
+<div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section id="feedResults" hidden aria-label="Search results"><div class="fr-head"><span class="fr-count" id="frCount"></span><span class="spacer"></span><button class="tag" onclick="resetFilters()" id="frReset"></button></div><div class="grid fr-grid" id="frGrid"></div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
 <!-- NOSCRIPT:START generated by build-seo.py 2026-12-26 -->
 <noscript><section aria-label="About the Low-Cost Living Atlas">
 <h2>Low-Cost Living Atlas · 低成本安身地图</h2>
@@ -841,7 +851,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226x</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226y</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1192,7 +1202,7 @@ function renderTags(){if(!D)return;
    '<div class="tag-group"><h4>'+dt(g.key)+'</h4><div class="tag-row" style="margin-top:0">'+
    g.facets.map(f=>tagBtn(f.key)).join('')+'</div></div>').join('');
  }
- document.querySelectorAll('#tagBody .tag').forEach(b=>b.onclick=()=>{activeFacet=b.dataset.f;renderTags();renderGrid();renderMarkers();});syncFilterDot();}
+ document.querySelectorAll('#tagBody .tag').forEach(b=>b.onclick=()=>{activeFacet=b.dataset.f;_feedResults=true;renderTags();renderGrid();renderMarkers();});syncFilterDot();}
 function toggleTags(){tagsExpanded=!tagsExpanded;renderTags();}
 
 // ===== Compute worker: filter/search/sort/freedom/facet counts off main thread =====
@@ -1477,7 +1487,7 @@ function feedSyncVideo(){
  const feed=$('#feed');if(!feed)return;
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
-  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&+(it.dataset.photo||0)===0){
+  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!document.body.classList.contains('feed-results')&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&+(it.dataset.photo||0)===0){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
@@ -1491,6 +1501,21 @@ window.feedGo=function(dir){
  if(Math.abs(target-_feedIdx)>1){_feedIdx=target;renderFeed();return;}
  const feed=$('#feed');
  feed.scrollTo({top:target*feedH(),behavior:_reduceMotion()?'auto':'smooth'});};
+let _feedResults=true;
+window.locateInFeed=function(i){_feedResults=false;const k=_feedList.findIndex(x=>x.i===i);if(k>=0)_feedIdx=k;document.body.classList.remove('filter-open');renderGrid();};
+function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');}
+function showFeedResults(list){
+ const r=document.getElementById('feedResults'),g=document.getElementById('frGrid');if(!r||!g)return;
+ r.hidden=false;document.body.classList.add('feed-results');
+ document.getElementById('frCount').textContent=t('placesCount',{n:list.length});
+ document.getElementById('frReset').textContent=t('resetFilters');
+ const loc=S&&S.state.lang==='zh-CN'?'在信息流查看':'View in feed';
+ g.innerHTML=list.length?list.map((x,j)=>cardHtml(x,j).replace('</article>','<button class="feed-locate" onclick="locateInFeed('+x.i+')">↓ '+loc+'</button></article>')).join('')
+  :'<div class="empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
+ g.querySelectorAll('.card-slide:first-child img').forEach(img=>io.observe(img));
+ bindCardCarousels(g);
+ if(!window.AtlasPhotos)ensurePhotos().then(()=>{if(!r.hidden)renderGrid();}).catch(()=>{});
+ document.querySelectorAll('#feed .feed-item video').forEach(v=>{try{v.pause();}catch(e){}});}
 async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  const {seq,list:raw}=await computeList(sort);
@@ -1498,7 +1523,11 @@ async function renderGrid(){
  const list=raw.map(x=>({p:PLACES[x.i],i:x.i}));
  $('#hint').textContent=t('placesCount',{n:list.length});
  _gridList=list;_feedList=feedOrdered(list);
- if(viewMode==='feed'){renderFeed();const g0=$('#grid');if(g0)g0.innerHTML='';return;}
+ if(viewMode==='feed'){
+  if((query||activeFacet!=='all')&&_feedResults){showFeedResults(list);}
+  else{hideFeedResults();renderFeed();}
+  const g0=$('#grid');if(g0)g0.innerHTML='';return;}
+ hideFeedResults();
  _gridShown=Math.min(GRID_BATCH,list.length);
  const grid=$('#grid');grid.setAttribute('aria-busy','false');
  grid.innerHTML=list.length?list.slice(0,_gridShown).map(cardHtml).join('')+(_gridShown<list.length?'<div class="grid-sentinel" id="gridSentinel"></div>':'')
@@ -1518,7 +1547,7 @@ const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  else if(sen)gridIo.observe(sen);
 }),{rootMargin:'600px'});
 // v20261226j: View Transition removed (full-page snapshot on iOS)
-function resetFilters(){activeFacet='all';query='';$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
+function resetFilters(){activeFacet='all';query='';_feedResults=true;$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
 let lastFocus=null;
 async function openPlace(i){if(!booted)return;lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
  $('#overlay').style.display='block';document.body.style.overflow='hidden';
@@ -1813,7 +1842,7 @@ function initSettings(){
  $('#currencySel').innerHTML=S.CURRENCIES.map(c=>'<option value="'+c.code+'">'+c.code+' '+c.symbol+' '+c.name+'</option>').join('');
  $('#savings').addEventListener('input',e=>{S.setSavingsIn(+e.target.value||0);renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();});
  $('#currencySel').addEventListener('change',e=>{S.setCurrency(e.target.value);refreshAll();});
- $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();syncFilterDot();renderGrid();renderMarkers();});
+ $('#searchBox').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();_feedResults=true;syncFilterDot();renderGrid();renderMarkers();});
  $('#sortSel').addEventListener('change',renderGrid);
 }
 
