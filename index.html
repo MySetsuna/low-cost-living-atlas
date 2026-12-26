@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1e8">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#171c15">
 <meta name="description" content="Low-Cost Living Atlas: 80 researched low-cost places, real-map treasure hunting, and an Agent that simulates living there. 低成本安身地图：80个低成本地点、真实地图寻宝、Agent生活模拟。">
@@ -384,6 +385,22 @@ body.view-feed #agentDock.expanded .dock-icon,body.view-feed #agentDock.full .do
  .feed-info h3{font-size:33px}
 }
 @supports not (backdrop-filter:blur(1px)){body.view-feed #dockBar{background:rgba(10,14,8,.72)}body.view-feed .viewtoggle,body.view-feed .toolbar .searchwrap{background:rgba(10,14,8,.62)}}
+
+/* ===== Round: check-in rename, true fullscreen, photo carousel ===== */
+html,body{height:100%}
+body.view-feed{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;height:var(--app-h,100dvh)}
+body.view-feed main{height:100%}
+#feed{height:100vh;height:100dvh;height:var(--app-h,100dvh)}
+.feed-photos{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
+.feed-photos::-webkit-scrollbar{display:none}
+.feed-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
+.feed-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feed-dots{position:absolute;top:calc(112px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4;background:rgba(0,0,0,.32);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.feed-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.feed-dots i.on{background:#fff;width:16px;border-radius:99px}
+.feed-grad,.feed-info,.feed-rail,.feed-count,.feed-hint{pointer-events:none}
+.feed-rail button{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.feed-photos{scroll-behavior:auto}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -427,17 +444,17 @@ body.view-feed #agentDock.expanded .dock-icon,body.view-feed #agentDock.full .do
 </div>
 </div>
 </div>
-<div id="commentOverlay" role="dialog" aria-modal="true" aria-label="Comments"><div class="comment-sheet" id="commentSheet"></div></div>
+<div id="commentOverlay" role="dialog" aria-modal="true" aria-label="Check-in"><div class="comment-sheet" id="commentSheet"></div></div>
 <div id="overlay" role="dialog" aria-modal="true" aria-label="Place details"><div class="sheet" id="sheet"></div></div>
 <script>
 const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};
+const _loaded={};const ASSET_V='20261226c';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
-  el.src=src;el.async=true;el.onload=()=>res(src);
+  el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
   el.onerror=()=>{delete _loaded[src];rej(new Error('load '+src));};
   document.head.appendChild(el);});
  return _loaded[src];}
@@ -480,7 +497,7 @@ const photosFor=p=>(window.AtlasPhotos&&(AtlasPhotos[p.nameEn]||AtlasPhotos[p.na
 const sourcesFor=p=>(window.AtlasSources&&(AtlasSources[p.nameEn]||AtlasSources[p.name]))||[];
 const LIVE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>';
 const CAM_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
-const COMMENT_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>';
+const COMMENT_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
 const INFO_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 function commentBtn(i){return '<button class="comment-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>';}
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
@@ -555,7 +572,8 @@ function cardHtml({p,i},idx){
 let viewMode='list',_feedList=[];
 function feedItemHtml({p,i},idx){
  const name=D.displayName(p,S.state.lang);
- return '<article class="feed-item" data-i="'+i+'">'+coverImg(p,idx<2)+'<div class="feed-grad"></div>'+
+ const ph=photosFor(p);const slides=ph.length?ph.map((x,j)=>'<div class="feed-slide"><img alt="'+name+'" loading="'+(idx<2&&j<2?'eager':'lazy')+'" decoding="async" src="'+x.url+'"></div>').join(''):'<div class="feed-slide">'+coverImg(p,idx<2)+'</div>';
+ return '<article class="feed-item" data-i="'+i+'"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+(ph.length>1?'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'')+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
  '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</div>'+
@@ -567,10 +585,50 @@ function feedItemHtml({p,i},idx){
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' · '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
  '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' · '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
+
+// ===== Feed photo carousel: horizontal swipe + autoplay (single timer) =====
+let _carTimer=null,_carPausedUntil=0,_carActive=null;
+const _reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function carSlides(item){return item?item.querySelector('.feed-photos'):null;}
+function carIndex(sc){return sc?Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth)):0;}
+function carSyncDots(item){const sc=carSlides(item);if(!sc)return;const idx=carIndex(sc);
+ item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
+ const img=sc.children[idx]&&sc.children[idx].querySelector('img');
+ const src=img&&(img.currentSrc||img.src);
+ if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');
+ const nxt=sc.children[idx+1]&&sc.children[idx+1].querySelector('img');
+ if(nxt&&nxt.src){const pre=new Image();pre.src=nxt.src;}}
+function carGo(item,idx,smooth){const sc=carSlides(item);if(!sc)return;
+ const n=sc.children.length;if(n<2)return;const target=((idx%n)+n)%n;
+ sc.scrollTo({left:target*sc.clientWidth,behavior:(smooth&&!_reduceMotion())?'smooth':'auto'});}
+function carActiveItem(){const feed=$('#feed');if(!feed||!feed.children.length)return null;
+ const idx=Math.max(0,Math.min(feed.children.length-1,Math.round(feed.scrollTop/Math.max(1,feed.clientHeight))));
+ return feed.children[idx]&&feed.children[idx].classList.contains('feed-item')?feed.children[idx]:null;}
+function carStop(){if(_carTimer){clearInterval(_carTimer);_carTimer=null;}}
+function carStart(){carStop();
+ if(_reduceMotion()||viewMode!=='feed')return;
+ _carTimer=setInterval(()=>{
+  if(viewMode!=='feed'||document.hidden||Date.now()<_carPausedUntil)return;
+  if($('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
+  if(dockState&&dockState!=='collapsed')return;
+  const item=carActiveItem();if(!item)return;const sc=carSlides(item);
+  if(!sc||sc.children.length<2)return;
+  carGo(item,carIndex(sc)+1,true);
+ },3000);}
+function setupCarousels(){const feed=$('#feed');if(!feed)return;
+ feed.querySelectorAll('.feed-item').forEach(item=>{
+  const sc=carSlides(item);if(!sc)return;let tick=false;
+  sc.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;carSyncDots(item);});}},{passive:true});
+  const pause=()=>{_carPausedUntil=Date.now()+6000;};
+  sc.addEventListener('pointerdown',pause,{passive:true});
+  sc.addEventListener('touchstart',pause,{passive:true});
+  sc.addEventListener('wheel',pause,{passive:true});
+  carSyncDots(item);});
+ carStart();}
 function renderFeed(){const feed=$('#feed');if(!feed)return;
  feed.innerHTML=_feedList.length?_feedList.map(feedItemHtml).join('')
   :'<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
- feed.querySelectorAll('img').forEach(img=>io.observe(img));}
+ feed.querySelectorAll('img[data-wiki]').forEach(img=>io.observe(img));setupCarousels();}
 function renderGrid(){const list=PLACES.map((p,i)=>({p,i})).filter(x=>visible(x.p));
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  list.sort((a,b)=>sort==='freedom'?freeMonths(b.p)-freeMonths(a.p):sort==='name'?a.p.name.localeCompare(b.p.name):a.p.costMid-b.p.costMid);
@@ -898,7 +956,7 @@ function initSettings(){
  const orig=window.renderFeed;if(typeof orig==='function'){window.renderFeed=function(){orig();requestAnimationFrame(sync);};}
 })();
 
-window.setView=function(v){viewMode=v;
+window.setView=function(v){viewMode=v;if(v!=='feed'&&typeof carStop==='function')carStop();
  document.body.className='view-'+v+(document.body.classList.contains('chips-hidden')?' chips-hidden':'');
  [['vtFeed','feed'],['vtList','list'],['vtMap','map']].forEach(([id,m])=>{
   const b=document.getElementById(id);if(b){b.classList.toggle('on',v===m);b.setAttribute('aria-pressed',v===m);}});
@@ -906,7 +964,7 @@ window.setView=function(v){viewMode=v;
  const tb=document.querySelector('.toolbar');
  if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(v==='map'&&booted)initWorld();
- else if(v==='feed'&&booted)renderGrid();
+ else if(v==='feed'&&booted){renderGrid();ensurePhotos().then(()=>{if(viewMode==='feed'){const f=$('#feed');const st=f?f.scrollTop:0;renderFeed();if(f)f.scrollTop=st;}}).catch(()=>{});}
  else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
 // default: remembered choice, else feed on mobile / cards on desktop
 let initialView='list';
@@ -914,6 +972,9 @@ try{const saved=localStorage.getItem('atlas-view');
  initialView=['feed','list','map'].includes(saved)?saved
   :(matchMedia('(max-width: 760px)').matches?'feed':'list');}catch(e){}
 viewMode=initialView;document.body.className='view-'+initialView;
+function syncAppH(){const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--app-h',h+'px');}
+syncAppH();addEventListener('resize',syncAppH);addEventListener('orientationchange',()=>setTimeout(syncAppH,120));
+if(window.visualViewport)visualViewport.addEventListener('resize',syncAppH);
 addEventListener('resize',()=>{const tb=document.querySelector('.toolbar');if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');});
 try{if(localStorage.getItem('atlas-chips')==='0')document.body.classList.add('chips-hidden');}catch(e){}
 (async function boot(){

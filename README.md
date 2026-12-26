@@ -67,7 +67,7 @@ skeleton + settings + current language + lightweight place index; full data,
 photos, sources, Leaflet and the Agent bundle load on demand. Deployable to
 GitHub Pages as-is (relative paths only, `.nojekyll` included).
 
-## Comments (giscus)
+## Check-in 打卡 (giscus)
 
 Per-place comments use the open-source [giscus](https://giscus.app) widget backed by
 GitHub Discussions (one thread per place, `data-mapping="specific"`, term `place-<slug>`).
