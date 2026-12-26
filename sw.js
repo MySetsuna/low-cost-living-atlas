@@ -6,13 +6,22 @@
 //  - same-origin versioned assets (?v=...): cache-first (immutable per version)
 //  - Wikimedia images: cache-first, capped (viewed photos load instantly)
 //  - everything else: network only
-const CACHE_V = '20261226h';
+const CACHE_V = '20261226i';
 const SHELL = 'atlas-shell-' + CACHE_V;
 const ASSETS = 'atlas-assets-' + CACHE_V;
 const IMAGES = 'atlas-images-v1'; // survives version bumps; capped below
 const IMAGE_CAP = 160;
 
-self.addEventListener('install', e => { self.skipWaiting(); });
+self.addEventListener('install', e => {
+  e.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    await cache.addAll(['./', './index.html', './manifest.webmanifest',
+      './icons/icon-192.png', './icons/icon-512.png',
+      './icons/icon-maskable-512.png', './icons/apple-touch-icon.png']
+    ).catch(() => {});
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const keep = [SHELL, ASSETS, IMAGES];
