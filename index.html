@@ -440,6 +440,15 @@ body.view-feed .dock-row input{border:1.5px solid transparent;color:#fff;
  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 body.view-feed #agentDock.expanded .dock-row input,body.view-feed #agentDock.full .dock-row input{color:var(--ink);
  background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#2f7a4d,#1f8a7a,#e09a3c) border-box}
+
+/* ===== Crash fix: virtualized feed, no backdrop-filter on mobile ===== */
+body.view-feed::before{display:none}
+@media(min-width:761px){body.view-feed::before{display:block;filter:blur(24px) brightness(.55)}}
+body.view-feed #dockChips button,body.view-feed .dock-row input,body.view-feed.feed-search-open .toolbar .searchwrap,.feed-tags span,.feed-count{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.view-feed #dockChips button{background:rgba(10,14,8,.55)}
+.feed-item{content-visibility:auto;contain-intrinsic-size:auto 100dvh}
+#errToast{position:fixed;left:12px;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:3000;background:rgba(20,26,18,.94);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;display:none;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+#errToast button{margin-inline-start:10px;border:0;border-radius:9px;padding:6px 12px;font-weight:700;cursor:pointer}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -486,11 +495,12 @@ body.view-feed #agentDock.expanded .dock-row input,body.view-feed #agentDock.ful
 <div id="commentOverlay" role="dialog" aria-modal="true" aria-label="Check-in"><div class="comment-sheet" id="commentSheet"></div></div>
 <div id="overlay" role="dialog" aria-modal="true" aria-label="Place details"><div class="sheet" id="sheet"></div></div>
 <script>
+window.addEventListener('error',e=>{try{let t=document.getElementById('errToast');if(!t){t=document.createElement('div');t.id='errToast';t.setAttribute('role','alert');document.body.appendChild(t);}t.innerHTML='\u26a0\ufe0f \u9875\u9762\u51fa\u9519\uff0c\u53ef\u5237\u65b0\u91cd\u8bd5\u3002<button onclick="location.reload()">\u5237\u65b0</button>';t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',8000);}catch(_){}});
 const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226d';
+const _loaded={};const ASSET_V='20261226e';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -611,8 +621,8 @@ function cardHtml({p,i},idx){
 let viewMode='list',_feedList=[];
 function feedItemHtml({p,i},idx){
  const name=D.displayName(p,S.state.lang);
- const ph=photosFor(p);const slides=ph.length?ph.map((x,j)=>'<div class="feed-slide"><img alt="'+name+'" loading="'+(idx<2&&j<2?'eager':'lazy')+'" decoding="async" src="'+x.url+'"></div>').join(''):'<div class="feed-slide">'+coverImg(p,idx<2)+'</div>';
- return '<article class="feed-item" data-i="'+i+'"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+(ph.length>1?'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'')+'<div class="feed-grad"></div>'+
+ const ph=photosFor(p);const slides=ph.length?ph.map((x,j)=>'<div class="feed-slide"><img alt="'+name+'" loading="lazy" decoding="async" data-src="'+x.url+'"></div>').join(''):'<div class="feed-slide">'+coverImg(p,false)+'</div>';
+ return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+(ph.length>1?'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'')+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
  '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</div>'+
@@ -632,11 +642,11 @@ function carSlides(item){return item?item.querySelector('.feed-photos'):null;}
 function carIndex(sc){return sc?Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth)):0;}
 function carSyncDots(item){const sc=carSlides(item);if(!sc)return;const idx=carIndex(sc);
  item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
- const img=sc.children[idx]&&sc.children[idx].querySelector('img');
- const src=img&&(img.currentSrc||img.src);
- if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');
- const nxt=sc.children[idx+1]&&sc.children[idx+1].querySelector('img');
- if(nxt&&nxt.src){const pre=new Image();pre.src=nxt.src;}}
+ loadSlide(item,idx);loadSlide(item,idx+1);
+ if(matchMedia('(min-width:761px)').matches&&item===carActiveItem()){
+  const img=sc.children[idx]&&sc.children[idx].querySelector('img');
+  const src=img&&(img.currentSrc||img.src);
+  if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');}}
 function carGo(item,idx,smooth){const sc=carSlides(item);if(!sc)return;
  const n=sc.children.length;if(n<2)return;const target=((idx%n)+n)%n;
  sc.scrollTo({left:target*sc.clientWidth,behavior:(smooth&&!_reduceMotion())?'smooth':'auto'});}
@@ -654,25 +664,42 @@ function carStart(){carStop();
   if(!sc||sc.children.length<2)return;
   carGo(item,carIndex(sc)+1,true);
  },3000);}
-function setupCarousels(){const feed=$('#feed');if(!feed)return;
- feed.querySelectorAll('.feed-item').forEach(item=>{
-  const sc=carSlides(item);if(!sc)return;let tick=false;
+function loadSlide(item,j){const sc=carSlides(item);if(!sc)return;
+ const img=sc.children[j]&&sc.children[j].querySelector('img[data-src]');
+ if(img){img.src=img.dataset.src;img.removeAttribute('data-src');}}
+function hydrateItem(item,full){if(!item||item.dataset.hydrated)return;item.dataset.hydrated='1';
+ const sc=carSlides(item);if(!sc)return;
+ loadSlide(item,0);if(full)loadSlide(item,1);
+ sc.querySelectorAll('img[data-wiki]').forEach(img=>io.observe(img));
+ if(!sc.dataset.bound){sc.dataset.bound='1';let tick=false;
   sc.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;carSyncDots(item);});}},{passive:true});
   const pause=()=>{_carPausedUntil=Date.now()+6000;};
   sc.addEventListener('pointerdown',pause,{passive:true});
-  sc.addEventListener('touchstart',pause,{passive:true});
-  sc.addEventListener('wheel',pause,{passive:true});
-  carSyncDots(item);});
- carStart();}
+  sc.addEventListener('touchstart',pause,{passive:true});}
+ carSyncDots(item);}
+function dehydrateItem(item){if(!item||!item.dataset.hydrated)return;delete item.dataset.hydrated;
+ item.querySelectorAll('img').forEach(img=>{if(img.src&&!/^data:/.test(img.src)){img.dataset.src=img.src;img.removeAttribute('src');}});}
+let _feedCur=-1;
+function feedWindow(){const feed=$('#feed');if(!feed||!feed.children.length)return;
+ const idx=Math.max(0,Math.min(feed.children.length-1,Math.round(feed.scrollTop/Math.max(1,feed.clientHeight))));
+ if(idx===_feedCur)return;_feedCur=idx;
+ for(let j=0;j<feed.children.length;j++){const it=feed.children[j];
+  if(Math.abs(j-idx)<=1)hydrateItem(it,j===idx);else if(Math.abs(j-idx)>2)dehydrateItem(it);}}
+let _feedScrollBound=false;
+function setupCarousels(){const feed=$('#feed');if(!feed)return;
+ if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
+  feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;feedWindow();});}},{passive:true});}
+ _feedCur=-1;feedWindow();carStart();}
 function renderFeed(){const feed=$('#feed');if(!feed)return;
  feed.innerHTML=_feedList.length?_feedList.map(feedItemHtml).join('')
   :'<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
- feed.querySelectorAll('img[data-wiki]').forEach(img=>io.observe(img));setupCarousels();}
+ setupCarousels();}
 function renderGrid(){const list=PLACES.map((p,i)=>({p,i})).filter(x=>visible(x.p));
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  list.sort((a,b)=>sort==='freedom'?freeMonths(b.p)-freeMonths(a.p):sort==='name'?a.p.name.localeCompare(b.p.name):a.p.costMid-b.p.costMid);
  $('#hint').textContent=t('placesCount',{n:list.length});
  _gridList=list;_feedList=list;if(viewMode==='feed')renderFeed();
+ if(viewMode==='feed'){const g0=$('#grid');if(g0)g0.innerHTML='';return;}
  _gridShown=Math.min(GRID_BATCH,list.length);
  const grid=$('#grid');grid.setAttribute('aria-busy','false');
  grid.innerHTML=list.length?list.slice(0,_gridShown).map(cardHtml).join('')+(_gridShown<list.length?'<div class="grid-sentinel" id="gridSentinel"></div>':'')
@@ -690,7 +717,7 @@ const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  if(_gridShown>=_gridList.length){if(sen)sen.remove();}
  else if(sen)gridIo.observe(sen);
 }),{rootMargin:'600px'});
-const _renderGrid=renderGrid;renderGrid=function(){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(()=>_renderGrid());}else _renderGrid();};
+const _renderGrid=renderGrid;renderGrid=function(){if(viewMode!=='feed'&&document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(()=>_renderGrid());}else _renderGrid();};
 function resetFilters(){activeFacet='all';query='';$('#searchBox').value='';renderTags();renderGrid();renderMarkers();}
 let lastFocus=null;
 async function openPlace(i){if(!booted)return;lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
@@ -988,7 +1015,7 @@ function initSettings(){
 
 // fullscreen feed: blurred backdrop follows current cover (desktop side extension)
 (function(){const feed=document.getElementById('feed');if(!feed)return;let tick=false;
- function sync(){tick=false;const h=feed.clientHeight||1;const idx=Math.max(0,Math.min(_feedList.length-1,Math.round(feed.scrollTop/h)));
+ function sync(){tick=false;if(!matchMedia('(min-width:761px)').matches)return;const h=feed.clientHeight||1;const idx=Math.max(0,Math.min(_feedList.length-1,Math.round(feed.scrollTop/h)));
   const item=feed.children[idx];const img=item&&item.querySelector('img');const src=img&&(img.currentSrc||img.src);
   if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');}
  feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(sync);}},{passive:true});
@@ -997,7 +1024,10 @@ function initSettings(){
 
 window.toggleFeedSettings=function(){const b=document.body.classList.toggle('feed-settings-open');document.body.classList.remove('feed-search-open');const el=$('#feedSettingsBtn');if(el)el.setAttribute('aria-expanded',b)};
 window.toggleFeedSearch=function(){const b=document.body.classList.toggle('feed-search-open');document.body.classList.remove('feed-settings-open');const el=$('#feedSearchBtn');if(el)el.setAttribute('aria-expanded',b);if(b){const i=$('#searchBox');if(i)setTimeout(()=>i.focus(),50)}};
-window.setView=function(v){document.body.classList.remove('feed-settings-open','feed-search-open');viewMode=v;if(v!=='feed'&&typeof carStop==='function')carStop();
+window.setView=function(v){document.body.classList.remove('feed-settings-open','feed-search-open');viewMode=v;
+ if(v!=='feed'){if(typeof carStop==='function')carStop();
+  document.querySelectorAll('#feed .feed-item').forEach(dehydrateItem);
+  document.body.style.removeProperty('--feed-bg');_feedCur=-1;}
  document.body.className='view-'+v+(document.body.classList.contains('chips-hidden')?' chips-hidden':'');
  [['vtFeed','feed'],['vtList','list'],['vtMap','map']].forEach(([id,m])=>{
   const b=document.getElementById(id);if(b){b.classList.toggle('on',v===m);b.setAttribute('aria-pressed',v===m);}});
@@ -1005,7 +1035,9 @@ window.setView=function(v){document.body.classList.remove('feed-settings-open','
  const tb=document.querySelector('.toolbar');
  if(tb)document.documentElement.style.setProperty('--tbh',tb.offsetHeight+'px');
  if(v==='map'&&booted)initWorld();
- else if(v==='feed'&&booted){renderGrid();ensurePhotos().then(()=>{if(viewMode==='feed'){const f=$('#feed');const st=f?f.scrollTop:0;renderFeed();if(f)f.scrollTop=st;}}).catch(()=>{});}
+ else if(v==='feed'&&booted){const hadPhotos=!!window.AtlasPhotos;renderGrid();
+  if(!hadPhotos)ensurePhotos().then(()=>{if(viewMode==='feed'){const f=$('#feed');const st=f?f.scrollTop:0;renderFeed();if(f)f.scrollTop=st;}}).catch(()=>{});}
+ else if(v==='list'&&booted)renderGrid();
  else if(worldMap)setTimeout(()=>worldMap.invalidateSize(),60);};
 // default: remembered choice, else feed on mobile / cards on desktop
 let initialView='list';
