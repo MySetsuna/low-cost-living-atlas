@@ -594,6 +594,18 @@ body.view-feed::before{display:none!important;filter:none!important}
 #langBtn .lang-glyph{font-size:15px;font-weight:800;letter-spacing:-.5px;line-height:1;
  display:flex;align-items:center;justify-content:center;width:100%;height:100%}
 #langBtn .lc{display:none}
+
+/* ===== v20261226l: card photo carousel (h-swipe, dots, lazy current only) ===== */
+.card-media{position:relative;overflow:hidden;background:linear-gradient(160deg,#e8e2cf,#d8d2bd)}
+.card-photos{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+ touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none;cursor:pointer}
+.card-photos::-webkit-scrollbar{display:none}
+.card-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.card-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3;
+ background:rgba(10,14,8,.38);padding:4px 8px;border-radius:999px;pointer-events:none;
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.card-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5)}
+.card-dots i.on{background:#fff;width:13px;border-radius:99px}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -605,7 +617,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226k</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226l</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -645,7 +657,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226k';
+const _loaded={};const ASSET_V='20261226l';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -820,13 +832,58 @@ function computeList(sort){
    res({seq,list:out});};
   step();});}
 let _gridList=[],_gridShown=0;const GRID_BATCH=24;
+function cardMediaHtml(p,i,idx){
+ const ph=photosFor(p);
+ const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
+ const name=D.displayName(p,S.state.lang);
+ const slides=urls.length?urls.map((u,j)=>'<div class="card-slide"><img alt="'+name+'" loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" data-src="'+thumbAt(u,cardImgW())+'"></div>').join('')
+  :'<div class="card-slide">'+coverImg(p,idx<4)+'</div>';
+ const dots=urls.length>1?'<div class="card-dots" aria-hidden="true">'+urls.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ return '<div class="card-media" data-i="'+i+'"><div class="card-photos" data-photo="0" aria-label="'+name+'">'+slides+'</div>'+dots+'</div>';}
 function cardHtml({p,i},idx){
-  return '<article class="card"><button class="card-main" onclick="openPlace('+i+')" aria-label="'+D.displayName(p,S.state.lang)+'">'+coverImg(p,idx<4)+'<span class="b"><h3>'+D.displayName(p,S.state.lang)+'</h3>'+
+  return '<article class="card">'+cardMediaHtml(p,i,idx)+'<button class="card-main" onclick="openPlace('+i+')" aria-label="'+D.displayName(p,S.state.lang)+'"><span class="b"><h3>'+D.displayName(p,S.state.lang)+'</h3>'+
   '<span class="meta">'+(S.state.lang==='zh-CN'?p.country+' · '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' · '))+'</span>'+
   '<span><span class="cost">'+t('monthlyCost')+' '+fmt(p.costMid)+'</span> · <span class="free">'+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></span>'+
   '<span class="meta">'+(S.state.lang==='zh-CN'?(p.feature||''):D.facetKeys(p).slice(3,6).map(k=>dt(k)).join(' · '))+'</span></span></button>'+
   ((photosFor(p).length||p.photoCount)?'<span class="photo-count">'+CAM_ICON+(photosFor(p).length||p.photoCount)+'</span>':'')+
   '<div class="card-actions">'+liveCapsule(i)+commentBtn(i)+'</div></article>';}
+// Card carousel: h-swipe switches photo, dots follow, only current +-1
+// slide loads, far slides release. Drag suppresses the detail click.
+function cardLoadSlides(sc,cur){
+ [...sc.children].forEach((slide,j)=>{
+  const img=slide.querySelector('img');if(!img)return;
+  if(Math.abs(j-cur)<=1){if(img.dataset.src&&!img.src)img.src=img.dataset.src;}
+  else if(img.src&&img.dataset.src){img.removeAttribute('src');img.classList.remove('ld');}});}
+const _cardIo=new IntersectionObserver(es=>es.forEach(e=>{
+ if(e.isIntersecting){const sc=e.target.querySelector('.card-photos');
+  if(sc)cardLoadSlides(sc,+sc.dataset.photo||0);}}),{rootMargin:'200px'});
+function bindCardCarousels(root){
+ (root||document).querySelectorAll('.card-media').forEach(media=>{
+  if(media.dataset.bound)return;media.dataset.bound='1';_cardIo.observe(media);
+  const sc=media.querySelector('.card-photos');if(!sc)return;
+  let tick=false,x0=null,dragged=false;
+  sc.addEventListener('scroll',()=>{if(tick)return;tick=true;
+   requestAnimationFrame(()=>{tick=false;
+    if(!sc.clientWidth)return;
+    const cur=Math.max(0,Math.min(sc.children.length-1,Math.round(sc.scrollLeft/sc.clientWidth)));
+    if(+sc.dataset.photo!==cur){sc.dataset.photo=cur;
+     media.querySelectorAll('.card-dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));}
+    cardLoadSlides(sc,cur);});},{passive:true});
+  sc.addEventListener('pointerdown',e=>{x0=e.clientX;dragged=false;},{passive:true});
+  sc.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>8)dragged=true;},{passive:true});
+  media.addEventListener('click',e=>{
+   if(dragged){e.preventDefault();e.stopPropagation();dragged=false;return;}
+   openPlace(+media.dataset.i);});});}
+let _cardPhotosP=null;
+function ensureCardPhotos(){
+ if(window.AtlasPhotos||_cardPhotosP||viewMode!=='list')return;
+ const idle=window.requestIdleCallback||(fn=>setTimeout(fn,600));
+ idle(()=>{if(viewMode!=='list'||window.AtlasPhotos)return;
+  _cardPhotosP=ensurePhotos().then(()=>{
+   if(viewMode!=='list')return;
+   const y=scrollY,shown=_gridShown;
+   renderGrid().then(()=>{_gridShown=Math.max(_gridShown,shown);scrollTo(0,y);});
+  }).catch(()=>{});},{timeout:3000});}
 let viewMode='list',_feedList=[];
 // Feed order: Fisher-Yates shuffle of place indices, generated once per
 // page load / feed entry. Fixed during a browse session (no jumping);
@@ -934,7 +991,8 @@ async function renderGrid(){
  const grid=$('#grid');grid.setAttribute('aria-busy','false');
  grid.innerHTML=list.length?list.slice(0,_gridShown).map(cardHtml).join('')+(_gridShown<list.length?'<div class="grid-sentinel" id="gridSentinel"></div>':'')
   :'<div class="empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';
- document.querySelectorAll('#grid img').forEach(img=>io.observe(img));
+ document.querySelectorAll('#grid .card-slide:first-child img').forEach(img=>io.observe(img));
+ bindCardCarousels($('#grid'));ensureCardPhotos();
  const sen=document.getElementById('gridSentinel');if(sen)gridIo.observe(sen);}
 const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  if(!e.isIntersecting)return;gridIo.unobserve(e.target);
@@ -942,7 +1000,7 @@ const gridIo=new IntersectionObserver(es=>es.forEach(e=>{
  _gridShown+=next.length;
  const sen=document.getElementById('gridSentinel');
  const tmp=document.createElement('div');tmp.innerHTML=next.map((x,j)=>cardHtml(x,_gridShown-next.length+j)).join('');
- tmp.querySelectorAll('img').forEach(img=>io.observe(img));
+ tmp.querySelectorAll('.card-slide:first-child img').forEach(img=>io.observe(img));bindCardCarousels(tmp);
  while(tmp.firstChild)$('#grid').insertBefore(tmp.firstChild,sen);
  if(_gridShown>=_gridList.length){if(sen)sen.remove();}
  else if(sen)gridIo.observe(sen);
