@@ -614,6 +614,10 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .feed-vid-badge{position:absolute;top:calc(108px + env(safe-area-inset-top));left:12px;z-index:5;background:rgba(10,14,8,.5);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
 
+/* v20261226o video sound toggle */
+.feed-sound-btn{position:absolute;top:calc(100px + env(safe-area-inset-top));right:12px;z-index:6;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,14,8,.5);color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.feed-sound-btn[hidden]{display:none}
+
 /* v20261226n embed video click-to-load */
 .vid-embed{margin:12px 0}
 .vid-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:14px;overflow:hidden}
@@ -633,7 +637,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
 <label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226n</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226o</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -794,8 +798,8 @@ function embedHtml(p){
 window.playEmbed=function(btn,kind,id){
  const box=btn.parentElement;if(!box)return;
  const src=kind==='yt'
-  ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0'
-  :'https://player.bilibili.com/player.html?bvid='+id+'&autoplay=1&danmaku=0&high_quality=1';
+  ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=0&rel=0&playsinline=1'
+  :'https://player.bilibili.com/player.html?bvid='+id+'&autoplay=1&muted=0&danmaku=0&high_quality=1';
  box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';};
 function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
  return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" src="'+thumbAt(x.url,500)+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a><figcaption>'+((_isZh()||!/[㐀-鿿]/.test(x.title||''))?(x.title||''):D.displayName(p,S.state.lang))+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
@@ -968,7 +972,7 @@ function feedItemHtml({p,i},idx,active){
  const ph=photosFor(p);
  const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
  const vid=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
- const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" aria-label="'+name+' video"></video><span class="feed-vid-badge">'+((vid.artist||'')+' · '+(vid.license||'Commons'))+'</span></div>':'';
+ const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video><span class="feed-vid-badge">'+((vid.artist||'')+' · '+(vid.license||'Commons'))+'</span><button class="feed-sound-btn" onclick="toggleFeedSound(event)" aria-label="Toggle video sound" aria-pressed="'+(_soundPref?'true':'false')+'">'+(_soundPref&&_soundUnlocked?'🔊':'🔇')+'</button></div>':'';
  const slides=vidSlide+(urls.length?urls.map((u,j)=>{
    const eager=active&&j===0;
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(u,feedImgW())+'" onload="this.classList.add(\'ld\')"></div>';
@@ -1069,13 +1073,50 @@ function _feedForceRefresh(){const f=$('#feed');if(!f)return;
 function feedReleaseItem(it){
  it.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(e){}});
  it.querySelectorAll('img').forEach(img=>{if(img.src&&!/^data:/.test(img.src)){img.dataset.src=img.src;img.removeAttribute('src');}});}
+// v20261226o: feed video sound. Autoplay must start muted (browser policy);
+// user taps the speaker to unmute, preference is remembered and later
+// videos play with sound. On a fresh visit with sound remembered, the
+// first tap anywhere unlocks audio (autoplay policy) without a re-tap.
+let _soundPref=false;try{_soundPref=localStorage.getItem('atlas-sound')==='1';}catch(e){}
+let _soundUnlocked=false,_soundUnlockAt=0;
+function _soundEffective(){return _soundPref&&_soundUnlocked;}
+function _applySound(){
+ document.querySelectorAll('#feed .feed-item video').forEach(v=>{v.muted=!_soundEffective();v.volume=1;});
+ document.querySelectorAll('.feed-sound-btn').forEach(b=>{
+  b.textContent=_soundEffective()?'🔊':'🔇';
+  b.setAttribute('aria-pressed',_soundPref?'true':'false');});}
+window.toggleFeedSound=function(ev){
+ if(ev){ev.stopPropagation();ev.preventDefault();}
+ // Tap that merely unlocked remembered sound should not toggle it off.
+ if(_soundPref&&Date.now()-_soundUnlockAt<600){_applySound();feedSyncVideo();return;}
+ _soundPref=!_soundPref;_soundUnlocked=true;
+ try{localStorage.setItem('atlas-sound',_soundPref?'1':'0');}catch(e){}
+ _applySound();feedSyncVideo();};
+addEventListener('pointerdown',()=>{
+ if(_soundPref&&!_soundUnlocked){_soundUnlocked=true;_soundUnlockAt=Date.now();_applySound();feedSyncVideo();}
+},{passive:true});
+window.feedVideoMeta=function(v){
+ // Hide the speaker when the clip provably has no audio track; unknown
+ // (some browsers expose nothing) keeps the button.
+ let has=null;
+ if(v.audioTracks)has=v.audioTracks.length>0;
+ else if(typeof v.mozHasAudio==='boolean')has=v.mozHasAudio;
+ else if(typeof v.webkitAudioDecodedByteCount==='number')has=v.webkitAudioDecodedByteCount>0;
+ if(has===false){
+  const slide=v.closest('.feed-slide');if(!slide)return;
+  const btn=slide.querySelector('.feed-sound-btn');if(btn)btn.hidden=true;
+  const badge=slide.querySelector('.feed-vid-badge');
+  if(badge&&!/🔇/.test(badge.textContent))badge.textContent+=' · 🔇';}};
 function feedSyncVideo(){
  const feed=$('#feed');if(!feed)return;
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
   if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!_saveData()&&!_reduceMotion()){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
-   if(v.paused)v.play().catch(()=>{});
+   v.muted=!_soundEffective();v.volume=1;
+   if(v.paused)v.play().catch(()=>{
+    // Unmuted autoplay refused: fall back to muted so video still plays.
+    if(!v.muted){_soundUnlocked=false;v.muted=true;_applySound();v.play().catch(()=>{});}});
   }else if(!v.paused)v.pause();});}
 window.feedGo=function(dir){
  if(!_feedList.length)return;
