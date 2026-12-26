@@ -1028,7 +1028,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261226ah</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226ai</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -1075,7 +1075,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226ah';
+const _loaded={};const ASSET_V='20261226ai';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1280,21 +1280,19 @@ function commentBtn(i){const p=PLACES[i];return '<button class="comment-btn" onc
 function liveCapsule(i,cls){return '<button class="live-capsule '+(cls||'')+'" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' · '+D.displayName(PLACES[i],S.state.lang)+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>';}
 const SHARE_ICON='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="m7 8 5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>';
 function shareBtn(i){const p=PLACES[i];return '<button class="comment-btn share-btn" onclick="sharePlace('+i+',event)" aria-label="'+dt('share')+' · '+D.displayName(p,S.state.lang)+'">'+SHARE_ICON+'<span>'+dt('share')+'</span></button>';}
-// ===== v20261226af share + hash routing =====
-// Routes: #feed/<slug> (share target, direct to that place in feed),
-// #feed, #cards, #map, #place-<slug> (legacy detail deep link, kept).
-// Share URL carries ?lang= so the recipient lands in the same language.
+// ===== v20261226ai share: one short link, nothing else =====
+// Share gives a single short URL by place number: #f/<no> (1-based index).
+// No title/text attached. Legacy #feed/<slug> and #place-<slug> still work.
 function placeSlug(p){return String(p.nameEn||p.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
-function shareUrl(i){return location.origin+location.pathname+'?lang='+encodeURIComponent(S.state.lang)+'#feed/'+placeSlug(PLACES[i]);}
+function shareUrl(i){return location.origin+location.pathname+'#f/'+(i+1);}
 let _shareToastT=null;
 function shareToast(msg){let el=document.getElementById('shareToast');
  if(!el){el=document.createElement('div');el.id='shareToast';el.className='share-toast';el.setAttribute('role','status');document.body.appendChild(el);}
  el.textContent=msg;el.classList.add('on');clearTimeout(_shareToastT);
  _shareToastT=setTimeout(()=>el.classList.remove('on'),2200);}
 window.sharePlace=async function(i,ev){if(ev){ev.stopPropagation();ev.preventDefault();}
- const p=PLACES[i],name=D.displayName(p,S.state.lang),url=shareUrl(i);
- const text=name+' · '+p.country+' · '+t('monthlyCost')+' '+fmt(p.costMid);
- if(navigator.share){try{await navigator.share({title:name+' · Low-Cost Living Atlas',text:text,url:url});return;}
+ const url=shareUrl(i);
+ if(navigator.share){try{await navigator.share({url:url});return;}
   catch(e){if(e&&e.name==='AbortError')return;}}
  try{await navigator.clipboard.writeText(url);shareToast(dt('linkCopied'));return;}catch(e){}
  try{const ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';
@@ -1304,7 +1302,7 @@ let _routeApplying=false,_routeBooting=true,_routeActive=false,_pendingFeedSlug=
 function currentRouteHash(){
  const ov=document.getElementById('overlay');
  if(ov&&ov.style.display==='block'&&cur)return '#place-'+placeSlug(cur);
- if(viewMode==='feed'){const x=_feedList[_feedIdx];return x?'#feed/'+placeSlug(x.p):'#feed';}
+ if(viewMode==='feed'){const x=_feedList[_feedIdx];return x?'#f/'+(PLACES.indexOf(x.p)+1):'#feed';}
  if(viewMode==='map')return '#map';
  return '#cards';}
 function syncRoute(push,force){
@@ -1317,7 +1315,8 @@ function syncRoute(push,force){
  _lastRoute=hash;}
 function parseRoute(){
  const h=location.hash||'';
- let m=h.match(/^#feed\/([a-z0-9-]+)$/);if(m)return{mode:'feed',slug:m[1]};
+ let m=h.match(/^#(?:f|feed)\/(\d+)$/);if(m)return{mode:'feed',no:+m[1]};
+ m=h.match(/^#feed\/([a-z0-9-]+)$/);if(m)return{mode:'feed',slug:m[1]};
  if(h==='#feed')return{mode:'feed'};
  if(h==='#cards'||h==='#list')return{mode:'list'};
  if(h==='#map')return{mode:'map'};
@@ -1342,7 +1341,7 @@ function applyRouteFromUrl(){
   }else{
    if(ov&&ov.style.display==='block')closeSheet();
    if(r.mode==='feed'){
-    if(r.slug){_pendingFeedSlug=r.slug;_feedResults=false;
+    if(r.slug||r.no){_pendingFeedSlug=r.slug||(PLACES[r.no-1]?placeSlug(PLACES[r.no-1]):null);_feedResults=false;
      if(query||activeFacet!=='all'){query='';activeFacet='all';
       const sb=document.getElementById('searchBox');if(sb)sb.value='';renderTags();syncFilterDot();}}
     if(viewMode!=='feed')setView('feed');else renderGrid();
