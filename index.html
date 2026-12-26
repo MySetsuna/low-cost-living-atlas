@@ -567,6 +567,33 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-photo-nav.prev{left:8px}.feed-photo-nav.next{right:8px}
 .feed-nav{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:5;display:flex;flex-direction:column;gap:8px}
 .feed-nav button{width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(10,14,8,.45);color:#fff;font-size:18px;cursor:pointer}
+
+/* ===== v20261226k: glass back (small area), virtual snap feed, h-scroll photos, 文/A lang ===== */
+*{backdrop-filter:none;-webkit-backdrop-filter:none}
+.viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-photo-nav,.feed-nav button,#dockChips button,.dock-row input{
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,.feed-photo-nav,.feed-nav button,#dockChips button{background:rgba(10,14,8,.62)}}
+@media(prefers-reduced-transparency:reduce){
+ .viewtoggle,.feed-top-btn,#langBtn,.rail-btn,.feed-tags span,.feed-dots,#dockChips button{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,14,8,.78)}}
+/* vertical snap feed: only current +-1 items in DOM, spacers hold the rest */
+#feed{overflow-y:auto!important;scroll-snap-type:y mandatory!important;overscroll-behavior:contain;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.feed-spacer{flex:none;scroll-snap-align:none}
+.feed-item{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+/* horizontal photo swipe inside each item; native direction lock via touch-action */
+.feed-photos{overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;
+ touch-action:pan-x pan-y;overscroll-behavior-x:contain;scrollbar-width:none}
+.feed-photos::-webkit-scrollbar{display:none}
+.feed-slide{scroll-snap-align:start;scroll-snap-stop:always}
+/* toolbar balance: settings left, view toggle centered, actions right */
+.toolbar{display:grid!important;grid-template-columns:auto 1fr auto auto auto;align-items:center}
+.toolbar .viewtoggle{justify-self:center}
+#langBtn{width:44px;height:44px;min-width:44px;padding:0;border-radius:999px;
+ display:inline-flex;align-items:center;justify-content:center;text-align:center}
+#langBtn .lang-glyph{font-size:15px;font-weight:800;letter-spacing:-.5px;line-height:1;
+ display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+#langBtn .lc{display:none}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -576,9 +603,9 @@ body.view-feed::before{display:none!important;filter:none!important}
 <button id="installBtn" type="button" hidden style="min-height:44px;border:0;border-radius:999px;padding:10px 16px;background:var(--brand);color:var(--brand-ink);font-weight:800;cursor:pointer">⬇ Install app</button><span class="rate-note" id="rateNote"></span><span id="hint" class="meta"></span>
 </div></header>
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
-<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
+<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="filterBtn" aria-label="Filter" aria-expanded="false" onclick="toggleFilter()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span class="filter-dot" id="filterDot" hidden></span></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><span class="lang-glyph" aria-hidden="true">文A</span><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch()"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">🗺️ 地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty">⏳</div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
-</main><div id="verBadge" aria-hidden="true">v20261226j</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261226k</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel">
 <section class="hero-agent"><div class="hero-card">
@@ -618,7 +645,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261226j';
+const _loaded={};const ASSET_V='20261226k';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -811,17 +838,20 @@ function shuffleIdx(n){const a=Array.from({length:n},(_,i)=>i);
 function reshuffleFeed(){const order=shuffleIdx(PLACES.length);_feedRank=new Map(order.map((v,k)=>[v,k]));}
 function feedOrdered(list){if(!_feedRank)reshuffleFeed();
  return list.slice().sort((a,b)=>(_feedRank.get(a.i)??a.i)-(_feedRank.get(b.i)??b.i));}
-function feedItemHtml({p,i},idx){
+const _reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function feedItemHtml({p,i},idx,active){
  const name=D.displayName(p,S.state.lang);
  const ph=photosFor(p);
- const first=(ph.length?ph[0].url:null)||p.cover;
- const img=first?'<img alt="'+name+'" loading="eager" decoding="async" fetchpriority="high" onload="this.classList.add(\'ld\')" src="'+thumbAt(first,500)+'">'
-  :'<img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'">';
- const nav=ph.length>1?'<button class="feed-photo-nav prev" onclick="feedPhoto('+i+',-1,event)" aria-label="Previous photo">\u2039</button><button class="feed-photo-nav next" onclick="feedPhoto('+i+',1,event)" aria-label="Next photo">\u203a</button>'
-  +'<div class="feed-dots" aria-hidden="true">'+ph.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
- return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'"><div class="feed-slide">'+img+'</div></div>'+nav+'<div class="feed-grad"></div>'+
+ const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
+ const slides=urls.length?urls.map((u,j)=>{
+   const eager=active&&j===0;
+   return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(u,500)+'" onload="this.classList.add(\'ld\')"></div>';
+  }).join('')
+  :'<div class="feed-slide"><img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'"></div>';
+ const nav=urls.length>1?'<button class="feed-photo-nav prev" onclick="feedPhoto('+i+',-1,event)" aria-label="Previous photo">\u2039</button><button class="feed-photo-nav next" onclick="feedPhoto('+i+',1,event)" aria-label="Next photo">\u203a</button>'
+  +'<div class="feed-dots" aria-hidden="true">'+urls.map((x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
- '<div class="feed-nav"><button onclick="feedGo(-1)" aria-label="Previous place">\u2191</button><button onclick="feedGo(1)" aria-label="Next place">\u2193</button></div>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
  '<div class="fmeta">'+(S.state.lang==='zh-CN'?p.country+' \u00b7 '+p.tag:D.facetKeys(p).slice(0,3).map(k=>dt(k)).join(' \u00b7 '))+'</div>'+
  '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">\u00b7 '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
@@ -832,98 +862,66 @@ function feedItemHtml({p,i},idx){
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
  '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span></button>'+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
+// Horizontal photo swipe: load current +-1 slide, release the rest.
+function feedLoadSlides(item,cur){
+ const sc=item.querySelector('.feed-photos');if(!sc)return;
+ [...sc.children].forEach((slide,j)=>{
+  const img=slide.querySelector('img');if(!img)return;
+  if(Math.abs(j-cur)<=1){
+   if(img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src');}
+  }else if(img.src&&!/^data:/.test(img.src)){
+   img.dataset.src=img.src;img.removeAttribute('src');img.classList.remove('ld');}});}
+function feedSyncPhoto(item){
+ const sc=item.querySelector('.feed-photos');if(!sc||!sc.clientWidth)return;
+ const cur=Math.max(0,Math.min(sc.children.length-1,Math.round(sc.scrollLeft/sc.clientWidth)));
+ if(+item.dataset.photo!==cur){item.dataset.photo=cur;
+  item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));}
+ feedLoadSlides(item,cur);}
 window.feedPhoto=function(i,dir,ev){if(ev)ev.stopPropagation();
- const item=document.querySelector('.feed-item');if(!item)return;
- const ph=photosFor(PLACES[i]);if(ph.length<2)return;
- const cur=((+item.dataset.photo||0)+dir+ph.length)%ph.length;
- item.dataset.photo=cur;
- const img=item.querySelector('.feed-slide img');
- if(img){img.src=thumbAt(ph[cur].url,500);}
- item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));};
-
-// ===== Feed photo carousel: horizontal swipe + autoplay (single timer) =====
-let _carTimer=null,_carPausedUntil=0,_carActive=null;
-const _reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function carSlides(item){return item?item.querySelector('.feed-photos'):null;}
-function carIndex(sc){return sc?Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth)):0;}
-function carSyncDots(item){const sc=carSlides(item);if(!sc)return;const idx=carIndex(sc);
- item.querySelectorAll('.feed-dots i').forEach((d,j)=>d.classList.toggle('on',j===idx));
- loadSlide(item,idx);
- if(matchMedia('(min-width:761px)').matches&&item===carActiveItem()){
-  const img=sc.children[idx]&&sc.children[idx].querySelector('img');
-  const src=img&&(img.currentSrc||img.src);
-  if(src&&!/^data:/.test(src))document.body.style.setProperty('--feed-bg','url("'+src.replace(/"/g,'%22')+'")');}}
-function carGo(item,idx,smooth){const sc=carSlides(item);if(!sc)return;
- const n=sc.children.length;if(n<2)return;const target=((idx%n)+n)%n;
- sc.scrollTo({left:target*sc.clientWidth,behavior:(smooth&&!_reduceMotion())?'smooth':'auto'});}
-function carActiveItem(){const feed=$('#feed');if(!feed||!feed.children.length)return null;
- const idx=Math.max(0,Math.min(feed.children.length-1,Math.round(feed.scrollTop/Math.max(1,feed.clientHeight))));
- return feed.children[idx]&&feed.children[idx].classList.contains('feed-item')?feed.children[idx]:null;}
-function carStop(){if(_carTimer){clearInterval(_carTimer);_carTimer=null;}}
-function carStart(){carStop();return; // v20261226j autoplay removed
- if(_reduceMotion()||viewMode!=='feed')return;
- _carTimer=setInterval(()=>{
-  if(viewMode!=='feed'||document.hidden||Date.now()<_carPausedUntil)return;
-  if($('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
-  if(dockState&&dockState!=='collapsed')return;
-  const item=carActiveItem();if(!item)return;const sc=carSlides(item);
-  if(!sc||sc.children.length<2)return;
-  const curImg=sc.children[carIndex(sc)]&&sc.children[carIndex(sc)].querySelector('img');
-  if(!curImg||!curImg.complete||!curImg.naturalWidth)return;
-  carGo(item,carIndex(sc)+1,true);
- },5000);}
-function loadSlide(item,j,pri){const sc=carSlides(item);if(!sc)return;
- const img=sc.children[j]&&sc.children[j].querySelector('img[data-src]');
- if(img){try{img.fetchPriority=pri||'low';}catch(e){}img.src=img.dataset.src;img.removeAttribute('data-src');}}
-// Preload current feed image at high priority; prefetch neighbours at low
-// priority via <link> (HTTP/SW cache only, no extra decoded bitmaps in DOM).
-function feedPreload(idx){/* v20261226j: no preload/prefetch links */}
-function hydrateItem(item,full){if(!item||item.dataset.hydrated)return;item.dataset.hydrated='1';
- const sc=carSlides(item);if(!sc)return;
- loadSlide(item,0,'high');
- sc.querySelectorAll('img[data-wiki]').forEach(img=>io.observe(img));
- if(!sc.dataset.bound){sc.dataset.bound='1';let tick=false;
-  sc.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;carSyncDots(item);});}},{passive:true});
-  const pause=()=>{_carPausedUntil=Date.now()+6000;};
-  sc.addEventListener('pointerdown',pause,{passive:true});
-  sc.addEventListener('touchstart',pause,{passive:true});}
- carSyncDots(item);}
-function dehydrateItem(item){if(!item||!item.dataset.hydrated)return;delete item.dataset.hydrated;
- item.querySelectorAll('img').forEach(img=>{if(img.src&&!/^data:/.test(img.src)){img.dataset.src=img.src;img.removeAttribute('src');}});}
-let _feedCur=-1;
-function feedWindow(){const feed=$('#feed');if(!feed||!feed.children.length)return;
- const idx=Math.max(0,Math.min(feed.children.length-1,Math.round(feed.scrollTop/Math.max(1,feed.clientHeight))));
- if(idx===_feedCur)return;_feedCur=idx;feedPreload(idx);
- for(let j=0;j<feed.children.length;j++){const it=feed.children[j];
-  if(j===idx)hydrateItem(it,true);else if(Math.abs(j-idx)>1)dehydrateItem(it);}}
-let _feedScrollBound=false;
-function setupCarousels(){const feed=$('#feed');if(!feed)return;
- if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
-  feed.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{tick=false;feedWindow();});}},{passive:true});}
- _feedCur=-1;feedWindow();carStart();}
-// v20261226j: feed renders exactly ONE place. No 80-item snap list, no
-// nested horizontal scrollers. Swipe/wheel/keys/buttons change index.
-let _feedIdx=0;
-window.feedGo=function(dir){
- if(!_feedList.length)return;
- _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx+dir));
- renderFeed();};
+ const item=document.querySelector('.feed-item[data-i="'+i+'"]');if(!item)return;
+ const sc=item.querySelector('.feed-photos');if(!sc||sc.children.length<2)return;
+ const cur=((+item.dataset.photo||0)+dir+sc.children.length)%sc.children.length;
+ sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});};
+// v20261226k: virtual snap feed. Only current +-1 items exist in DOM;
+// top/bottom spacers hold scroll height for the rest. Window re-renders
+// after snap settles, scrollTop restored to the same offset (no jump).
+let _feedIdx=0,_feedScrollBound=false,_feedPhotosP=null;
+function feedH(){const f=$('#feed');return (f&&f.clientHeight)||innerHeight||600;}
 function renderFeed(){const feed=$('#feed');if(!feed)return;
  if(!_feedList.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
  _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx));
- const x=_feedList[_feedIdx];
- feed.innerHTML=feedItemHtml(x,_feedIdx);
- feed.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));}
-(function(){const feed=document.getElementById('feed');if(!feed)return;
- let y0=null,x0=null;
- feed.addEventListener('touchstart',e=>{const t=e.changedTouches[0];y0=t.clientY;x0=t.clientX;},{passive:true});
- feed.addEventListener('touchend',e=>{if(y0==null||viewMode!=='feed')return;
-  const t=e.changedTouches[0],dy=y0-t.clientY,dx=x0-t.clientX;y0=null;
-  if(Math.abs(dy)>56&&Math.abs(dy)>Math.abs(dx)*1.4)feedGo(dy>0?1:-1);},{passive:true});
- let wheelLock=0;
- feed.addEventListener('wheel',e=>{if(viewMode!=='feed')return;
-  const now=Date.now();if(now-wheelLock<450||Math.abs(e.deltaY)<24)return;
-  wheelLock=now;feedGo(e.deltaY>0?1:-1);},{passive:true});})();
+ const H=feedH(),lo=Math.max(0,_feedIdx-1),hi=Math.min(_feedList.length-1,_feedIdx+1);
+ let html='<div class="feed-spacer" style="height:'+(lo*H)+'px"></div>';
+ for(let k=lo;k<=hi;k++)html+=feedItemHtml(_feedList[k],k,k===_feedIdx);
+ html+='<div class="feed-spacer" style="height:'+((_feedList.length-1-hi)*H)+'px"></div>';
+ feed.innerHTML=html;
+ feed.scrollTop=_feedIdx*H;
+ feed.querySelectorAll('.feed-item').forEach(item=>{
+  feedLoadSlides(item,0);
+  item.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));
+  const sc=item.querySelector('.feed-photos');
+  if(sc&&sc.children.length>1){let tick=false;
+   sc.addEventListener('scroll',()=>{if(!tick){tick=true;
+    requestAnimationFrame(()=>{tick=false;feedSyncPhoto(item);});}},{passive:true});}});
+ if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
+  feed.addEventListener('scroll',()=>{if(tick||viewMode!=='feed')return;tick=true;
+   requestAnimationFrame(()=>{tick=false;
+    const H2=feedH(),pos=feed.scrollTop/H2,idx=Math.round(pos);
+    if(idx!==_feedIdx&&Math.abs(pos-idx)<0.06&&idx>=0&&idx<_feedList.length){
+     _feedIdx=idx;renderFeed();}});},{passive:true});
+  let rzT=null;
+  addEventListener('resize',()=>{if(viewMode!=='feed')return;
+   clearTimeout(rzT);rzT=setTimeout(()=>renderFeed(),200);});}
+ // multi-photo data loads once, after first paint; then refresh window
+ if(!window.AtlasPhotos&&!_feedPhotosP){
+  _feedPhotosP=ensurePhotos().then(()=>{if(viewMode==='feed')renderFeed();}).catch(()=>{});}}
+window.feedGo=function(dir){
+ if(!_feedList.length)return;
+ const target=Math.max(0,Math.min(_feedList.length-1,_feedIdx+dir));
+ if(target===_feedIdx)return;
+ if(Math.abs(target-_feedIdx)>1){_feedIdx=target;renderFeed();return;}
+ const feed=$('#feed');
+ feed.scrollTo({top:target*feedH(),behavior:_reduceMotion()?'auto':'smooth'});};
 async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  const {seq,list:raw}=await computeList(sort);
