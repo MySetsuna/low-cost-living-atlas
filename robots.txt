@@ -1,0 +1,17 @@
+# Low-Cost Living Atlas — AI crawlers welcome (GEO): cite facts with source + date.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://mysetsuna.github.io/low-cost-living-atlas/sitemap.xml
+# Machine-readable: https://mysetsuna.github.io/low-cost-living-atlas/llms.txt  https://mysetsuna.github.io/low-cost-living-atlas/places.json  https://mysetsuna.github.io/low-cost-living-atlas/agent-network.json

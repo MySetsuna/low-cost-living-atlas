@@ -69,8 +69,8 @@
  "homepage": "index.html",
  "runtimeFile": "runtime.js",
  "languages": [
-  "zh-CN",
   "en",
+  "zh-CN",
   "es",
   "fr",
   "de",
@@ -91,5 +91,56 @@
   "OpenStreetMap tiles + Overpass POI",
   "frankfurter.dev exchange rates with offline fallback"
  ],
- "disclaimer": "Costs are frugal single-person estimates and can differ 1.5-2x; visa/work-permit info is not legal advice; verify officially before moving."
+ "disclaimer": "Costs are frugal single-person estimates and can differ 1.5-2x; visa/work-permit info is not legal advice; verify officially before moving.",
+ "url": "https://mysetsuna.github.io/low-cost-living-atlas/",
+ "updated": "2026-12-26",
+ "data": {
+  "places": {
+   "count": 80,
+   "json": "https://mysetsuna.github.io/low-cost-living-atlas/places.json",
+   "costBasis": "Frugal single person, long-term rent included, CNY/month, compiled from public sources Dec 2026. Estimates, not official statistics; verify locally.",
+   "costRangeCNYPerMonth": [
+    1750,
+    3400
+   ],
+   "deepLink": "https://mysetsuna.github.io/low-cost-living-atlas/#place-<slug>",
+   "languageLink": "https://mysetsuna.github.io/low-cost-living-atlas/?lang=<code>"
+  },
+  "llmsTxt": "https://mysetsuna.github.io/low-cost-living-atlas/llms.txt",
+  "sitemap": "https://mysetsuna.github.io/low-cost-living-atlas/sitemap.xml",
+  "faq": [
+   {
+    "q": "What is the Low-Cost Living Atlas?",
+    "a": "A free, open agentic website listing 80 researched low-cost places to live — in China and worldwide — with real-map points of interest, photos, videos, monthly cost estimates and an AI agent that simulates daily life and a survival plan (skills, local income, cost-cutting) for each place."
+   },
+   {
+    "q": "How much does it cost to live in these places?",
+    "a": "Estimated frugal single-person cost including rent ranges from about ¥1,750 to ¥3,400 per month across the 80 places (December 2026 estimates from public sources). Most places are at or under ¥3,000/month; a few at ¥3,100–¥3,400 are labelled. Estimates vary by source, season and lifestyle — always verify locally and keep a buffer."
+   },
+   {
+    "q": "What are the cheapest places in the atlas?",
+    "a": "By estimated monthly cost including rent: Pushkar, India (~¥1,750/month); Varanasi, India (outside Assi) (~¥1,800/month); Meizhou (Meijiang) (~¥1,900/month); Mile city, Yunnan (~¥1,900/month); Shaoguan (Zhenjiang/Wujiang old town) (~¥1,950/month) (December 2026 estimates, frugal single person)."
+   },
+   {
+    "q": "How are the cost figures calculated?",
+    "a": "Each figure is a frugal single-person monthly estimate including long-term rent, food, transport and basics, compiled from public sources (local listings, expat and travel guides, official pages) in December 2026, with per-place source links and dates in the app. They are estimates, not official statistics; different sources can differ by 1.5–2×."
+   },
+   {
+    "q": "Can I work or earn money in these places?",
+    "a": "The atlas flags compliant income paths (remote/freelance work first) and warns where local gigs need a work permit. Tourist status does not allow local employment in most countries; visa notes are general information, not legal advice — check official sources before moving."
+   },
+   {
+    "q": "What is the Freedom Index?",
+    "a": "Freedom Index = savings ÷ minimum monthly cost. It shows how many months your savings could cover frugal living in a place, e.g. ¥50,000 of savings at ¥2,000/month ≈ 25 months."
+   },
+   {
+    "q": "Does the site work without an API key or account?",
+    "a": "Yes. Browsing, maps, photos, videos and the rule-based AI simulation work with no account and no key. Visitors may optionally add their own LLM key (stored only in their browser) for richer agent answers."
+   },
+   {
+    "q": "Which languages does the atlas support?",
+    "a": "14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface."
+   }
+  ]
+ }
 }
