@@ -1018,6 +1018,49 @@ body.feed-settings-open header{z-index:2900}
 .gal-ask{margin:12px 0 0 36px}
 @media(max-width:640px){.gal-ask{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){.plan-card{animation:none}}
+
+/* v20261227f agent-arranged treasure route: preference, map pins, inline node detail */
+.route-planner{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
+.route-planner h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}
+.route-planner h3 .ic{color:var(--brand);width:20px;height:20px}
+.route-hint{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.55}
+.route-form{display:flex;gap:8px;flex-wrap:wrap}
+.route-form input{flex:1 1 200px;min-width:0;border:1px solid var(--line);border-radius:999px;padding:11px 15px;font-size:15px;background:var(--bg);color:var(--ink)}
+.route-form button{border:0;border-radius:999px;padding:11px 18px;background:var(--brand);color:var(--brand-ink,#fff);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.route-form button .ic{width:16px;height:16px}
+.route-form button[disabled]{opacity:.55;cursor:wait}
+.route-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.route-chips button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:34px}
+.route-chips button .ic{width:14px;height:14px;color:var(--brand)}
+.route-chips button.on{background:var(--brand);color:var(--brand-ink,#fff);border-color:transparent}
+.route-chips button.on .ic{color:inherit}
+.route-status{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:7px;align-items:center}
+.route-status .ic{width:15px;height:15px;color:var(--brand);flex:0 0 auto}
+.route-intro{margin:12px 0 4px;font-size:14px;line-height:1.65}
+.route-src{font-size:11.5px;color:var(--muted);display:flex;gap:5px;align-items:center;margin-top:6px}
+.route-src .ic{width:13px;height:13px}
+.route-live{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.route-live a{font-size:12.5px;color:var(--brand);font-weight:700;text-decoration:none}
+.route-live .from{color:var(--muted);font-weight:600}
+.route-nodes{display:flex;flex-direction:column;margin-top:12px}
+.route-node{position:relative;padding-inline-start:44px;padding-bottom:14px}
+.route-node::before{content:"";position:absolute;inset-inline-start:16px;top:36px;bottom:-2px;width:2px;background:var(--line)}
+.route-node:last-child::before{display:none}
+.route-node .num{position:absolute;inset-inline-start:0;top:2px;width:34px;height:34px;border-radius:999px;background:var(--brand);color:var(--brand-ink,#fff);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 2px 8px oklch(0% 0 0/.25);z-index:1}
+.route-node.open .num{background:var(--accent,#b06a1b)}
+.route-head{width:100%;text-align:start;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit}
+.route-head b{font-size:14.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.route-head b .ic{width:16px;height:16px;color:var(--brand)}
+.route-head .meta{display:block;margin-top:3px}
+.route-head .tm{color:var(--brand);font-weight:900}
+.route-detail{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;background:var(--bg);overflow:hidden;margin-top:-6px}
+.route-detail img{width:100%;height:190px;object-fit:cover;display:block;background:var(--line)}
+.route-detail .bd{padding:12px 14px 14px}
+.route-detail p{margin:0 0 9px;font-size:14px;line-height:1.65}
+.route-detail .why{font-weight:700}
+.route-pin{background:var(--brand);color:var(--brand-ink,#fff);border:2px solid #fff;border-radius:999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 2px 10px oklch(0% 0 0/.4)}
+.route-pin.open{background:var(--accent,#b06a1b);transform:scale(1.14)}
+@media(prefers-reduced-motion:reduce){.route-pin{transform:none}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -1144,7 +1187,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227e</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227f</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1192,7 +1235,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227e';
+const _loaded={};const ASSET_V='20261227f';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -2024,7 +2067,7 @@ function switchTab(k){const m={live:'sec-map',agents:'sec-facts',deep:'sec-deep'
 let treasureMap=null,treasureMarkers=[],treasureData=null,treasureFilter='all';
 function foundSet(){try{return new Set(JSON.parse(localStorage.getItem('atlas-treasure')||'[]'));}catch(e){return new Set();}}
 function saveFound(set){try{localStorage.setItem('atlas-treasure',JSON.stringify([...set]));}catch(e){}}
-function unmountTreasure(){if(treasureMap){treasureMap.remove();treasureMap=null;}treasureMarkers=[];}
+function unmountTreasure(){if(treasureMap){treasureMap.remove();treasureMap=null;}treasureMarkers=[];routeLayers=[];}
 function renderTreasure(p){
  return '<div id="treasureCats" class="tag-row"></div><div id="liveMap" role="application" aria-label="'+at('treasureMap')+'"></div>'+
  '<p class="meta" id="poiStatus">'+at('poiLoading')+'</p><div id="routeZone"></div><div id="poiZone"></div>'+
@@ -2079,10 +2122,7 @@ function drawTreasure(){
     '<br><button onclick="toggleFound(\''+x.id+'\')">'+(isF?at('foundTreasure'):at('addTreasure'))+'</button>');
   treasureMarkers.push(m);
  });
- const route=AtlasTreasure.dayRoute(treasureData.pois);
- const rz=document.getElementById('routeZone');
- if(rz)rz.innerHTML=route.length?'<h3>'+at('dayRoute')+'</h3><div class="route">'+
-  route.map((x,i)=>(i?'<span aria-hidden="true">→</span>':'')+'<span class="step">'+AtlasTreasure.iconOf(x.cat)+' '+x.name+'</span>').join('')+'</div>':'';
+ renderRouteZone();drawRouteMarkers(window._routeFit);window._routeFit=false;
  const z=document.getElementById('poiZone');if(!z)return;
  const foundN=[...found].filter(k=>k.startsWith(cur.nameEn+'/')).length;const wasOpen=!!z.querySelector('.treasure-fold[open]');const shown=pois.slice(0,40);
  z.innerHTML='<details class="treasure-fold"'+(wasOpen?' open':'')+'><summary>'+agIcon('pin')+at('treasureList2')+'<span class="cnt">'+pois.length+(foundN?' · '+foundN+' ✓':'')+'</span></summary><div class="poi-list">'+
@@ -2098,6 +2138,169 @@ function drawTreasure(){
     '<button onclick="agentPoiPlan(\''+_escA(x.id)+'\')">'+agIcon('spark')+at('planDay')+'</button>'+
     '</span></span><button class="add" onclick="toggleFound(\''+x.id+'\')">'+(isF?'✓ '+at('foundTreasure'):'+ '+at('addTreasure'))+'</button></div>';}).join('')+'</div></details>';
 }
+
+// ===== Agent-arranged treasure route (v20261227f) =====
+// No fixed template: optional preference -> click -> Agent rearranges from
+// known local data + fresh POIs + live public sources. Model decides when a
+// key is connected; local rules score/order otherwise, always labelled.
+// Stops are numbered on the map with a connecting line; tapping a node or a
+// map pin expands the illustrated simulation detail in place.
+let routeState=null,routeLayers=[],routeBusy=false;
+const ROUTE_CATS=['food','market','park','fitness','sight','beach'];
+function routeKey(){return cur?(cur.nameEn||cur.name):'';}
+function renderRouteZone(){
+ const rz=document.getElementById('routeZone');if(!rz||!cur)return;
+ const st=(routeState&&routeState.placeKey===routeKey())?routeState:null;
+ const pref=st?st.pref:'';
+ let h='<div class="route-planner"><h3>'+agIcon('spark')+at('dayRoute')+'</h3>'+
+  '<p class="route-hint">'+at('routeHint')+'</p>'+
+  '<div class="route-form"><input id="routePref" type="text" maxlength="120" value="'+_escA(pref)+'" placeholder="'+_escA(at('routePrefPh'))+'" aria-label="'+_escA(at('routePrefPh'))+'" onkeydown="if(event.key===\'Enter\')arrangeRoute()">'+
+  '<button type="button" id="routeGo" onclick="arrangeRoute()"'+(routeBusy?' disabled':'')+'>'+agIcon('spark')+(routeBusy?at('routePlanning'):at(st?'routeAgain':'routeGo'))+'</button></div>'+
+  '<div class="route-chips">'+ROUTE_CATS.map(c=>'<button type="button" class="'+(st&&st.chip===c?'on':'')+'" onclick="routeChip(\''+c+'\')">'+AtlasTreasure.iconOf(c)+at('poi_'+c)+'</button>').join('')+'</div>';
+ if(routeBusy)h+='<div class="route-status">'+agIcon('info')+at('routePlanning')+'</div>';
+ if(st&&st.stops.length){
+  if(st.intro)h+='<p class="route-intro">'+_escA(st.intro)+'</p>';
+  h+='<div class="route-src">'+agIcon('info')+at(st.source==='model'?'routeModel':'routeLocal')+
+   (st.live&&st.live.length?' · '+at('routeLive',{n:st.live.length}):'')+'</div>';
+  if(st.live&&st.live.length)h+='<div class="route-live">'+st.live.map(x=>'<a href="'+_escA(x.url)+'" target="_blank" rel="noopener"><span class="from">'+_escA(x.source)+(x.date?' · '+x.date:'')+'</span> '+_escA(x.title)+'</a>').join('')+'</div>';
+  const found=foundSet();
+  h+='<div class="route-nodes">'+st.stops.map((sp,i)=>{
+   const x=sp.poi,open=st.openIdx===i,isF=found.has(cur.nameEn+'/'+x.id);
+   const dir=(x.lat!=null)?'https://www.openstreetmap.org/directions?to='+x.lat+'%2C'+x.lng:null;
+   let d='';
+   if(open){
+    const ph=carouselPhotos(cur);const img=ph.length?thumbAt(ph[i%ph.length].url,500):(cur.cover?thumbAt(cur.cover,500):'');
+    d='<div class="route-detail" id="routeDetail'+i+'">'+(img?'<img loading="lazy" decoding="async" src="'+img+'" alt="'+_escA(x.name)+'">':'')+
+     '<div class="bd">'+(sp.why?'<p class="why">'+_escA(sp.why)+'</p>':'')+
+     (sp.scene?'<p>'+_escA(sp.scene)+'</p>':'')+
+     '<p class="meta">'+at('poi_'+x.cat)+(x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+
+     (sp.stay?' · '+at('routeStay',{n:sp.stay}):'')+(x.opening?' · '+_escA(x.opening):'')+(x.address?' · '+_escA(x.address):'')+(x.price?' · '+_escA(x.price):'')+'</p>'+
+     '<span class="poi-actions">'+
+     (dir?'<a href="'+dir+'" target="_blank" rel="noopener">'+agIcon('pin')+at('directions')+'</a>':'')+
+     (x.phone?'<a href="tel:'+_escA(String(x.phone).replace(/[^+0-9]/g,''))+'">'+agIcon('phone')+at('callBtn')+' '+_escA(x.phone)+'</a>':'')+
+     (x.website?'<a href="'+_escA(x.website)+'" target="_blank" rel="noopener">'+agIcon('info')+at('websiteBtn')+'</a>':'')+
+     (x.url?'<a href="'+_escA(x.url)+'" target="_blank" rel="noopener">'+agIcon('info')+(x.fallback?at('sourcesTitle'):'OpenStreetMap')+'</a>':'')+
+     '<button onclick="toggleFound(\''+_escA(x.id)+'\')">'+(isF?'✓ '+at('foundTreasure'):'+ '+at('addTreasure'))+'</button>'+
+     '<button onclick="agentPoiPlan(\''+_escA(x.id)+'\')">'+agIcon('spark')+at('planDay')+'</button>'+
+     '</span></div></div>';}
+   return '<div class="route-node'+(open?' open':'')+'" id="routeNode'+i+'"><span class="num">'+(i+1)+'</span>'+
+    '<button type="button" class="route-head" aria-expanded="'+open+'" onclick="toggleRouteNode('+i+')"><b><span class="tm">'+_escA(sp.time)+'</span>'+AtlasTreasure.iconOf(x.cat)+_escA(x.name)+'</b>'+
+    '<span class="meta">'+at('poi_'+x.cat)+(x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+(sp.stay?' · '+at('routeStay',{n:sp.stay}):'')+'</span></button>'+d+'</div>';
+  }).join('')+'</div>';
+ }
+ rz.innerHTML=h+'</div>';
+}
+function routeChip(c){const el=document.getElementById('routePref');if(el)el.value=at('poi_'+c);
+ window._routeChip=c;arrangeRoute();}
+function toggleRouteNode(i){if(!routeState)return;
+ routeState.openIdx=routeState.openIdx===i?-1:i;renderRouteZone();drawRouteMarkers();
+ const el=document.getElementById('routeNode'+i);if(el&&routeState.openIdx===i)el.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function drawRouteMarkers(fit){
+ routeLayers.forEach(m=>treasureMap&&treasureMap.removeLayer(m));routeLayers=[];
+ if(!treasureMap||!routeState||routeState.placeKey!==routeKey())return;
+ const pts=[];
+ routeState.stops.forEach((sp,i)=>{const x=sp.poi;if(x.lat==null)return;pts.push([x.lat,x.lng]);
+  const icon=L.divIcon({className:'',html:'<div class="route-pin'+(routeState.openIdx===i?' open':'')+'">'+(i+1)+'</div>',iconSize:[34,34],iconAnchor:[17,17]});
+  const m=L.marker([x.lat,x.lng],{icon,zIndexOffset:900}).addTo(treasureMap);
+  m.on('click',()=>{if(routeState.openIdx!==i)toggleRouteNode(i);
+   const el=document.getElementById('routeNode'+i);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});});
+  routeLayers.push(m);});
+ if(pts.length>1){const line=L.polyline(pts,{color:'#2e5b27',weight:3,opacity:.75,dashArray:'2 7',lineCap:'round'}).addTo(treasureMap);routeLayers.push(line);}
+ if(fit&&pts.length)try{treasureMap.fitBounds(pts.concat([[cur.lat,cur.lng]]),{padding:[36,36],maxZoom:15});}catch(e){}
+}
+const ROUTE_PREF_CATS=[
+ [/food|eat|cafe|coffee|restaurant|美食|吃|咖啡|小吃|夜市|早餐|午餐|晚餐|brunch/i,['food','market']],
+ [/nature|park|garden|green|自然|公园|绿|湖|河|山|徒步|hike/i,['park','beach','sight']],
+ [/beach|sea|coast|海|沙滩|游泳|swim/i,['beach','park','fitness']],
+ [/fitness|sport|gym|run|健身|运动|跑步|瑜伽|yoga/i,['fitness','park']],
+ [/shop|market|buy|cheap|budget|省钱|便宜|市场|买菜|购物|材料|supplies/i,['market','shop','food']],
+ [/quiet|calm|read|study|安静|躺平|看书|学习|图书馆/i,['library','park','temple']],
+ [/social|meet|people|社交|交友|社区|热闹/i,['food','park','library']],
+ [/photo|sight|view|culture|拍照|风景|景点|文化|寺|庙|temple/i,['sight','temple','park']],
+ [/work|remote|wifi|办公|远程|工作/i,['library','food']],
+ [/health|medical|医院|医疗|药/i,['medical','park']]];
+function routeLocalArrange(pois,pref,chip){
+ const want=new Set(chip?[chip]:[]);
+ ROUTE_PREF_CATS.forEach(([re,cats])=>{if(re.test(pref))cats.forEach(c=>want.add(c));});
+ const toks=pref.toLowerCase().split(/[\s,，、/]+/).filter(t=>t.length>1);
+ const scored=pois.map(x=>{let sc=0;
+  if(want.has(x.cat))sc+=40;
+  if(x.lat!=null)sc+=12;
+  if(x.dist!=null)sc+=Math.max(0,18-x.dist/250);
+  if(x.opening)sc+=3;if(x.phone||x.website)sc+=2;
+  const nm=(x.name+' '+(x.cuisine||'')).toLowerCase();
+  toks.forEach(t=>{if(nm.includes(t))sc+=25;});
+  return {x,sc};}).sort((a,b)=>b.sc-a.sc);
+ const picked=[],perCat={};
+ for(const {x} of scored){if(picked.length>=6)break;
+  if((perCat[x.cat]||0)>=(want.has(x.cat)?3:2))continue;
+  perCat[x.cat]=(perCat[x.cat]||0)+1;picked.push(x);}
+ // order by a walkable chain from the centre, nearest-neighbour
+ const ordered=[];let from={lat:cur.lat,lng:cur.lng};const rest=picked.slice();
+ while(rest.length){let bi=0,bd=1e18;
+  rest.forEach((x,i)=>{const d=(x.lat==null||from.lat==null)?(x.dist||9000):AtlasTreasure.distM(from.lat,from.lng,x.lat,x.lng);
+   if(d<bd){bd=d;bi=i;}});
+  const nx=rest.splice(bi,1)[0];ordered.push(nx);if(nx.lat!=null)from=nx;}
+ const night=/night|evening|晚|夜/i.test(pref);
+ let mins=night?15*60:8*60+30;
+ return ordered.map(x=>{const stay=x.cat==='food'||x.cat==='market'?60:75;
+  const time=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+  mins+=stay+30;
+  return {poi:x,time,stay,
+   why:at(want.has(x.cat)?'routeWhyPref':'routeWhyNear',{cat:at('poi_'+x.cat)}),
+   scene:at('routeScene',{name:x.name,cat:at('poi_'+x.cat),place:D.displayName(cur,S.state.lang)})};});
+}
+async function routeModelArrange(pois,pref,live){
+ const list=pois.slice(0,36).map(x=>x.id+'|'+x.name+'|'+x.cat+'|'+(x.dist!=null?x.dist+'m':'')+(x.opening?'|'+x.opening:'')+(x.cuisine?'|'+x.cuisine:'')).join('\n');
+ const liveTx=(live||[]).map(x=>x.source+' '+(x.date||'')+': '+x.title+(x.snippet?' — '+x.snippet:'')).join('\n');
+ const prompt='Arrange today\'s treasure route in '+D.displayName(cur,S.state.lang)+' ('+cur.country+', ~CNY '+cur.costMid+'/month). '+
+  'User preference (may be empty): "'+pref+'". Pick 4-6 stops ONLY from the POI list below by id, in a sensible walking order and times, honouring the preference, opening hours if given, and the live info. '+
+  'Reply ONLY JSON: {"intro":"one warm sentence","stops":[{"id":"...","time":"HH:MM","stay":60,"why":"short reason tied to preference","scene":"60-100 words vivid second-person simulation of being there, one concrete detail, no invented prices/phones"}]}. Language: '+S.state.lang+'.\nPOIs (id|name|cat|dist):\n'+list+
+  (liveTx?'\nLive public info:\n'+liveTx:'');
+ const ans=await llmChatAnswer(prompt,planContext(cur,pois)).catch(()=>null);
+ if(!ans)return null;
+ try{const a=ans.indexOf('{'),b=ans.lastIndexOf('}');const j=JSON.parse(ans.slice(a,b+1));
+  if(!Array.isArray(j.stops))return null;
+  const byId={};pois.forEach(x=>byId[x.id]=x);const seen=new Set();const stops=[];
+  j.stops.forEach(sp=>{const x=byId[sp.id];if(!x||seen.has(x.id)||stops.length>=6)return;seen.add(x.id);
+   stops.push({poi:x,time:/^\d{1,2}:\d{2}$/.test(sp.time||'')?sp.time:'09:00',
+    stay:Math.max(20,Math.min(240,Math.round(+sp.stay||60))),
+    why:String(sp.why||'').slice(0,180),scene:String(sp.scene||'').slice(0,700)});});
+  if(stops.length<3)return null;
+  return {intro:String(j.intro||'').slice(0,220),stops};}catch(e){return null;}
+}
+async function arrangeRoute(){
+ if(!cur||routeBusy)return;
+ const el=document.getElementById('routePref');
+ const pref=el?el.value.trim():'';
+ const chip=window._routeChip||null;window._routeChip=null;
+ routeBusy=true;renderRouteZone();
+ try{
+  try{await ensureAgent();}catch(e){}
+  // fresh POIs + live public sources, in parallel; failures degrade honestly
+  const [poiData,live]=await Promise.all([
+   AtlasTreasure.fetchPOIs(cur,{force:true}).catch(()=>treasureData),
+   liveSearch(cur,pref||at('dayRoute')).catch(()=>[])]);
+  if(poiData&&poiData.pois&&poiData.pois.length){treasureData=poiData;renderTreasureCats();}
+  const pois=(treasureData&&treasureData.pois)||[];
+  let arranged=null,source='local';
+  if(hasLLM()&&pois.length){arranged=await routeModelArrange(pois,pref,live).catch(()=>null);
+   if(arranged)source='model';}
+  if(!arranged)arranged={intro:at('routeIntroLocal',{place:D.displayName(cur,S.state.lang)}),
+   stops:routeLocalArrange(pois,pref,chip)};
+  routeState={placeKey:routeKey(),pref,chip,source,live:live||[],
+   intro:arranged.intro,stops:arranged.stops,openIdx:arranged.stops.length?0:-1};
+ }catch(e){
+  routeState={placeKey:routeKey(),pref,chip,source:'local',live:[],
+   intro:at('routeIntroLocal',{place:D.displayName(cur,S.state.lang)}),
+   stops:routeLocalArrange((treasureData&&treasureData.pois)||[],pref,chip),openIdx:0};
+ }
+ routeBusy=false;window._routeFit=true;
+ drawTreasure(); // redraws pins/list and, via renderRouteZone+drawRouteMarkers, the route
+ const rz=document.getElementById('routeZone');
+ if(rz)rz.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
 function toggleFound(id){const set=foundSet();const k=cur.nameEn+'/'+id;
  if(set.has(k))set.delete(k);else set.add(k);saveFound(set);drawTreasure();}
 
@@ -2394,7 +2597,7 @@ function planSection(icon,title,rows){if(!rows.length)return '';
 function renderPlanCard(p,pois){
  const by=cats=>pois.filter(x=>cats.includes(x.cat)).slice(0,5);
  const contacts=pois.filter(x=>x.phone||x.website).slice(0,6);
- const route=window.AtlasTreasure?AtlasTreasure.dayRoute(pois):[];
+ const route=(routeState&&routeState.placeKey===(p.nameEn||p.name)&&routeState.stops.length)?routeState.stops.map(sp=>sp.poi):(window.AtlasTreasure?AtlasTreasure.dayRoute(pois):[]);
  const w=document.createElement('div');w.className='plan-card';
  w.innerHTML=
   planSection('pin',at('planPins'),(route.length?route:pois.slice(0,5)).map(poiRow))+

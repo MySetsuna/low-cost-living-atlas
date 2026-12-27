@@ -38,13 +38,14 @@ function query(lat,lng,radius){
  ');out center 120;';
 }
 const cache={};
-async function fetchPOIs(p){
+async function fetchPOIs(p,opts){
  const key=p.nameEn||p.name;
- if(cache[key]) return cache[key];
+ const force=!!(opts&&opts.force);
+ if(cache[key]&&!force) return cache[key];
  try{
   const ck='atlas-poi-'+key;
   const raw=localStorage.getItem(ck);
-  if(raw){ const j=JSON.parse(raw); if(Date.now()-j.at<7*864e5){cache[key]=j;return j;} }
+  if(raw&&!force){ const j=JSON.parse(raw); if(Date.now()-j.at<7*864e5){cache[key]=j;return j;} }
  }catch(e){}
  const res={pois:[],source:'OpenStreetMap Overpass',fetchedAt:new Date().toISOString(),error:null};
  try{
