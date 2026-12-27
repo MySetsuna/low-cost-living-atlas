@@ -674,6 +674,12 @@ body.view-feed::before{display:none!important;filter:none!important}
 
 /* v20261226n embed video click-to-load */
 .vid-embed{margin:12px 0}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.social-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.social-card b{display:block;margin-bottom:4px}.social-card .note{color:var(--muted);font-size:12px;display:block;margin-bottom:8px}
+.social-card a{display:inline-block;margin:2px 6px 2px 0;color:var(--brand);font-weight:700;font-size:13px}
+.social-embed{margin:10px 0}.social-embed iframe{width:100%;min-height:420px;border:0;border-radius:14px;background:#111}
+.social-load{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;cursor:pointer}
 .vid-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:14px;overflow:hidden}
 .vid-box img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -1024,7 +1030,7 @@ body.feed-settings-open header{z-index:2900}
 .detail-subhead .ic{color:var(--brand);width:18px;height:18px}
 #sec-refs .vid-embed:first-of-type{margin-top:0}
 /* v20261227h sim choice history + rotating themed thinking lines */
-/* v20261227i feed icon: vertical video frame + play, not download arrow */
+/* v20261227j feed icon: vertical video frame + play, not download arrow */
 .thinking .st{transition:opacity .35s}.thinking .st.fade{opacity:0}
 .gal-history{margin-top:12px;border-top:1px dashed rgba(255,255,255,.28);padding-top:10px}
 .gal-history h4{margin:0 0 7px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:6px}
@@ -1204,7 +1210,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227i</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227j</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1252,7 +1258,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227i';
+const _loaded={};const ASSET_V='20261227j';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1571,6 +1577,43 @@ window.toggleEmbedPause=function(btn){
  }else if(fr){
   if(paused)fr.removeAttribute('src');
   else fr.src=box.dataset.embedSrc;}};
+
+// Social sources (v20261227j): Douyin/TikTok/X/Telegram via official public
+// search/share/oEmbed/widget routes only. No login-wall bypass, no scraping.
+// Douyin has no official web embed -> share/search links. TikTok/X/Telegram
+// curated posts (social-embeds.js) click-load official embeds lazily.
+function socialLinks(p){
+ const zhName=p.name.replace(/^(中国|印度|泰国|越南|老挝|柬埔寨|尼泊尔|斯里兰卡|格鲁吉亚|摩洛哥|埃及|墨西哥|秘鲁|哥伦比亚|厄瓜多尔|玻利维亚|巴拉圭|危地马拉|尼加拉瓜|肯尼亚|坦桑尼亚|乌干达|马拉维|乌兹别克斯坦|哈萨克斯坦|塔吉克斯坦|吉尔吉斯斯坦|阿尔巴尼亚|北马其顿|斐济)/,'');
+ const qz=encodeURIComponent(zhName+' 旅居 低成本'),qe=encodeURIComponent((p.nameEn||p.name)+' low cost living');
+ return [
+  {k:'douyin',name:'抖音 Douyin',links:[[at('socialVideo'),'https://www.douyin.com/search/'+qz+'?type=video'],[at('socialPosts'),'https://www.douyin.com/search/'+qz]]},
+  {k:'tiktok',name:'TikTok',links:[[at('socialVideo'),'https://www.tiktok.com/search/video?q='+qe],[at('socialPosts'),'https://www.tiktok.com/search?q='+qe]]},
+  {k:'x',name:'X (Twitter)',links:[[at('socialPosts'),'https://x.com/search?q='+qe+'&f=live'],[at('socialMedia'),'https://x.com/search?q='+qe+'&f=media']]},
+  {k:'telegram',name:'Telegram',links:[[at('socialChannels'),'https://duckduckgo.com/?q='+encodeURIComponent('site:t.me/s/ '+(p.nameEn||p.name)+' expat living')]]}
+ ];}
+function socialHtml(p){
+ const cards=socialLinks(p).map(x=>'<div class="social-card"><b>'+x.name+'</b><span class="note">'+at('socialSearchNote')+'</span>'+
+  x.links.map(l=>'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' ↗</a>').join('')+'</div>').join('');
+ return '<div class="social-grid">'+cards+'</div><div class="social-embeds" data-place="'+_escA(p.nameEn||p.name)+'"></div>'+
+  '<p class="meta">'+at('socialLimitNote')+'</p>';}
+function mountSocialEmbeds(p){
+ const host=document.querySelector('.social-embeds');if(!host)return;
+ loadData('socialembeds','social-embeds.js','AtlasSocialEmbeds').then(()=>{
+  const e=(window.AtlasSocialEmbeds||{})[p.nameEn]||(window.AtlasSocialEmbeds||{})[p.name];
+  if(!e||!host.isConnected)return;let h='';
+  (e.douyin||[]).forEach(x=>{h+='<div class="social-embed"><a class="social-load" style="display:block;text-align:center;text-decoration:none;color:inherit" href="'+_escA(x.url)+'" target="_blank" rel="noopener">▶ 抖音 · '+_escA(x.title||'')+' ↗</a></div>';});
+  (e.tiktok||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'tiktok\',\''+_escA(x.id)+'\')">▶ TikTok · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
+  (e.x||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'x\',\''+_escA(x.url)+'\')">▶ X · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
+  (e.telegram||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'telegram\',\''+_escA(x.post)+'\')">▶ Telegram · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
+  host.innerHTML=h;}).catch(()=>{});}
+window.loadSocialEmbed=function(btn,kind,id){
+ const box=btn.parentElement;if(!box)return;
+ if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+ else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
+  const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
+ else if(kind==='telegram'){box.innerHTML='';const sc=document.createElement('script');
+  sc.src='https://telegram.org/js/telegram-widget.js?22';sc.async=true;
+  sc.setAttribute('data-telegram-post',id);sc.setAttribute('data-width','100%');box.appendChild(sc);}};
 function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
  return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><span class="ph-wrap"><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" src="'+thumbAt(x.url,500)+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a>'+phTag(p,x,'ph-gal')+'</span><figcaption>'+((_isZh()||!/[㐀-鿿]/.test(x.title||''))?(x.title||''):D.displayName(p,S.state.lang))+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
 const _SRC_REPL=[[/（英文旅行指南）/g,'(travel guide)'],[/（英文）/g,'(English)'],[/（中文）/g,'(Chinese)'],[/类别：/g,'category: '],[/地图/g,'map'],[/搜索入口/g,'search entry'],[/官方/g,'official'],[/新闻/g,'news'],[/本地社媒/g,'local social'],[/视频/g,'video'],[/攻略/g,'guides'],[/验证页面存在/g,'page verified'],[/验证类别存在/g,'category verified'],[/抓取时约/g,'approx. '],[/个文件/g,' files'],[/自由许可照片来源，逐张看许可/g,'free-license photos; check each license'],[/概况、历史、行政与参考链接入口/g,'overview, history, admin & references'],[/交通\/住宿\/景点\/安全等旅行信息（更新时间不一，需交叉核对）/g,'transport/stay/sights/safety (dates vary; cross-check)'],[/；/g,'; '],[/，/g,', '],[/：/g,': '],[/（/g,' ('],[/）/g,')']];
@@ -2077,14 +2120,14 @@ function renderSheet(){const p=cur;const i=PLACES.indexOf(p);const g=p.guide||{}
  const treasure='<section class="detail-sec" id="sec-treasure"><div id="poiZone"><p class="meta">'+at('poiLoading')+'</p></div></section>';
  const photos=galleryHtml(p);
  const media=photos?'<section class="detail-sec" id="sec-media">'+secHead('play',at('photos'))+photos+'</section>':'';
- const refs='<section class="detail-sec" id="sec-refs">'+secHead('info',at('linksTitle'))+embedHtml(p)+guideLinksHtml(p)+
+ const refs='<section class="detail-sec" id="sec-refs">'+secHead('info',at('linksTitle'))+embedHtml(p)+socialHtml(p)+guideLinksHtml(p)+
   '<h3 class="detail-subhead">'+agIcon('info')+at('sourcesTitle')+'</h3>'+sourcesHtml(p)+'</section>';
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
    '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+i+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.4 9.1v5.8l4.9-2.9z" fill="currentColor" stroke="none"/></svg><span>'+dt('videoFeed')+'</span></button>'+commentBtn(i)+shareBtn(i)+'</div>'+
   '<div class="body">'+facts+agentHubHtml(p)+map+deep+guide+treasure+media+refs+'</div>';
  document.querySelectorAll('#sheet img').forEach(img=>loadCover(img));
- observeTreasureMap();}
+ observeTreasureMap();mountSocialEmbeds(p);}
 function switchTab(k){const m={live:'sec-map',agents:'sec-facts',deep:'sec-deep',intel:'sec-facts',goals:'sec-checklist',guide:'sec-guide'};const el=document.getElementById(m[k]||'sec-facts');if(el)el.scrollIntoView({behavior:'smooth'});}
 
 let treasureMap=null,treasureMarkers=[],treasureData=null,treasureFilter='all';
@@ -2493,7 +2536,9 @@ async function liveSearch(place,query){
    .then(j=>{if(j&&j.current)out.push({title:D.displayName(place,S.state.lang)+' '+j.current.temperature_2m+'°C · '+j.current.relative_humidity_2m+'%',
      url:'https://open-meteo.com/',source:'Open-Meteo',date:today,snippet:''});}));
  await Promise.allSettled(jobs);
- return out.filter(x=>x.title&&x.url).slice(0,5);}
+ if(place){socialLinks(place).forEach(x=>out.push({title:at('socialSearch')+' · '+D.displayName(place,S.state.lang),
+  url:x.links[0][1],source:x.name,date:today,snippet:at('socialSearchNote')}));}
+ return out.filter(x=>x.title&&x.url).slice(0,9);}
 function renderSources(list){if(!list||!list.length)return null;
  const w=document.createElement('div');w.className='srcrow';
  w.innerHTML='<div class="hd">'+agTxt().liveHd+'</div>'+list.map(x=>
