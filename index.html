@@ -2224,7 +2224,7 @@ function renderRouteZone(){
   '<div class="route-form"><input id="routePref" type="text" maxlength="120" value="'+_escA(pref)+'" placeholder="'+_escA(at('routePrefPh'))+'" aria-label="'+_escA(at('routePrefPh'))+'" onkeydown="if(event.key===\'Enter\')arrangeRoute()">'+
   '<button type="button" id="routeGo" onclick="arrangeRoute()"'+(routeBusy?' disabled':'')+'>'+agIcon('spark')+(routeBusy?at('routePlanning'):at(st?'routeAgain':'routeGo'))+'</button></div>'+
   '<div class="route-chips">'+ROUTE_CATS.map(c=>'<button type="button" class="'+(st&&st.chip===c?'on':'')+'" onclick="routeChip(\''+c+'\')">'+AtlasTreasure.iconOf(c)+at('poi_'+c)+'</button>').join('')+'</div>';
- if(routeBusy)h+='<div class="route-status" role="status" aria-live="polite"><span class="thinking"><span class="dots"><i></i><i></i><i></i></span><span class="st" id="routeThink"></span></span></div>';
+ if(routeBusy)h+='<div class="route-status" role="status" aria-live="polite"><span class="thinking"><span class="spin" aria-hidden="true"></span><span class="dots"><i></i><i></i><i></i></span><span class="st" id="routeThink"></span></span></div>';
  if(st&&st.stops.length){
   if(st.intro)h+='<p class="route-intro">'+_escA(st.intro)+'</p>';
   h+='<div class="route-src">'+agIcon('info')+at(st.source==='model'?'routeModel':'routeLocal')+
