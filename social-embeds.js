@@ -1,76 +1,62 @@
 // Curated public social posts (official embed/share only), refreshed 2026-12-27.
-// TikTok embed/v2, Douyin open.douyin.com/player, X widgets, Telegram widget.
+// TikTok player/v1, Douyin open.douyin.com/player, X widgets, Telegram widget.
+// Fit pass 2026-12-27: scenery/aerial/street/market/shopfront/humanities;
+// hotel/rental/restaurant-interior/personal-promo videos replaced or removed.
 // Newest first. Never fabricate; places without verified video keep search entry.
 window.AtlasSocialEmbeds={
- "Varanasi": {
-  "douyin": [
-   {
-    "url": "https://www.douyin.com/video/7715297411882601755",
-    "title": "日本小伙第一次到印度旅游 从厕所出来脸都煞白了，直呼这里糟糕透了#旅行 #印度 #印度旅行 #神奇的印度（瓦拉纳西美食/恒河段）",
-    "date": "2026-12-03"
-   }
-  ],
-  "tiktok": []
- },
  "Meizhou": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7176393344254250299",
-    "title": "广东有个长寿之都，气候环境宜人，老人冬季旅居养老的好地方 #旅居 #旅居养老 #长寿之乡 #梅州 #旅居康养",
-    "date": "2022-12-12"
+    "url": "https://www.douyin.com/video/7495238073093999932",
+    "title": "看看你们家在哪！航拍梅州 #为中国小城上分 #航拍最美家乡 #梅州",
+    "date": "2025-04-19"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Mile, Yunnan": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7450498461385952512",
-    "title": "云南弥勒，衣食住行玩各方面总结了些经验分享给你们，希望对你们有用#旅行大玩家 #旅行推荐官 #抖音看世界 #旅行",
-    "date": "2024-12-20"
+    "url": "https://www.douyin.com/video/7554211836448689468",
+    "title": "弥勒东风韵，红砖城堡艺术小镇 #弥勒 #东风韵",
+    "date": "2025-09-25"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Shaoguan": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7700187752600903801",
-    "title": "600多两晚私汤庭院在广东韶关汤溪温泉 #温泉 #广东周边游攻略 #广州周边游 #韶关 #私汤温泉酒店",
-    "date": "2026-10-24"
+    "url": "https://www.douyin.com/video/7706910258769884635",
+    "title": "登张九龄纪念公园远眺韶关风光 #韶关打卡",
+    "date": "2026-11-11"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Heyuan": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7458452561310272808",
-    "title": "客家美食之黄村鱼生料鸭，一道吃了还想吃的美味。#客家文化 #客家美食 #客家话 #梅州客家 #客家山歌（河源黄村）",
-    "date": "2025-01-10"
+    "url": "https://www.douyin.com/video/7691392826857523962",
+    "title": "万绿湖西线自驾，湖畔村落碧水青山 #河源之美",
+    "date": "2026-09-30"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Panzhihua, Sichuan": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7445176276366658856",
-    "title": "欢迎来攀枝花避寒过暖冬，可短住长住#旅居生活 #暖冬 #攀枝花 #避寒",
-    "date": "2024-12-05"
+    "url": "https://www.douyin.com/video/7266195511550512403",
+    "title": "航拍攀枝花城市风光 #航拍 #城市风景",
+    "date": "2023-08-11"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Danzhou": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7427031650669825315",
-    "title": "海南养老过冬推荐地之海花岛",
-    "date": "2024-10-18"
+    "url": "https://www.douyin.com/video/7585232212025003321",
+    "title": "千年儋州，一半东坡韵，一半山海情 #海南旅游",
+    "date": "2025-12-18"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Tunchang County": {
   "douyin": [
@@ -114,13 +100,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Lumbini": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7628973141108460820",
-    "url": "https://www.tiktok.com/@dhirajkhanal_dk/video/7628973141108460820",
-    "title": "Plz keep cleaning up our beautiful holy place lumbini #nepal #lumbini",
-    "date": ""
+    "url": "https://www.tiktok.com/@nepalexplainednow/video/7634634167854075144",
+    "title": "Lumbini, birthplace of Siddhartha Gautama, southern Nepal",
+    "date": "2026-04-30"
    }
   ]
  },
@@ -167,12 +151,11 @@ window.AtlasSocialEmbeds={
  "Xianfeng County, Enshi": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7282194154862546239",
-    "title": "#咸丰站#咸丰站，是鄂西山区一个偏僻的火车站。位于中国湖北省恩施土家族苗族自治州咸丰县",
-    "date": ""
+    "url": "https://www.douyin.com/video/7566598898882481443",
+    "title": "咸丰筒车坝村湾田村一镜到底航拍 #航拍最美家乡",
+    "date": "2025-10-29"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Wenchang": {
   "douyin": [
@@ -197,12 +180,11 @@ window.AtlasSocialEmbeds={
  "Xingyi, Guizhou": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7494215485920267572",
-    "title": "我在兴义吃过的15元自助餐是什么样？每日生活游玩记录。 #生活碎片记录 #去旅行 #vlog我的日常生活",
-    "date": "2025-04-17"
+    "url": "https://www.douyin.com/video/7335462367771315467",
+    "title": "航拍万峰林油菜花全景",
+    "date": "2024-02-14"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Shanwei": {
   "douyin": [
@@ -237,22 +219,20 @@ window.AtlasSocialEmbeds={
  "Anshun, Guizhou": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7389581859384020274",
-    "title": "在安顺市区娄湖公园旁，终于找到一个拎包入住的月租避暑房了#城市民宿 #公寓出租 #避暑",
-    "date": "2024-07-09"
+    "url": "https://www.douyin.com/video/7536578727234227490",
+    "title": "夜探安顺古城，城市烟火气 #安顺古城",
+    "date": "2025-08-09"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Baise, Guangxi": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7224299749548002615",
-    "title": "百色市右江实验小学活动圆满，壮乡民俗风情民族特色美食。校园人山人海好热闹，现场实拍。",
-    "date": "2023-04-20"
+    "url": "https://www.douyin.com/video/7198024701254454531",
+    "title": "超清航拍百色思贤湖山清水秀",
+    "date": "2023-02-08"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Galle": {
   "douyin": [],
@@ -304,14 +284,6 @@ window.AtlasSocialEmbeds={
     "title": "越南绿皮火车200公里5小时去往海边城市归仁吃越南美食 #越南 #旅游 #越南美食 #越南生活",
     "date": "2024-08-31"
    }
-  ],
-  "tiktok": [
-   {
-    "id": "7698328522330230022",
-    "url": "https://www.tiktok.com/@quynhonhomstaytara/video/7698328522330230022",
-    "title": "#TaraHomestay #HomestayQuyNhon #HomestayCapDoi #PhongCoBonTam #HenHoQuyNhon",
-    "date": ""
-   }
   ]
  },
  "Ninh Binh": {
@@ -326,35 +298,29 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Blantyre": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7598089575088573708",
-    "url": "https://www.tiktok.com/@liiis_treats/video/7598089575088573708",
-    "title": "I make cake slices every Saturday for K8,000 only This week we are making chocolate cake slices with caramel filling. Kanjedza Blantyre",
-    "date": ""
+    "url": "https://www.tiktok.com/@malawi104/video/7628931891831311623",
+    "title": "A beautiful place in Blantyre city",
+    "date": "2026-04-15"
    }
   ]
  },
  "Bhaktapur": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7597004744837582101",
-    "url": "https://www.tiktok.com/@mr.foodie_nepal/video/7597004744837582101",
-    "title": "Winning Travelers Choice Award in 2025 & with their new Special Winter Menu @Alphabet Pizzeria is ready you at your service in Bhaktapur #mrfoodienepal",
-    "date": ""
+    "url": "https://www.tiktok.com/@gazenepal/video/7626972893976464661",
+    "title": "Bhaktapur Durbar Square before Biska Jatra, tradition danced in squares",
+    "date": "2026-04-10"
    }
   ]
  },
  "Ella": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7612709454965935383",
-    "url": "https://www.tiktok.com/@travelchambers/video/7612709454965935383",
-    "title": "Spent 5days in Ella.. ate here 3x Traveling, I rarely visit the same place twice but honestly this spot is really THAT GOOD! Because it's soo cheap",
-    "date": ""
+    "url": "https://www.tiktok.com/@royal.windsor.tra/video/7660564907133275410",
+    "title": "Sri Lanka train, Nine Arch Bridge, Ella",
+    "date": "2026-07-09"
    }
   ]
  },
@@ -371,54 +337,45 @@ window.AtlasSocialEmbeds={
  "Jianshui County": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7447415297331547432",
-    "title": "旅享生活在建水｜台湾游客退休旅居云南建水古城生活访谈。#建水古城 #建水旅游攻略 #旅享生活在建水",
-    "date": "2024-12-11"
+    "url": "https://www.douyin.com/video/7228879545485643011",
+    "title": "建水千年古城，古称临安 #建水古城",
+    "date": "2023-05-03"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Cochabamba": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7613935855132036373",
-    "url": "https://www.tiktok.com/@salitas_brayan/video/7613935855132036373",
-    "title": "Monoambientes Cochabamba. Hospedaje y Alquiler por días. #airbnb #cochabamba_bolivia #monoambiente #hospedaje",
-    "date": ""
+    "url": "https://www.tiktok.com/@escalofreak/video/7611890383043300630",
+    "title": "La Cancha market, Cochabamba",
+    "date": "2026-02-28"
    }
   ]
  },
  "Tarija": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7645340875953802516",
-    "url": "https://www.tiktok.com/@gabriela.asesora.inova/video/7645340875953802516",
-    "title": "Departamento en alquiler Tarija - 2 dormitorios 950 bs",
-    "date": ""
+    "url": "https://www.tiktok.com/@ninethledezmacuen/video/7607872026853854471",
+    "title": "Tarija antigua con movimiento",
+    "date": "2026-02-17"
    }
   ]
  },
  "Matagalpa": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7626429970616732944",
-    "url": "https://www.tiktok.com/@donpapasmatagalpa/video/7626429970616732944",
-    "title": "Estos son algunos platos de nuestro nuevo menú que han sido los favoritos del mes de marzo. Matagalpa, Nic.",
-    "date": ""
+    "url": "https://www.tiktok.com/@alexis.davila.c/video/7622769276998470930",
+    "title": "Mercado Guanuca, Matagalpa",
+    "date": "2026-03-29"
    }
   ]
  },
  "Pokhara": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7253449202531880193",
-    "url": "https://www.tiktok.com/@aja.kaha.janey/video/7253449202531880193",
-    "title": "Hotel White Pearl at Lakeside, Pokhara is a good option for budget friendly couples and family getaways",
-    "date": "2023-07-08"
+    "url": "https://www.tiktok.com/@haripokhara2/video/7604118038631255316",
+    "title": "Fewa Lake, Pokhara",
+    "date": "2026-02-07"
    }
   ]
  },
@@ -458,12 +415,11 @@ window.AtlasSocialEmbeds={
  "Liupanshui, Guizhou": {
   "douyin": [
    {
-    "url": "https://www.douyin.com/video/7135411352381738248",
-    "title": "旅居避暑过冬住宿方式有三种：包吃包住的康养公寓、租房自己做饭、纯住的民宿 #六盘水 #避暑 #旅居生活",
-    "date": "2022-08-24"
+    "url": "https://www.douyin.com/video/7575394121217979890",
+    "title": "我的家乡六盘水，春赏花夏避暑秋观景冬滑雪",
+    "date": "2025-11-21"
    }
-  ],
-  "tiktok": []
+  ]
  },
  "Luxor": {
   "douyin": [],
@@ -477,13 +433,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Osh": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7611567204324117778",
-    "url": "https://www.tiktok.com/@user7680537161124/video/7611567204324117778",
-    "title": "Ош шаарынын Алишер Навои көчөсү 2025-жылы кеңейтилип, 60дан ашуун үй бузулган",
-    "date": "2026-02-27"
+    "url": "https://www.tiktok.com/@kanat_sharipbekov/video/7500858238791978247",
+    "title": "Osh city streets and scenery",
+    "date": "2025-05-05"
    }
   ]
  },
@@ -509,46 +463,29 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Karakol": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7622340380566228244",
-    "url": "https://www.tiktok.com/@fitobochka_karakol/video/7622340380566228244",
-    "title": "#каракол #фитобочкакаракол #фитобочка",
-    "date": "2026-03-28"
+    "url": "https://www.tiktok.com/@umkaa_ik/video/7559215861484031240",
+    "title": "Issyk-Kul, Karakol, Kyrgyzstan",
+    "date": "2025-10-09"
    }
   ]
  },
  "Jinja": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7672556679170428182",
-    "url": "https://www.tiktok.com/@kusiimaviolet/video/7672556679170428182",
-    "title": "Busoga Airbnb by the Nile — peaceful getaway in Jinja #jinja #ugandatravel",
-    "date": "2026-08-10"
-   }
-  ]
- },
- "Pai": {
-  "douyin": [],
-  "tiktok": [
-   {
-    "id": "7593648395370204437",
-    "url": "https://www.tiktok.com/@millylivin/video/7593648395370204437",
-    "title": "Nail day in Pai, Thailand 💅🏼⛰️ Came straight from cave exploring… #PaiThailand #ThailandTravel #traveltok #chiangmai",
-    "date": "2026-01-10"
+    "url": "https://www.tiktok.com/@cityexpeditionske/video/7545877373175057670",
+    "title": "The new Nile bridge in Jinja",
+    "date": "2025-09-03"
    }
   ]
  },
  "Kep": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7671920498263035158",
-    "url": "https://www.tiktok.com/@austintukwa01/video/7671920498263035158",
-    "title": "Cambodia is beautiful country with great people @Hotel de la plage Kep beach",
-    "date": "2026-08-09"
+    "url": "https://www.tiktok.com/@tamkhet/video/7643074026813918484",
+    "title": "Sunset in Kep, Cambodia",
+    "date": "2026-05-23"
    }
   ]
  },
@@ -575,35 +512,29 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Samarkand": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7613110155097558304",
-    "url": "https://www.tiktok.com/@l.ourens/video/7613110155097558304",
-    "title": "This truely is the cheapest and most beautiful country I have visited after 60+ countries! #uzbekistan #samarkand #travel",
-    "date": "2026-03-03"
+    "url": "https://www.tiktok.com/@rek_kinochi/video/7678549335260335381",
+    "title": "Samarkand Registan and ancient streets",
+    "date": "2026-08-27"
    }
   ]
  },
  "Arusha": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7645170967609625877",
-    "url": "https://www.tiktok.com/@mikaylabowmer/video/7645170967609625877",
-    "title": "📍Giraffe Manor Tanzania, Arusha ✨🦒 absolute must stay hotel #tanzania #africa #holiday",
-    "date": "2026-05-29"
+    "url": "https://www.tiktok.com/@laurentsamila/video/7619258637537824021",
+    "title": "Arusha City, Tanzania",
+    "date": "2026-03-20"
    }
   ]
  },
  "Huaraz": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7642061888397823253",
-    "url": "https://www.tiktok.com/@sencillopaviajarpe/video/7642061888397823253",
-    "title": "VIAJÉ DE LIMA A HUARAZ 3D/2N Y AQUÍ TE DEJO MI GASTO TOTAL ☀️🇵🇪 #huaraz #viajesperu",
-    "date": "2026-05-20"
+    "url": "https://www.tiktok.com/@corazonaventurero77/video/7646138716867726599",
+    "title": "Plaza de Armas de Huaraz",
+    "date": "2026-05-31"
    }
   ]
  },
@@ -630,13 +561,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Kampot": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7599620241894673686",
-    "url": "https://www.tiktok.com/@hollieandersonx/video/7599620241894673686",
-    "title": "One of my favourite places to visit in Kampot, Cambodia - the Dog Sanctuary #kampot #cambodia #travel",
-    "date": "2026-01-26"
+    "url": "https://www.tiktok.com/@travelwithchad2/video/7586104159217192223",
+    "title": "Kampot city, Cambodia",
+    "date": "2025-12-21"
    }
   ]
  },
@@ -652,13 +581,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Fes": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7648761928310852885",
-    "url": "https://www.tiktok.com/@casa..81/video/7648761928310852885",
-    "title": "Morocco travel highlights: Fez, Marrakech, Chefchaouen & more #tourism #maroc #fes",
-    "date": "2026-06-07"
+    "url": "https://www.tiktok.com/@agbi.on.the.go/video/7593073412482796818",
+    "title": "Fes Medina, Morocco",
+    "date": "2026-01-08"
    }
   ]
  },
@@ -729,13 +656,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Da Lat": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7595496111809252615",
-    "url": "https://www.tiktok.com/@vietnammoment.official/video/7595496111809252615",
-    "title": "Real Life Mario Kart in Da Lat, Vietnam #dalat #vietnamtravel",
-    "date": "2026-01-15"
+    "url": "https://www.tiktok.com/@two_peas_abroad/video/7540280109790530838",
+    "title": "Dalat Night Market street food walk",
+    "date": "2025-08-19"
    }
   ]
  },
@@ -795,13 +720,11 @@ window.AtlasSocialEmbeds={
   ]
  },
  "Gyumri": {
-  "douyin": [],
   "tiktok": [
    {
-    "id": "7615621640436665621",
-    "url": "https://www.tiktok.com/@armenia_production_2025/video/7615621640436665621",
-    "title": "Армения 🇦🇲❤ #тренд #հայաստան #sevan #երեւան #shorts gyumri արցախ shorts russia карабах",
-    "date": "2026-03-10"
+    "url": "https://www.tiktok.com/@garik.gyumri/video/7691770249401699585",
+    "title": "Gyumri from above (aerial)",
+    "date": "2026-10-01"
    }
   ]
  },
