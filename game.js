@@ -17,12 +17,12 @@ const CAT_NAMES_ZH={entertainment:'娱乐',fitness:'健身',learning:'学习',so
 const CAT_NAMES_EN={entertainment:'Entertainment',fitness:'Fitness',learning:'Learning',social:'Social',food:'Food',nature:'Nature',medical:'Medical',gig:'Gigs / freelance',community:'Community',festival:'Festivals'};
 const CAT_NAMES=new Proxy({},{get:(t,k)=>_zh()?CAT_NAMES_ZH[k]:CAT_NAMES_EN[k],ownKeys:()=>Object.keys(CAT_NAMES_ZH),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
 function parsePrice(s){if(!s)return -20;const m=String(s).replace(/,/g,'').match(/¥?\s*(\d+(?:\.\d+)?)/);if(!m)return -20;let v=+m[1];if(/免费|free/i.test(s))return 0;if(v>500)v=Math.round(v/30);return -Math.min(120,Math.max(0,Math.round(v)));}
-function deepItems(p,cat){return (p.deep&&p.deep[cat])||[];}
+function deepItems(p,cat){return ((p.deep&&p.deep[cat])||[]).filter(it=>it&&it.name&&!/^(未知|unknown|—|-)$/i.test(String(it.name).trim())&&!/^(未知|unknown)[:：(（]/i.test(String(it.name).trim()));}
 function choicesFor(p,spotId){
  const cats=SPOT_DEEP[spotId]||['entertainment'];
  let out=[];
  cats.forEach(cat=>deepItems(p,cat).slice(0,2).forEach(it=>{
-   out.push({label:it.name,sub:(CAT_NAMES[cat]||cat)+' · '+(it.price||(_zh()?'价格未知':'price unknown'))+(it.note?' · '+it.note:''),money:parsePrice(it.price),mood:7,health:cat==='fitness'||cat==='medical'?6:2,self:spotId==='farm'?10:spotId==='home'?5:2,skill:SPOT_SKILL[spotId],cat,item:it.name});
+   out.push({label:it.name,sub:(CAT_NAMES[cat]||cat)+((it.price&&!/^(未知|unknown)/i.test(it.price))?' · '+it.price:'')+(it.note?' · '+it.note:''),money:parsePrice(it.price),mood:7,health:cat==='fitness'||cat==='medical'?6:2,self:spotId==='farm'?10:spotId==='home'?5:2,skill:SPOT_SKILL[spotId],cat,item:it.name});
  }));
  if(!out.length)out=[{label:_zh()?'在附近逛逛':'Explore nearby',sub:_zh()?'本地资料未知，先探索':'Local info unknown — explore first',money:-10,mood:6,health:3,self:0,skill:SPOT_SKILL[spotId],cat:'entertainment',item:_zh()?'探索':'Explore'}];
  return out.slice(0,4);
@@ -91,16 +91,17 @@ function agentPlan(p,day,savings){
  const fit=deepItems(p,'fitness')[0],learn=deepItems(p,'learning')[0],soc=deepItems(p,'social')[0]||deepItems(p,'community')[0],gig=deepItems(p,'gig')[0],food=deepItems(p,'food')[0];
  const daily=Math.round(p.costMid/30);
  const place=D?D.displayName(p,lang):p.name;
+ const guideSegs=[[cat('fitness'),fit],[cat('learning'),learn||gig],[cat('social'),soc]].filter(x=>x[1]).map(x=>x[0]+'「'+x[1].name+'」');
  const lines=[
   {agent:''+T('planner'),text:T('planToday',{place:place,daily:'¥'+daily,likes:likes})},
-  {agent:''+T('localGuide'),text:T('planGuide',{fit:fit?fit.name:'—',learn:learn?learn.name:'—',soc:soc?soc.name:'—'})},
+  {agent:''+T('localGuide'),text:guideSegs.join(' · ')||T('askUnknown')},
   {agent:''+T('ledgerMgr'),text:T('planLedger',{net:(day.money>=0?'+':'')+day.money,self:day.self})},
   {agent:''+T('socialCoach'),text:T('planSocial',{favor:favorLevel(p)})}];
  const plan=[
-  {spot:'nature',label:cat('fitness')+': '+(fit?fit.name:'—')},
-  {spot:'work',label:cat('learning')+'/'+cat('gig')+': '+(learn?learn.name:(gig?gig.name:'—'))},
-  {spot:'neighbor',label:cat('social')+': '+(soc?soc.name:'—')},
-  {spot:'market',label:cat('food')+': '+(food?food.name:'—')}];
+  fit&&{spot:'nature',label:cat('fitness')+': '+fit.name},
+  (learn||gig)&&{spot:'work',label:(learn?cat('learning'):cat('gig'))+': '+(learn||gig).name},
+  soc&&{spot:'neighbor',label:cat('social')+': '+soc.name},
+  food&&{spot:'market',label:cat('food')+': '+food.name}].filter(Boolean);
  return {lines,plan};
 }
 function askGuide(p,q){
