@@ -787,6 +787,9 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 .msg.user{align-self:flex-end;background:color-mix(in oklch,var(--brand) 15%,var(--surface));color:var(--ink);border-radius:18px 18px 5px 18px;padding:9px 15px;max-width:84%}
 [dir=rtl] .msg.user{align-self:flex-start}
 .thinking{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
+.thinking .spin{flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--brand) 22%,transparent);border-top-color:var(--brand);animation:agentSpin .85s linear infinite}
+@keyframes agentSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.thinking .spin{animation-duration:2.4s}}
 .thinking .dots{display:inline-flex;gap:4px}
 .thinking .dots i{width:6px;height:6px;border-radius:999px;background:var(--brand);opacity:.35;animation:thinkPulse 1.2s ease-in-out infinite}
 .thinking .dots i:nth-child(2){animation-delay:.18s}.thinking .dots i:nth-child(3){animation-delay:.36s}
@@ -1030,7 +1033,7 @@ body.feed-settings-open header{z-index:2900}
 .detail-subhead .ic{color:var(--brand);width:18px;height:18px}
 #sec-refs .vid-embed:first-of-type{margin-top:0}
 /* v20261227h sim choice history + rotating themed thinking lines */
-/* v20261227j feed icon: vertical video frame + play, not download arrow */
+/* v20261227k feed icon: vertical video frame + play, not download arrow */
 .thinking .st{transition:opacity .35s}.thinking .st.fade{opacity:0}
 .gal-history{margin-top:12px;border-top:1px dashed rgba(255,255,255,.28);padding-top:10px}
 .gal-history h4{margin:0 0 7px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);display:flex;align-items:center;gap:6px}
@@ -1210,7 +1213,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227j</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227k</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1258,7 +1261,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227j';
+const _loaded={};const ASSET_V='20261227k';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1578,7 +1581,7 @@ window.toggleEmbedPause=function(btn){
   if(paused)fr.removeAttribute('src');
   else fr.src=box.dataset.embedSrc;}};
 
-// Social sources (v20261227j): Douyin/TikTok/X/Telegram via official public
+// Social sources (v20261227k): Douyin/TikTok/X/Telegram via official public
 // search/share/oEmbed/widget routes only. No login-wall bypass, no scraping.
 // Douyin has no official web embed -> share/search links. TikTok/X/Telegram
 // curated posts (social-embeds.js) click-load official embeds lazily.
@@ -2483,7 +2486,7 @@ function rotateThink(el){if(!el)return null;const seq=thinkLines();let i=0;
   setTimeout(()=>{i=(i+1)%seq.length;el.textContent=seq[i];el.classList.remove('fade');},320);},1700);
  return iv;}
 function thinkingMsg(){const d=document.createElement('div');d.className='msg agent';
- d.innerHTML='<span class="ava">'+agIcon('spark')+'</span><div class="body"><span class="thinking" role="status" aria-live="polite"><span class="dots"><i></i><i></i><i></i></span><span class="st"></span></span></div>';
+ d.innerHTML='<span class="ava">'+agIcon('spark')+'</span><div class="body"><span class="thinking" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span class="dots"><i></i><i></i><i></i></span><span class="st"></span></span></div>';
  $('#chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});
  const iv=rotateThink(d.querySelector('.st'));
  return {el:d,stop(){clearInterval(iv);d.remove();}};}
@@ -2772,7 +2775,7 @@ async function renderSim(){
       planEl.appendChild(d);const el=d.querySelector('.txt');el.textContent=a;}}).catch(()=>{});}
   return;}
  const sc=sim.scenes[sim.idx],st=sim.state;
- zone.innerHTML='<div class="galgame"><div class="gal-dialog"><span class="thinking" role="status" aria-live="polite"><span class="dots"><i></i><i></i><i></i></span><span class="st" id="galThink"></span></span>'+simHistoryHtml('gal-history')+'</div></div>';
+ zone.innerHTML='<div class="galgame"><div class="gal-dialog"><span class="thinking" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span class="dots"><i></i><i></i><i></i></span><span class="st" id="galThink"></span></span>'+simHistoryHtml('gal-history')+'</div></div>';
  const galThinkIv=rotateThink(document.getElementById('galThink'));
  const gal=await llmGalScene(sim,sc).catch(()=>null);clearInterval(galThinkIv);
  if(!sim||sim.scenes[sim.idx]!==sc)return;
@@ -2815,7 +2818,7 @@ function simRestart(){if(sim)startSim(sim.place,sim.duration);}
 async function simAskGo(){const q=$('#simAsk').value.trim();if(!q)return;const a=$('#simAskA');
  a.style.display='block';chatHistory.push({role:'user',content:q});
  const ctx=D.displayName(sim.place,S.state.lang)+', ~CNY '+sim.place.costMid+'/month, rent '+(sim.place.rent||'n/a')+', visa '+(sim.place.visa||'n/a')+'. Choices made so far: '+(simHistoryText()||'none')+'. '+(simLive&&simLive.weather?simLive.weather:'');
- if(hasLLM()){a.innerHTML='<span class="thinking" role="status" aria-live="polite"><span class="dots"><i></i><i></i><i></i></span><span class="st"></span></span>';
+ if(hasLLM()){a.innerHTML='<span class="thinking" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><span class="dots"><i></i><i></i><i></i></span><span class="st"></span></span>';
   const askThinkIv=rotateThink(a.querySelector('.st'));
   const ans=await llmChatAnswer(q,ctx).catch(()=>null);clearInterval(askThinkIv);
   if(ans){a.textContent=ans;const src=document.createElement('span');src.className='src';
