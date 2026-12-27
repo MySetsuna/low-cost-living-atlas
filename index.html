@@ -1326,7 +1326,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227am</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227an</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1374,7 +1374,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227am";
+const _loaded={};const ASSET_V="20261227an";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1671,14 +1671,17 @@ function embedHtml(p){
 window.playEmbed=function(btn,kind,id,aid,cid,auto){
  if(!auto&&typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
+ const _pimg=box.querySelector('img');
+ box.dataset.embedKind=kind;box.dataset.embedId=id;box.dataset.embedAid=aid||0;box.dataset.embedCid=cid||0;
+ if(_pimg){box.dataset.embedPoster=_pimg.getAttribute('src')||'';box.dataset.embedAlt=_pimg.getAttribute('alt')||'';}
  // Bilibili official share-embed form requires isOutside=true (external-site
  // player); without it the player treats the frame as internal and shows
  // the generic cannot-play notice on foreign referers. aid/cid included
  // when known (official code carries them), p=1 for first part.
  const src=kind==='yt'
   ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)
-  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted='+((typeof _soundEffective==='function'&&_soundEffective())?'false':'true')+'&hasMuteButton=true&fjw=true';
- box.dataset.embedKind=kind;box.dataset.embedSrc=src;box.dataset.embedPaused='0';
+  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted=true&hasMuteButton=true&fjw=true';
+ box.dataset.embedSrc=src;box.dataset.embedPaused='0';
  box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="no-referrer-when-downgrade" scrolling="no" frameborder="no" framespacing="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}; // v20261227ai: no site pause button; clicks belong to the platform
 // v20261227ai: detail embeds have no site pause control at all; the
 // platform player's own controls handle every click.
@@ -1925,12 +1928,14 @@ function mountHeroSocial(p){Promise.all([ensureSocial(),
    +'<figcaption>'+label+(best.title?' \u00b7 '+_escA(best.title):'')+'</figcaption></figure>');}
 }).catch(()=>{});}
 window.playHeroWiki=function(url){const hero=document.querySelector('#sheet .hero');if(!hero)return;
+ hero.dataset.heroKind='wiki';hero.dataset.heroId=url;
  hero.classList.add('playing');
  const btn=hero.querySelector('.hero-social-play');if(btn)btn.remove();
  if(typeof _unlockSound==='function')_unlockSound();
  hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><video src="'+url+'" controls autoplay '+((typeof _soundEffective==='function'&&_soundEffective())?'':'muted ')+'loop playsinline></video></div>');
  hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 window.playHeroSocial=function(kind,id){if(typeof _unlockSound==='function')_unlockSound();const hero=document.querySelector('#sheet .hero');if(!hero)return;
+ hero.dataset.heroKind=kind;hero.dataset.heroId=id;
  hero.classList.add('playing');
  hero.querySelectorAll('.hero-social-play').forEach(el=>el.remove());
  hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>'+'</div>');
@@ -1961,6 +1966,9 @@ function mountSocialEmbeds(p){
 window.loadSocialEmbed=function(btn,kind,id,auto){
  if(!auto&&typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
+ const _simg=box.querySelector('img');
+ box.dataset.socialKind=kind;box.dataset.socialId=id;
+ if(_simg){box.dataset.embedPoster=_simg.getAttribute('src')||'';box.dataset.embedAlt=_simg.getAttribute('alt')||'';}
  if(kind==='douyin'){box.innerHTML='<iframe src="'+douyinSrc(id)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="unsafe-url"></iframe>';}
  else if(kind==='tiktok'){box.innerHTML='<iframe src="'+tiktokSrc(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
@@ -2194,6 +2202,7 @@ window.openFeedFromDetail=function(i,ev){if(ev)ev.stopPropagation();if(!PLACES[i
  if(query||activeFacet!=='all')_feedSequence=_gridList.map(x=>x.i);
  else if(viewMode==='feed'&&_feedList.length&&!_feedSequence)_feedSequence=_feedList.map(x=>x.i);
  _navStack.push({type:'detail',i});
+ if(typeof _teardownDetailMedia==='function')_teardownDetailMedia();
  const ov=document.getElementById('overlay');if(ov)ov.style.display='none';
  document.body.style.overflow='';unmountTreasure();
  _feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);
@@ -2390,7 +2399,28 @@ function _soundEffective(){return _soundPref&&_soundUnlocked;}
 // - Bilibili external player: official `muted` query param, no API.
 //   Same treatment as Douyin.
 // - Wikimedia/native <video>: muted property, current slide only.
-let _activeFrame=null; // last click-to-play frame outside the feed
+let _activeFrame=null; // visible owner frame outside the feed (detail/md)
+let _activeVideo=null; // visible owner native <video> outside the feed
+// v20261227an (Jack): a video that is not visible must not occupy the
+// sound channel. Exactly ONE visible media element may be audible:
+// layer priority Agent dock > comments > detail sheet > feed results
+// > feed current slide. Douyin/Bilibili have no mute/pause API, so a
+// non-visible one is unmounted (poster/play button restored in detail,
+// slide unmounted in feed) -- that is the only way to release sound.
+function _dockOpen(){const d=document.getElementById('agentDock');
+ return !!(d&&d.className&&d.className!=='collapsed');}
+function _detailOpen(){const ov=document.getElementById('overlay');
+ return !!(ov&&ov.style.display==='block');}
+function _commentsOpen(){const co=document.getElementById('commentOverlay');
+ return !!(co&&co.style.display==='block');}
+function _visRatio(el){if(!el||!el.isConnected)return 0;
+ const r=el.getBoundingClientRect();
+ if(!r.width||!r.height)return 0;
+ const w=Math.max(0,Math.min(r.right,innerWidth)-Math.max(r.left,0));
+ const h=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));
+ return (w*h)/(r.width*r.height);}
+function _feedCovered(){return _detailOpen()||_commentsOpen()||_dockOpen()
+ ||document.body.classList.contains('feed-results');}
 function _frameKind(fr){
  const src=(fr&&fr.src)||'';
  if(/youtube/.test(src))return 'yt';
@@ -2400,16 +2430,29 @@ function _frameKind(fr){
  return '';}
 function _currentFeedFrame(){
  const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');
- if(!item||viewMode!=='feed'||document.body.classList.contains('feed-results'))return null;
+ if(!item||viewMode!=='feed'||_feedCovered())return null;
  const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
  return slide?slide.querySelector('iframe.social-frame'):null;}
 function _isActiveFrame(fr){
- if(!fr||!fr.isConnected)return false;
- const ov=document.getElementById('overlay');
- if(ov&&ov.style.display==='block')return fr===_activeFrame;
+ if(!fr||!fr.isConnected||document.hidden)return false;
+ if(_dockOpen())return !!fr.closest('#agentDock')&&fr===_activeFrame&&_visRatio(fr)>0.2;
+ if(_commentsOpen())return false;
+ if(_detailOpen())return !!fr.closest('#sheet')&&fr===_activeFrame&&_visRatio(fr)>0.2;
+ if(fr.closest('#sheet,#agentDock'))return false;
  const cur=_currentFeedFrame();
  if(cur)return fr===cur;
- return fr===_activeFrame;}
+ return fr===_activeFrame&&_visRatio(fr)>0.2;}
+function _isActiveVideo(v){
+ if(!v||!v.isConnected||document.hidden)return false;
+ if(_dockOpen())return !!v.closest('#agentDock')&&v===_activeVideo&&_visRatio(v)>0.2;
+ if(_commentsOpen())return false;
+ if(_detailOpen())return !!v.closest('#sheet')&&v===_activeVideo&&_visRatio(v)>0.2;
+ if(v.closest('#sheet,#agentDock'))return false;
+ const slide=v.closest('.feed-slide');
+ if(slide){const it=slide.closest('.feed-item');
+  return !!it&&+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!_feedCovered()
+   &&[...slide.parentElement.children].indexOf(slide)===(+it.dataset.photo||0);}
+ return v===_activeVideo&&_visRatio(v)>0.2;}
 function _ytCmd(fr,func,args){
  fr.contentWindow.postMessage(JSON.stringify(
   {event:'command',func,args:args||[]}),'https://www.youtube-nocookie.com');}
@@ -2417,6 +2460,77 @@ function _ttCmd(fr,type,value){
  fr.contentWindow.postMessage(
   {'x-tiktok-player':true,type,value:value===undefined?true:value},
   'https://www.tiktok.com');}
+
+// Restore a detail/md embed box to its poster + play button after a
+// no-API player (Douyin/Bilibili) is unmounted for sound release.
+// The autoplay observer re-mounts it when it scrolls back into view.
+function _restoreEmbedBox(box){
+ if(!box)return;
+ const poster=box.dataset.embedPoster||'',alt=box.dataset.embedAlt||'';
+ const img=poster?'<img loading="lazy" src="'+_escA(poster)+'" alt="'+_escA(alt)+'">':'';
+ if(box.dataset.embedKind){const k=box.dataset.embedKind;
+  box.innerHTML=img+'<button class="vid-play" aria-label="Play video" onclick="playEmbed(this,\''
+   +k+'\',\''+_escA(box.dataset.embedId||'')+'\','+(+box.dataset.embedAid||0)+','+(+box.dataset.embedCid||0)+')">&#9654;</button>';}
+ else if(box.dataset.socialKind){const k=box.dataset.socialKind;
+  const label=k==='douyin'?'Douyin':'TikTok';
+  box.innerHTML=img+'<button class="vid-play" aria-label="Play '+label+' video" onclick="loadSocialEmbed(this,\''
+   +k+'\',\''+_escA(box.dataset.socialId||'')+'\')">&#9654;</button>';}
+ else if(box.classList.contains('md-video')){
+  box.innerHTML='<button class="vid-play" aria-label="Play video" onclick="remountMdVideo(this)">&#9654;</button>';}}
+window.remountMdVideo=function(btn){const box=btn.parentElement;
+ if(!box||!box.dataset.mdSrc)return;
+ if(typeof _unlockSound==='function')_unlockSound();
+ box.innerHTML='<iframe loading="lazy" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" src="'
+  +_escA(box.dataset.mdSrc)+'"></iframe>';};
+// Unmount ONE no-API player wherever it lives, restoring its entry UI.
+function _hardSilenceFrame(fr){
+ if(!fr||!fr.isConnected)return;
+ if(_activeFrame===fr)_activeFrame=null;
+ const slide=fr.closest('.feed-slide');
+ if(slide){unmountFeedEmbed(slide);return;}
+ const heroFrame=fr.closest('.hero-frame');
+ if(heroFrame){const hero=fr.closest('.hero');
+  heroFrame.remove();
+  if(hero){hero.classList.remove('playing');
+   const k=hero.dataset.heroKind,id=hero.dataset.heroId;
+   if(k&&id&&!hero.querySelector('.hero-social-play'))
+    hero.insertAdjacentHTML('beforeend','<button class="hero-social-play" aria-label="Play video" onclick="'
+     +(k==='wiki'?'playHeroWiki(\''+_escA(id)+'\')':'playHeroSocial(\''+k+'\',\''+_escA(id)+'\')')
+     +'">&#9654;</button>');}
+  return;}
+ const box=fr.closest('.vid-box,.md-video');
+ if(box){if(box.classList.contains('md-video')&&!box.dataset.mdSrc)box.dataset.mdSrc=fr.src;
+  fr.remove();_restoreEmbedBox(box);return;}
+ fr.remove();}
+// Leaving the detail page closes ALL its media (Jack): hidden sheet
+// iframes/videos kept sounding and blocked the feed's sound startup.
+function _teardownDetailMedia(){
+ const sheet=document.getElementById('sheet');if(!sheet)return;
+ sheet.querySelectorAll('video').forEach(v=>{try{v.pause();v.muted=true;
+  v.removeAttribute('src');v.load();}catch(e){}});
+ sheet.querySelectorAll('iframe').forEach(fr=>{if(_activeFrame===fr)_activeFrame=null;fr.remove();});
+ if(_activeVideo&&sheet.contains(_activeVideo))_activeVideo=null;
+ sheet.innerHTML='';}
+// Pick the single audible owner inside the detail sheet by visibility.
+function _pickDetailOwner(){
+ const sheet=document.getElementById('sheet');
+ if(!sheet||!_detailOpen()||_dockOpen()||_commentsOpen()){
+  if(_activeFrame&&sheet&&sheet.contains(_activeFrame))_activeFrame=null;
+  if(_activeVideo&&sheet&&sheet.contains(_activeVideo))_activeVideo=null;
+  return;}
+ let best=null,bestR=0.35;
+ sheet.querySelectorAll('iframe,video').forEach(el=>{
+  if(el.tagName==='IFRAME'&&!_frameKind(el))return;
+  const r=_visRatio(el);if(r>=bestR){bestR=r;best=el;}});
+ _activeFrame=best&&best.tagName==='IFRAME'?best:null;
+ _activeVideo=best&&best.tagName==='VIDEO'?best:null;}
+const _visObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
+ let sheetTouched=false;
+ es.forEach(en=>{en.target.dataset.visRatio=en.intersectionRatio;
+  if(en.target.closest&&en.target.closest('#sheet'))sheetTouched=true;});
+ if(sheetTouched)_pickDetailOwner();
+ if(typeof _applySound==='function')_applySound();
+},{threshold:[0,0.2,0.35,0.5,0.8]}):null;
 // Apply the site state to ONE player. Only the active player may be
 // audible; every other mounted player is muted (and paused in feed).
 function _frameSound(fr){
@@ -2430,7 +2544,9 @@ function _frameSound(fr){
     'https://www.youtube-nocookie.com');
    if(on){_ytCmd(fr,'unMute');_ytCmd(fr,'setVolume',[100]);
     if(fr.dataset.platPaused!=='1')_ytCmd(fr,'playVideo');}
-   else{_ytCmd(fr,'mute');if(fr.dataset.platPaused!=='1'&&_isActiveFrame(fr))_ytCmd(fr,'playVideo');}}
+   else{_ytCmd(fr,'mute');
+    if(_isActiveFrame(fr)){if(fr.dataset.platPaused!=='1')_ytCmd(fr,'playVideo');}
+    else{fr.dataset.sitePaused='1';_ytCmd(fr,'pauseVideo');}}}
   else if(kind==='tiktok'){
    // v20261227ag: mounted autoplay=0 (audible autoplay attempt left
    // it paused in AUTOPLAY_ERROR). Drive it ourselves, always in
@@ -2443,7 +2559,8 @@ function _frameSound(fr){
     // User paused inside the platform player: respect it, sync sound
     // only so a platform-side resume is audible per the site switch.
     _ttCmd(fr,_soundEffective()?'unMute':'mute');}
-   else if(!_isActiveFrame(fr)){_ttCmd(fr,'mute');}
+   else if(!_isActiveFrame(fr)){fr.dataset.sitePaused='1';
+    _ttCmd(fr,'mute');_ttCmd(fr,'pause');}
    else if(item&&(item.dataset.userPaused==='1'||_mediaHold)){_ttCmd(fr,'mute');}
    else if(fr.dataset.ttPlaying==='1'){
     if(_soundEffective())_ttCmd(fr,'unMute');else _ttCmd(fr,'mute');}
@@ -2457,21 +2574,38 @@ function _frameSound(fr){
       &&_soundEffective()&&_isActiveFrame(fr)
       &&fr.dataset.ttPlaying==='1')_ttCmd(fr,'unMute');},ms));}}
   else if(kind==='bili'){
-   // v20261227am: Bili has NO volume API (callPlayer does not exist);
-   // muted is baked into the URL, so the ONLY way to get sound after
-   // unlock / on return is a soft reload with muted=false at the
-   // estimated position. Reload only when state actually mismatches.
+   // v20261227am/an: Bili has NO volume API; muted is baked into the
+   // URL. Owner: soft reload with muted=false for sound. Non-owner
+   // that could sound (muted=false baked in, or covered / out of
+   // view): unmount outside the feed, reload-paused inside it
+   // (feedSyncVideo), so it never occupies the sound channel.
    const wantMuted=on?'0':'1';
-   if(_isActiveFrame(fr)&&fr.dataset.biliMuted!==undefined
-      &&fr.dataset.biliMuted!==wantMuted
-      &&Date.now()-(+fr.dataset.biliReloadAt||0)>3000){
-    const slide=fr.closest('.feed-slide');
-    if(slide){fr.dataset.biliReloadAt=Date.now();fr.dataset.biliMuted=wantMuted;
-     const _t=Math.floor((+fr.dataset.biliAccum||0)
-      +(fr.dataset.biliCurAt?(Date.now()-(+fr.dataset.biliCurAt))/1000:0));
-     fr.dataset.biliCurAt=Date.now();fr.dataset.biliStarted='1';fr.dataset.biliWasCur='0';
-     try{fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)+(_t>3?'&t='+_t:'');}catch(e){}}}}
-  // douyin: no API; in-frame control governs its sound.
+   if(_isActiveFrame(fr)){
+    if(fr.dataset.biliMuted!==wantMuted
+       &&Date.now()-(+fr.dataset.biliReloadAt||0)>3000){
+     const slide=fr.closest('.feed-slide');
+     fr.dataset.biliReloadAt=Date.now();fr.dataset.biliMuted=wantMuted;
+     if(slide){const _t=Math.floor((+fr.dataset.biliAccum||0)
+       +(fr.dataset.biliCurAt?(Date.now()-(+fr.dataset.biliCurAt))/1000:0));
+      fr.dataset.biliCurAt=Date.now();fr.dataset.biliStarted='1';fr.dataset.biliWasCur='0';
+      try{fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)+(_t>3?'&t='+_t:'');}catch(e){}}
+     else{try{fr.src=fr.src.replace(/muted=(true|false)/,'muted='+(wantMuted==='0'?'false':'true'))
+       .replace('autoplay=false','autoplay=true');}catch(e){}}}}
+   else if(!fr.closest('.feed-slide')
+       &&(fr.dataset.biliMuted==='0'||_visRatio(fr)===0||document.hidden
+          ||_commentsOpen()||(_dockOpen()&&!fr.closest('#agentDock'))
+          ||(!_detailOpen()&&!!fr.closest('#sheet')))){
+    _hardSilenceFrame(fr);}}
+  else if(kind==='douyin'){
+   // No API: a non-visible / non-owner Douyin can only release the
+   // sound channel by unmounting. A just-mounted one in the preload
+   // margin (partially approaching, no other owner) may stay.
+   if(!_isActiveFrame(fr)&&(_visRatio(fr)===0||document.hidden
+       ||_commentsOpen()||(_dockOpen()&&!fr.closest('#agentDock'))
+       ||(!_detailOpen()&&!!fr.closest('#sheet'))
+       ||!!_activeFrame||!!_activeVideo
+       ||!!_currentFeedFrame()))
+    _hardSilenceFrame(fr);}
  }catch(e){}}
 function embedSound(slide){
  const fr=slide.querySelector('iframe.social-frame');if(fr)_frameSound(fr);}
@@ -2483,19 +2617,22 @@ function _watchPlayer(fr){
  if(!fr||fr.dataset.soundWatched)return;
  const kind=_frameKind(fr);if(!kind)return;
  fr.dataset.soundWatched='1';
- if(fr.closest('.vid-box,.hero-frame,.md-video'))_activeFrame=fr;
- if(kind==='douyin')return; // no API; retained iframe keeps state
+ if(_visObs)_visObs.observe(fr);
+ if(fr.closest('#sheet'))_pickDetailOwner();
+ else if(fr.closest('.md-video')&&_visRatio(fr)>0.2)_activeFrame=fr;
+ if(kind==='douyin'){_frameSound(fr);return;} // no API; owner check only
  const apply=()=>_SOUND_RETRY.forEach(ms=>
   setTimeout(()=>{if(fr.isConnected)_frameSound(fr);},ms));
  fr.addEventListener('load',apply);
  if(fr.contentWindow)apply();}
 function _watchVideo(v){
  if(!v||v.dataset.soundWatched)return;v.dataset.soundWatched='1';
- const apply=()=>{const slide=v.closest('.feed-slide');
-  const cur=slide&&_currentFeedFrame()===null&&
-   slide.closest('.feed-item')&&
-   +slide.closest('.feed-item').dataset.idx===_feedIdx;
-  v.muted=!(_soundEffective()&&(cur||v.controls));v.volume=1;};
+ if(_visObs)_visObs.observe(v);
+ if(v.closest('#sheet'))_pickDetailOwner();
+ const apply=()=>{const on=_soundEffective()&&_isActiveVideo(v);
+  v.muted=!on;v.volume=1;
+  if(!_isActiveVideo(v)&&!v.paused)v.pause();
+  else if(_isActiveVideo(v)&&v.paused&&!v.controls)v.play().catch(()=>{});};
  v.addEventListener('loadedmetadata',apply);
  v.addEventListener('canplay',apply);apply();}
 function _scanPlayers(root){
@@ -2547,7 +2684,12 @@ function _remountCurrentForSound(){
  // callPlayer postMessage in _frameSound; Douyin has no API.
  document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));}
 function _applySound(){
+ _pickDetailOwner();
  document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));
+ document.querySelectorAll('video').forEach(v=>{
+  const on=_soundEffective()&&_isActiveVideo(v);
+  v.muted=!on;v.volume=1;
+  if(!_isActiveVideo(v)&&!v.paused)v.pause();});
  _scanPlayers(document);
  const sb=document.getElementById('soundBtn');
  if(sb){sb.setAttribute('aria-pressed',_soundEffective()?'true':'false');
@@ -2572,6 +2714,10 @@ function _unlockSound(ev){
  addEventListener(ev,_unlockSound,{passive:true,capture:true}));
 addEventListener('blur',()=>{const a=document.activeElement;
  if(a&&a.tagName==='IFRAME')_unlockSound();});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){_applySound();
+  document.querySelectorAll('video').forEach(v=>{try{v.pause();v.muted=true;}catch(e){}});}
+ else{if(typeof feedSyncVideo==='function')feedSyncVideo();_applySound();}});
 _applySound();
 window.feedVideoMeta=function(v){
  // Hide the speaker when the clip provably has no audio track; unknown
@@ -2589,7 +2735,7 @@ function feedSyncVideo(){
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const cur=+it.dataset.photo||0;
   const isCur=+it.dataset.idx===_feedIdx&&viewMode==='feed'
-   &&!document.body.classList.contains('feed-results');
+   &&!_feedCovered()&&!document.hidden;
   const dist=Math.abs(+it.dataset.idx-_feedIdx);
   it.querySelectorAll('.feed-photos>.feed-slide').forEach((slide,j)=>{
    const kind=slide.dataset.kind;
@@ -2634,8 +2780,7 @@ function feedSyncVideo(){
       if(typeof embedSound==='function')embedSound(slide);};
      _play();[400,1200,2500].forEach(ms=>setTimeout(_play,ms));}
     else mountFeedEmbed(slide);
-   }else if(dist<=5&&viewMode==='feed'
-      &&!document.body.classList.contains('feed-results')){
+   }else if(dist<=5&&viewMode==='feed'){
     // v20261227aj (Jack): an already-loaded video must NOT reload
     // when swiped back to -- retain EVERY platform within +-5 items
     // (and horizontal neighbours), pause+mute best-effort (YT/TT
@@ -2643,11 +2788,12 @@ function feedSyncVideo(){
     // Douyin may keep sounding off-screen until it leaves +-5).
     // Neighbours (+-1 item / +-1 slide) preload now so swiping to
     // them autoplays instantly with zero clicks, already loaded.
-    const _near=_gate&&((dist<=1&&j===cur)||(isCur&&Math.abs(j-cur)<=1));
-    // v20261227am: Douyin has no pause API; the only way to stop a
-    // non-current Douyin is unmounting it (returning remounts, tap
-    // in-frame to play). Never preload it off-current.
-    if(kind==='douyin'){if(!mounted&&_near)mountFeedEmbed(slide);return;}
+    const _near=_gate&&!_feedCovered()&&!document.hidden
+     &&((dist<=1&&j===cur)||(isCur&&Math.abs(j-cur)<=1));
+    // v20261227an (Jack): Douyin has no pause/mute API, so a
+    // non-current (invisible) Douyin must unmount to release the
+    // sound channel; returning remounts it. Never preload it.
+    if(kind==='douyin'){if(mounted)unmountFeedEmbed(slide);return;}
     if(!mounted&&_near)mountFeedEmbed(slide);
     if(mounted||_near){
      const _fr=slide.querySelector('iframe.social-frame');
@@ -2677,13 +2823,13 @@ function feedSyncVideo(){
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
   const curSlide=it.querySelectorAll('.feed-photos>.feed-slide')[+it.dataset.photo||0];
-  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!document.body.classList.contains('feed-results')&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&curSlide&&curSlide.dataset.kind==='wiki'){
+  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!_feedCovered()&&!document.hidden&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&curSlide&&curSlide.dataset.kind==='wiki'){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
     // Unmuted autoplay refused: fall back to muted so video still plays.
     if(!v.muted){v.muted=true;v.play().catch(()=>{});}});
-  }else if(!v.paused)v.pause();});}
+  }else{v.muted=true;if(!v.paused)v.pause();}});}
 window.feedGo=function(dir){
  if(!_feedList.length)return;
  const target=Math.max(0,Math.min(_feedList.length-1,_feedIdx+dir));
@@ -2693,7 +2839,8 @@ window.feedGo=function(dir){
  feed.scrollTo({top:target*feedH(),behavior:_reduceMotion()?'auto':'smooth'});};
 let _feedResults=true;
 window.locateInFeed=function(i){_feedSequence=_gridList.map(x=>x.i);_navStack.push({type:'results'});_feedResults=false;_routeActive=true;_pendingFeedSlug=placeSlug(PLACES[i]);document.body.classList.remove('filter-open');renderGrid();updatePageBack();};
-function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');updatePageBack();}
+function hideFeedResults(){const r=document.getElementById('feedResults');if(r)r.hidden=true;document.body.classList.remove('feed-results');updatePageBack();
+ if(typeof feedSyncVideo==='function')feedSyncVideo();if(typeof _applySound==='function')_applySound();}
 function showFeedResults(list){
  const r=document.getElementById('feedResults'),g=document.getElementById('frGrid');if(!r||!g)return;
  r.hidden=false;document.body.classList.add('feed-results');
@@ -2705,7 +2852,8 @@ function showFeedResults(list){
  g.querySelectorAll('.card-slide:first-child img').forEach(img=>io.observe(img));
  bindCardCarousels(g);
  if(!window.AtlasPhotos)ensurePhotos().then(()=>{if(!r.hidden)renderGrid();}).catch(()=>{});
- document.querySelectorAll('#feed .feed-item video').forEach(v=>{try{v.pause();}catch(e){}});updatePageBack();}
+ document.querySelectorAll('#feed .feed-item video').forEach(v=>{try{v.pause();v.muted=true;}catch(e){}});
+ if(typeof feedSyncVideo==='function')feedSyncVideo();if(typeof _applySound==='function')_applySound();updatePageBack();}
 async function renderGrid(){
  const sort=$('#sortSel')?$('#sortSel').value:'cost';
  const {seq,list:raw}=await computeList(sort);
@@ -2743,11 +2891,18 @@ function resetFilters(){activeFacet='all';query='';_feedResults=true;clearFeedSe
 let lastFocus=null;
 async function openPlace(i,opts){if(!booted)return;opts=opts||{};if(!opts.noPush&&$('#overlay').style.display!=='block')_navStack.push(currentPageFrame());lastFocus=document.activeElement;cur=PLACES[i];tab='live';actSpot=null;day={phase:0,money:0,mood:60,health:70,self:20,log:[]};
  $('#overlay').style.display='block';document.body.style.overflow='hidden';
+ if(typeof feedSyncVideo==='function')feedSyncVideo();
+ if(typeof _applySound==='function')_applySound();
  $('#sheet').innerHTML='<div class="sheet-loading" role="status">⏳ '+D.displayName(cur,S.state.lang)+'…</div>';
  try{await ensureDetail();}catch(e){}
  if($('#overlay').style.display!=='block'||cur!==PLACES[i])return;
  renderSheet();syncRoute(true,true);updatePageBack();const c=document.querySelector('#sheet .close');if(c)c.focus();}
-function closeSheet(opts){opts=opts||{};if(_treasureObs)_treasureObs.disconnect();if(!opts.keepStack)_navStack=[];$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);updatePageBack();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function closeSheet(opts){opts=opts||{};if(_treasureObs)_treasureObs.disconnect();if(!opts.keepStack)_navStack=[];
+ if(typeof _teardownDetailMedia==='function')_teardownDetailMedia();
+ $('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);updatePageBack();
+ if(typeof feedSyncVideo==='function')feedSyncVideo();
+ if(typeof _applySound==='function')_applySound();
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();}
 function secHead(icon,title){return '<h3>'+agIcon(icon)+title+'</h3>';}
 function factGrid(rows){return '<div class="fact-grid">'+rows.filter(r=>r[1]).map(r=>'<div class="fact"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div>';}
 function agentHubHtml(p){const i=PLACES.indexOf(p);
@@ -3051,6 +3206,8 @@ function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p
   '<a href="https://github.com/'+GISCUS.repo+'/discussions" target="_blank" rel="noopener">GitHub Discussions</a></p>'+
   '<div id="giscusZone"></div>';
  $('#commentOverlay').style.display='block';updatePageBack();
+ if(typeof feedSyncVideo==='function')feedSyncVideo();
+ if(typeof _applySound==='function')_applySound();
  const sc=document.createElement('script');
  sc.src='https://giscus.app/client.js';sc.async=true;sc.crossOrigin='anonymous';
  const attrs={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,
@@ -3063,7 +3220,9 @@ function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p
  _commentTimer=setTimeout(()=>{const z=$('#giscusZone'),st=$('#giscusStatus');
   if(z&&st&&!z.querySelector('iframe'))st.textContent=dt('commentsSetup')+' ';},9000);}
 function closeComments(){$('#commentOverlay').style.display='none';clearTimeout(_commentTimer);updatePageBack();
- const z=$('#giscusZone');if(z)z.innerHTML='';}
+ const z=$('#giscusZone');if(z)z.innerHTML='';
+ if(typeof feedSyncVideo==='function')feedSyncVideo();
+ if(typeof _applySound==='function')_applySound();}
 $('#commentOverlay').addEventListener('click',e=>{if(e.target.id==='commentOverlay')closeComments();});
 
 // ===== Agent dock: collapsed / expanded / fullscreen =====
@@ -3076,6 +3235,8 @@ function setDock(state){dockState=state;const tg=$('#dockToggle');if(tg)tg.setAt
  $('#dockFull').innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(state==='full'?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg>';
  $('#dockFull').setAttribute('aria-label',state==='full'?t('exitFullscreen'):t('fullscreen'));
  document.body.style.overflow=state==='full'?'hidden':($('#overlay').style.display==='block'?'hidden':'');if(typeof updatePageBack==='function')updatePageBack();
+ if(typeof feedSyncVideo==='function')feedSyncVideo();
+ if(typeof _applySound==='function')_applySound();
  if(state!=='collapsed'){const p=$('#dockPanel');p.scrollTop=p.scrollHeight;}}
 function toggleDock(){setDock(dockState==='collapsed'?'expanded':'collapsed');}
 function toggleFull(){setDock(dockState==='full'?'expanded':'full');}
@@ -3149,7 +3310,7 @@ function mdVideoEmbed(url){
  if(m){let aid='',cid='';
   if(window.AtlasEmbedVideos)for(const k in AtlasEmbedVideos){const b=AtlasEmbedVideos[k]&&AtlasEmbedVideos[k].bilibili;
    if(b&&b.bvid===m[1]){aid=b.aid||'';cid=b.cid||'';break;}}
-  return {src:'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+m[1]+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted='+((typeof _soundEffective==='function'&&_soundEffective())?'false':'true')+'&hasMuteButton=true&fjw=true',vert:false};}
+  return {src:'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+m[1]+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted=true&hasMuteButton=true&fjw=true',vert:false};}
  m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
  if(m)return {src:douyinSrc(m[1]),vert:true};
  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
