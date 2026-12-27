@@ -1311,7 +1311,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227x</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227y</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1359,7 +1359,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227x";
+const _loaded={};const ASSET_V="20261227y";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1662,7 +1662,7 @@ window.playEmbed=function(btn,kind,id,aid,cid){
  // when known (official code carries them), p=1 for first part.
  const src=kind==='yt'
   ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)+'&rel=0&playsinline=1&enablejsapi=1'
-  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0';
+  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);
  box.dataset.embedKind=kind;box.dataset.embedSrc=src;box.dataset.embedPaused='0';
  box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="no-referrer-when-downgrade" scrolling="no" frameborder="no" framespacing="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
   +'<button class="vid-pause-btn" aria-label="Pause video" aria-pressed="false" onclick="toggleEmbedPause(this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>';};
@@ -1717,14 +1717,14 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // (swipe-to-play, zero clicks); poster + one-tap play under data-saver /
 // reduced-motion / user-paused.
 function feedEmbedSrc(kind,id,slide){
- if(kind==='douyin')return 'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1';
+ if(kind==='douyin')return 'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);
  if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0';
  if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)+'&playsinline=1&rel=0&enablejsapi=1';
  // Bilibili: aid+cid are REQUIRED alongside bvid+isOutside; without them
  // the external player shows its generic cannot-play notice (verified
  // 2026-12-27: all 40 videos carry aid/cid fetched from their pages).
  const aid=slide&&slide.dataset.aid,cid=slide&&slide.dataset.cid;
- return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0';}
+ return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);}
 function mountFeedEmbed(slide){
  if(!slide||slide.querySelector('iframe'))return;
  const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
@@ -1786,7 +1786,7 @@ window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlo
  const item=slide.closest('.feed-item');if(item)item.dataset.userPaused='0';
  mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
- ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1'
+ ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)
  :'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0';}
 window.playFeedSocial=function(btn,kind,id,ev){window.playFeedEmbed(btn,ev);};
 function mountHeroSocial(p){Promise.all([ensureSocial(),
@@ -1847,7 +1847,7 @@ function mountSocialEmbeds(p){
 window.loadSocialEmbed=function(btn,kind,id){
  if(typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
- if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
+ if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
  else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
   const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
@@ -2271,20 +2271,89 @@ function _soundEffective(){return _soundPref&&_soundUnlocked;}
 // the switch mutes/unmutes all mounted players together. YouTube and
 // TikTok take postMessage mute/unMute; Douyin/Bilibili expose no sound
 // API, so the current one remounts under the gesture to apply the state.
-function embedSound(slide){
- const fr=slide.querySelector('iframe.social-frame');if(!fr||!fr.contentWindow)return;
- const kind=slide.dataset.kind,on=_soundEffective();
+function _frameKind(fr){
+ const src=(fr&&fr.src)||'';
+ if(/youtube/.test(src))return 'yt';
+ if(/tiktok/.test(src))return 'tiktok';
+ if(/douyin/.test(src))return 'douyin';
+ if(/bilibili/.test(src))return 'bili';
+ return '';}
+function _frameSound(fr,kind){
+ if(!fr||!fr.contentWindow)return;
+ kind=kind||_frameKind(fr);const on=_soundEffective();
  try{
-  if(kind==='yt'){fr.contentWindow.postMessage(JSON.stringify(
-   {event:'command',func:on?'unMute':'mute',args:''}),'*');
-   if(on)fr.contentWindow.postMessage(JSON.stringify(
-   {event:'command',func:'setVolume',args:[100]}),'*');}
-  else if(kind==='tiktok')fr.contentWindow.postMessage(
-   {'x-tiktok-player':true,type:on?'unMute':'mute'},'https://www.tiktok.com');
+  if(kind==='yt'){
+   // Handshake so the player reports onReady/onStateChange back; those
+   // events re-trigger this sync (see message listener below).
+   fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');
+   fr.contentWindow.postMessage(JSON.stringify(
+    {event:'command',func:on?'unMute':'mute',args:''}),'*');
+   if(on){fr.contentWindow.postMessage(JSON.stringify(
+    {event:'command',func:'setVolume',args:[100]}),'*');
+    fr.contentWindow.postMessage(JSON.stringify(
+     {event:'command',func:'playVideo',args:''}),'*');}}
+  else if(kind==='tiktok'){
+   fr.contentWindow.postMessage(
+    {'x-tiktok-player':true,type:on?'unMute':'mute'},'https://www.tiktok.com');
+   if(on)fr.contentWindow.postMessage(
+    {'x-tiktok-player':true,type:'play'},'https://www.tiktok.com');}
   else if(kind==='douyin'){
    fr.contentWindow.postMessage({type:on?'unMute':'mute'},'https://open.douyin.com');
-   fr.contentWindow.postMessage(JSON.stringify({event:on?'unMute':'mute'}),'https://open.douyin.com');}
+   fr.contentWindow.postMessage(JSON.stringify({event:on?'unMute':'mute'}),'https://open.douyin.com');
+   if(on){fr.contentWindow.postMessage({type:'play'},'https://open.douyin.com');
+    fr.contentWindow.postMessage(JSON.stringify({event:'play'}),'https://open.douyin.com');}}
  }catch(e){}}
+function embedSound(slide){
+ const fr=slide.querySelector('iframe.social-frame');if(!fr)return;
+ _frameSound(fr,slide.dataset.kind);}
+// Per-player ready sync (v20261227y): the NEXT video has not loaded yet,
+// so its sound state cannot be preset from the toggle. Instead every
+// newly mounted player is watched: when its iframe finishes loading
+// (and again on player-ready events), the site sound state is applied
+// to THAT player, with retries while the player boots. Cross-origin
+// frames cannot receive a simulated click inside the player; the
+// equivalent is postMessage unMute+play on ready, retried until the
+// player has had ample time to accept it. Douyin/Bilibili expose no
+// sound API: they mount with autoplay under the already-unlocked
+// gesture (audible), and toggling remounts the current one.
+const _SOUND_RETRY=[0,300,800,1600,3000,5000,8000];
+function _watchPlayer(fr){
+ if(!fr||fr.dataset.soundWatched)return;
+ const kind=_frameKind(fr);if(!kind)return;
+ fr.dataset.soundWatched='1';
+ const apply=()=>_SOUND_RETRY.forEach(ms=>
+  setTimeout(()=>{if(fr.isConnected)_frameSound(fr);},ms));
+ fr.addEventListener('load',apply);
+ // Already-loaded frame (cached): load may have fired before watching.
+ if(fr.contentWindow)apply();}
+function _watchVideo(v){
+ if(!v||v.dataset.soundWatched)return;v.dataset.soundWatched='1';
+ const apply=()=>{v.muted=!_soundEffective();v.volume=1;};
+ v.addEventListener('loadedmetadata',apply);
+ v.addEventListener('canplay',apply);apply();}
+function _scanPlayers(root){
+ (root||document).querySelectorAll('iframe').forEach(_watchPlayer);
+ (root||document).querySelectorAll('video').forEach(_watchVideo);}
+// Catch every future mount (feed next video, detail, hero, markdown
+// embeds) without each call site having to remember to sync sound.
+new MutationObserver(muts=>{muts.forEach(m=>m.addedNodes.forEach(n=>{
+ if(n.nodeType!==1)return;
+ if(n.tagName==='IFRAME')_watchPlayer(n);
+ else if(n.tagName==='VIDEO')_watchVideo(n);
+ else if(n.querySelectorAll)_scanPlayers(n);}));})
+ .observe(document.documentElement,{childList:true,subtree:true});
+// Player-ready events: apply sound the moment the player can accept it.
+addEventListener('message',e=>{
+ let d=e.data;
+ if(typeof d==='string'){try{d=JSON.parse(d);}catch(err){return;}}
+ if(!d)return;
+ const isYt=/youtube/.test(e.origin||'')&&
+  (d.event==='onReady'||d.event==='onStateChange'||d.event==='initialDelivery');
+ const isTt=e.origin==='https://www.tiktok.com'&&d['x-tiktok-player']&&
+  (d.type==='onPlayerReady'||d.type==='onStateChange');
+ if(!isYt&&!isTt)return;
+ document.querySelectorAll('iframe').forEach(fr=>{
+  if(fr.contentWindow===e.source)_frameSound(fr);});});
 function _remountCurrentForSound(){
  const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');if(!item)return;
  const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
@@ -2294,26 +2363,16 @@ function _remountCurrentForSound(){
  unmountFeedEmbed(slide);mountFeedEmbed(slide);}
 function _applySound(){
  const on=_soundEffective();
- document.querySelectorAll('#feed .feed-item video,#sheet .hero-frame video').forEach(v=>{v.muted=!on;v.volume=1;});
- document.querySelectorAll('#feed .feed-slide[data-kind]').forEach(s=>embedSound(s));
- // Detail/hero YouTube + TikTok iframes follow the same switch.
- document.querySelectorAll('#sheet .vid-box iframe,#sheet .hero-frame iframe').forEach(fr=>{
-  if(!fr.contentWindow)return;const src=fr.src||'';
-  try{
-   if(/youtube/.test(src)){fr.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'unMute':'mute',args:''}),'*');
-    if(on)fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}),'*');}
-   else if(/tiktok/.test(src))fr.contentWindow.postMessage({'x-tiktok-player':true,type:on?'unMute':'mute'},'https://www.tiktok.com');
-   else if(/douyin/.test(src)){fr.contentWindow.postMessage({type:on?'unMute':'mute'},'https://open.douyin.com');
-    fr.contentWindow.postMessage(JSON.stringify({event:on?'unMute':'mute'}),'https://open.douyin.com');}
-  }catch(e){}});
- // Icon reflects ACTUAL audible state, not just preference: before the
- // first gesture browsers force mute, so show muted + pending ring.
+ document.querySelectorAll('video').forEach(v=>{v.muted=!on;v.volume=1;});
+ document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));
+ _scanPlayers(document);
  const sb=document.getElementById('soundBtn');
  if(sb){sb.setAttribute('aria-pressed',on?'true':'false');
   sb.dataset.pending=(_soundPref&&!_soundUnlocked)?'1':'0';}
- // Players may not be ready for the first postMessage; retry twice.
- [600,1600].forEach(ms=>setTimeout(()=>{
-  document.querySelectorAll('#feed .feed-slide[data-kind]').forEach(s2=>embedSound(s2));},ms));}
+ // Mounted-but-still-booting players may miss the first command; the
+ // per-player watcher retries on load, and this covers the rest.
+ [600,1600,3000].forEach(ms=>setTimeout(()=>{
+  document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));},ms));}
 window.toggleFeedSound=function(ev){
  if(ev){ev.stopPropagation();ev.preventDefault();}
  // Tap that merely unlocked remembered sound should not toggle it off.
@@ -2356,7 +2415,7 @@ function feedSyncVideo(){
    if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
       &&it.dataset.userPaused!=='1'&&!_mediaHold){
     // Swipe-to-play; returning to a retained player resumes in place.
-    if(mounted){embedControl(slide,'play');if(kind==='douyin')fitDouyin(slide);}
+    if(mounted){embedControl(slide,'play');if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}if(kind==='douyin')fitDouyin(slide);}
     else mountFeedEmbed(slide);
    }else if(mounted&&dist<=5&&viewMode==='feed'
       &&!document.body.classList.contains('feed-results')
