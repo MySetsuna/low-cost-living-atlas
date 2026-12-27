@@ -1237,7 +1237,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227n</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227o</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1285,7 +1285,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227n";
+const _loaded={};const ASSET_V="20261227o";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1575,17 +1575,21 @@ function embedHtml(p){
    +' · <a href="https://www.youtube.com/watch?v='+e.youtube.id+'" target="_blank" rel="noopener">youtube.com</a></div></div>';}
  if(e.bilibili&&e.bilibili.bvid){
   h+='<div class="vid-embed"><div class="vid-box">'+(cover?'<img loading="lazy" src="'+cover+'" alt="'+_escA(e.bilibili.title||p.nameEn)+'">':'')
-   +'<button class="vid-play" aria-label="Play Bilibili video" onclick="playEmbed(this,\'bili\',\''+e.bilibili.bvid+'\')">&#9654;</button></div>'
+   +'<button class="vid-play" aria-label="Play Bilibili video" onclick="playEmbed(this,\'bili\',\''+e.bilibili.bvid+'\','+(e.bilibili.aid||0)+','+(e.bilibili.cid||0)+')">&#9654;</button></div>'
    +'<div class="vid-cap">Bilibili · '+(e.bilibili.title||'')+(e.bilibili.up?' · '+e.bilibili.up:'')
    +' · <a href="https://www.bilibili.com/video/'+e.bilibili.bvid+'" target="_blank" rel="noopener">bilibili.com</a></div></div>';}
  return h;}
-window.playEmbed=function(btn,kind,id){
+window.playEmbed=function(btn,kind,id,aid,cid){
  const box=btn.parentElement;if(!box)return;
+ // Bilibili official share-embed form requires isOutside=true (external-site
+ // player); without it the player treats the frame as internal and shows
+ // the generic cannot-play notice on foreign referers. aid/cid included
+ // when known (official code carries them), p=1 for first part.
  const src=kind==='yt'
   ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1'
-  :'https://player.bilibili.com/player.html?bvid='+id+'&autoplay=1&muted=0&danmaku=0&high_quality=1';
+  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0';
  box.dataset.embedKind=kind;box.dataset.embedSrc=src;box.dataset.embedPaused='0';
- box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+ box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="no-referrer-when-downgrade" scrolling="no" frameborder="no" framespacing="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
   +'<button class="vid-pause-btn" aria-label="Pause video" aria-pressed="false" onclick="toggleEmbedPause(this)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>';};
 // Detail embed pause: YouTube via IFrame API postMessage (true pause/resume);
 // Bilibili player exposes no pause API, so pause unloads it (stops sound)
