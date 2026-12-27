@@ -680,6 +680,18 @@ body.view-feed::before{display:none!important;filter:none!important}
 .vid-box.vert{aspect-ratio:9/16;max-height:72vh;margin:0 auto}
 .vid-box.vert iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid-embed.vert .vid-cap{text-align:center}
+/* v20261227r fresh social video first in feed + detail board; old media yields */
+.feed-social{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#111}
+.feed-social iframe{width:min(480px,100%);height:100%;border:0}
+.feed-social-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;cursor:pointer;z-index:3}
+.hero-social-play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:24px;cursor:pointer;z-index:4}
+.hero-social-badge{position:absolute;top:12px;inset-inline-start:12px;z-index:4;background:rgba(10,14,8,.55);color:#fff;border-radius:999px;padding:4px 10px;font-size:12px}
+.hero.playing{aspect-ratio:auto;height:min(72vh,640px);background:#111}
+.hero-frame{position:absolute;inset:0;display:flex;justify-content:center}
+.hero-frame iframe{width:min(420px,100%);height:100%;border:0}
+.gal-social{position:relative;cursor:pointer;border:0;padding:0;background:#111;width:100%}
+.gal-social img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
+.gal-social span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .folded-old .gallery{max-height:180px;overflow:hidden;mask-image:linear-gradient(#000 60%,transparent);cursor:pointer}
 .vid-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:14px;overflow:hidden}
 .vid-box img{width:100%;height:100%;object-fit:cover;opacity:.85}
@@ -1254,7 +1266,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227q</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227r</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1302,7 +1314,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227q";
+const _loaded={};const ASSET_V="20261227r";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1644,9 +1656,41 @@ function socialHtml(p){
  // existing video area with the same template as YouTube/Bilibili (newest
  // first, before them). Search entries live only in the Agent live tools.
  return '<div class="social-embeds" data-place="'+_escA(p.nameEn||p.name)+'"></div>';}
+let _socialP=null;
+function ensureSocial(){if(window.AtlasSocialEmbeds)return Promise.resolve();
+ if(!_socialP)_socialP=loadData('socialembeds','social-embeds.js','AtlasSocialEmbeds').catch(()=>{});
+ return _socialP;}
+function socialBest(p){const e=window.AtlasSocialEmbeds&&(AtlasSocialEmbeds[p.nameEn]||AtlasSocialEmbeds[p.name]);
+ if(!e)return null;const items=[];
+ (e.douyin||[]).forEach(x=>items.push({kind:'douyin',date:x.date||'',title:x.title||'',url:x.url,id:(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
+ (e.tiktok||[]).forEach(x=>items.push({kind:'tiktok',date:x.date||'',title:x.title||'',url:x.url,id:x.id||(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
+ const ok=items.filter(x=>x.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ return ok[0]||null;}
+function socialFrameSrc(kind,id){return kind==='douyin'
+ ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1'
+ :'https://www.tiktok.com/embed/v2/'+encodeURIComponent(id);}
+window.playFeedSocial=function(btn,kind,id,ev){if(ev)ev.stopPropagation();
+ const slide=btn.closest('.feed-slide');if(!slide)return;
+ slide.innerHTML='<div class="feed-social"><iframe class="social-frame" src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>';};
+function mountHeroSocial(p){ensureSocial().then(()=>{const best=socialBest(p);if(!best)return;
+ const hero=document.querySelector('#sheet .hero');if(!hero||hero.dataset.social)return;hero.dataset.social='1';
+ const label=(best.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(best.date?' \u00b7 '+best.date:'');
+ hero.insertAdjacentHTML('beforeend','<span class="hero-social-badge">'+label+'</span>'
+  +'<button class="hero-social-play" aria-label="Play '+label+'" onclick="playHeroSocial(\''+best.kind+'\',\''+best.id+'\')">&#9654;</button>');
+ const gal=document.querySelector('#sec-media .gallery');
+ if(gal&&!gal.dataset.social){gal.dataset.social='1';const cover=thumbAt(p.cover||'',500);
+  gal.insertAdjacentHTML('afterbegin','<figure><button class="gal-social" onclick="playHeroSocial(\''+best.kind+'\',\''+best.id+'\')" aria-label="Play '+label+'">'
+   +(cover?'<img loading="lazy" src="'+cover+'" alt="">':'')+'<span>&#9654;</span></button>'
+   +'<figcaption>'+label+(best.title?' \u00b7 '+_escA(best.title):'')+'</figcaption></figure>');}
+}).catch(()=>{});}
+window.playHeroSocial=function(kind,id){const hero=document.querySelector('#sheet .hero');if(!hero)return;
+ hero.classList.add('playing');
+ hero.querySelectorAll('.hero-social-play,.hero-social-badge').forEach(el=>el.remove());
+ hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>');
+ hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 function mountSocialEmbeds(p){
  const host=document.querySelector('.social-embeds');if(!host)return;
- loadData('socialembeds','social-embeds.js','AtlasSocialEmbeds').then(()=>{
+ ensureSocial().then(()=>{
   const e=(window.AtlasSocialEmbeds||{})[p.nameEn]||(window.AtlasSocialEmbeds||{})[p.name];
   if(!e||!host.isConnected)return;
   // Newest-dated social videos first; old media yields when fresh info is enough.
@@ -1897,14 +1941,16 @@ function feedItemHtml({p,i},idx,active){
  const name=D.displayName(p,S.state.lang);
  const ph=carouselPhotos(p);
  const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
- const vid=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
+ const soc=socialBest(p);
+ const socSlide=soc?'<div class="feed-slide" data-soc-kind="'+soc.kind+'" data-soc-id="'+soc.id+'"><img alt="'+name+'" decoding="async" loading="'+(active?'eager':'lazy')+'" '+(active?'fetchpriority="high" src="':'data-src="')+thumbAt(urls[0]||p.cover||'',feedImgW())+'" onload="this.classList.add(\'ld\')"><button class="feed-social-play" aria-label="Play video" onclick="playFeedSocial(this,\''+soc.kind+'\',\''+soc.id+'\',event)">&#9654;</button><span class="feed-vid-badge">'+(soc.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(soc.date?' \u00b7 '+soc.date:'')+'</span></div>':'';
+ const vid=!soc&&window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
  const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(vid.poster||urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video>'+phTag(p,vid,'ph-feed feed-vid-badge')+'</div>':'';
- const slides=vidSlide+(ph.length?ph.map((x,j)=>{
-   const eager=active&&j===0&&!vidSlide;
+ const slides=socSlide+vidSlide+(ph.length?ph.map((x,j)=>{
+   const eager=active&&j===0&&!vidSlide&&!socSlide;
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(x.url,feedImgW())+'" onload="this.classList.add(\'ld\')">'+phTag(p,x,'ph-feed')+'</div>';
   }).join('')
   :'<div class="feed-slide"><img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'"></div>');
- const nav=(urls.length+(vidSlide?1:0))>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+(vidSlide?1:0)},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ const nav=(urls.length+((vidSlide||socSlide)?1:0))>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+((vidSlide||socSlide)?1:0)},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
  return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div><div class="feed-pause-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
@@ -2033,13 +2079,15 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
  if(!window.AtlasPhotos&&!_feedPhotosP){
   _feedPhotosP=ensurePhotos().then(()=>{if(viewMode==='feed'){_feedForceRefresh();}}).catch(()=>{});}
  if(!window.AtlasVideos&&!_feedVideosP){
-  _feedVideosP=loadData('videos','videos.js','AtlasVideos').then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}}
-let _feedVideosP=null;
+  _feedVideosP=loadData('videos','videos.js','AtlasVideos').then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}
+ if(!window.AtlasSocialEmbeds&&!_feedSocialP){
+  _feedSocialP=ensureSocial().then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}}
+let _feedVideosP=null,_feedSocialP=null;
 function _feedForceRefresh(){const f=$('#feed');if(!f)return;
  f.querySelectorAll('.feed-item').forEach(it=>{if(+it.dataset.idx!==_feedIdx){feedReleaseItem(it);it.remove();}});
  renderFeed();}
 function feedReleaseItem(it){
- it.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(e){}});
+ it.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(e){}});it.querySelectorAll('iframe').forEach(fr=>fr.remove());
  it.querySelectorAll('img').forEach(img=>{if(img.src&&!/^data:/.test(img.src)){img.dataset.src=img.src;img.removeAttribute('src');}});}
 // v20261226o: feed video sound. Autoplay must start muted (browser policy);
 // user taps the speaker to unmute, preference is remembered and later
@@ -2076,6 +2124,11 @@ window.feedVideoMeta=function(v){
   if(badge&&!badge.querySelector('.muted-ic'))badge.insertAdjacentHTML('beforeend',' · <svg class="ic muted-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>');}};
 function feedSyncVideo(){
  const feed=$('#feed');if(!feed)return;
+ feed.querySelectorAll('.feed-item').forEach(it=>{
+  const fr=it.querySelector('iframe.social-frame');if(!fr)return;
+  if(+it.dataset.idx!==_feedIdx||+(it.dataset.photo||0)!==0||viewMode!=='feed'){
+   const slide=fr.closest('.feed-slide');
+   if(slide)slide.innerHTML='<button class="feed-social-play" aria-label="Play video" onclick="playFeedSocial(this,\''+slide.dataset.socKind+'\',\''+slide.dataset.socId+'\',event)">&#9654;</button>';}});
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
   if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!document.body.classList.contains('feed-results')&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&+(it.dataset.photo||0)===0){
@@ -2189,7 +2242,7 @@ function renderSheet(){const p=cur;const i=PLACES.indexOf(p);const g=p.guide||{}
    '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+i+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.4 9.1v5.8l4.9-2.9z" fill="currentColor" stroke="none"/></svg><span>'+dt('videoFeed')+'</span></button>'+commentBtn(i)+shareBtn(i)+'</div>'+
   '<div class="body">'+facts+agentHubHtml(p)+map+deep+guide+treasure+media+refs+'</div>';
  document.querySelectorAll('#sheet img').forEach(img=>loadCover(img));
- observeTreasureMap();mountSocialEmbeds(p);}
+ observeTreasureMap();mountSocialEmbeds(p);mountHeroSocial(p);}
 function switchTab(k){const m={live:'sec-map',agents:'sec-facts',deep:'sec-deep',intel:'sec-facts',goals:'sec-checklist',guide:'sec-guide'};const el=document.getElementById(m[k]||'sec-facts');if(el)el.scrollIntoView({behavior:'smooth'});}
 
 let treasureMap=null,treasureMarkers=[],treasureData=null,treasureFilter='all';
