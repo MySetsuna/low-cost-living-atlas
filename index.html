@@ -1326,7 +1326,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ai</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227aj</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1374,7 +1374,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227ai";
+const _loaded={};const ASSET_V="20261227aj";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1668,8 +1668,8 @@ function embedHtml(p){
    +'<div class="vid-cap">Bilibili · '+(e.bilibili.title||'')+(e.bilibili.up?' · '+e.bilibili.up:'')
    +' · <a href="https://www.bilibili.com/video/'+e.bilibili.bvid+'" target="_blank" rel="noopener">bilibili.com</a></div></div>';}
  return h;}
-window.playEmbed=function(btn,kind,id,aid,cid){
- if(typeof _unlockSound==='function')_unlockSound();
+window.playEmbed=function(btn,kind,id,aid,cid,auto){
+ if(!auto&&typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
  // Bilibili official share-embed form requires isOutside=true (external-site
  // player); without it the player treats the frame as internal and shows
@@ -1716,7 +1716,8 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // reduced-motion / user-paused.
 // Douyin special (v20261227ae): open player reads only
 // vid/mode/width/height/source_from; autoplay/muted ignored, never
-// autoplays, no mute/pause API. Official form autoplay=0 +
+// autoplays reliably, no mute/pause API. v20261227aj: autoplay=1
+// requested anyway (official param; some builds honour it).
 // referrerpolicy=unsafe-url. v20261227ah: width/height MUST be vw/vh,
 // not % -- player sets container height calc(height - 48px); a % height
 // resolves against its auto-height #root and collapses to a black
@@ -1725,7 +1726,7 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // so the feed touch layer leaves the centre truly tappable. All other
 // platforms keep the v20261227z logic untouched.
 function douyinSrc(id){return 'https://open.douyin.com/player/video?vid='
- +encodeURIComponent(id)+'&autoplay=0&mode=mobile&width=100vw&height=100vh';}
+ +encodeURIComponent(id)+'&autoplay=1&mode=mobile&width=100vw&height=100vh';}
 // TikTok special (v20261227ag): autoplay=1+force_muted=0 attempts AUDIBLE
 // autoplay; browsers block it (AUTOPLAY_ERROR 3002), the player sits
 // paused, and tapping its own play button jumps to the TikTok app.
@@ -1797,8 +1798,12 @@ function embedControl(slide,action){
   else if(kind==='yt')fr.contentWindow.postMessage(JSON.stringify(
    {event:'command',func:action==='play'?'playVideo':'pauseVideo',args:[]}),
    'https://www.youtube-nocookie.com');
-  // Douyin/Bilibili: no documented control API; caller unmounts them
-  // when they stop being current instead of sending invented messages.
+  else if(kind==='bili')fr.contentWindow.postMessage(
+   {cmd:'callPlayer',args:[action],id:Date.now()},
+   'https://player.bilibili.com');
+  // Douyin: no documented control API at all; the retained iframe
+  // itself preserves the loaded state (v20261227aj: never unmount
+  // within +-5, so returning never reloads).
  }catch(e){}}
 addEventListener('message',e=>{
  if(e.origin!=='https://www.tiktok.com'||!e.data||!e.data['x-tiktok-player'])return;
@@ -1941,8 +1946,8 @@ function mountSocialEmbeds(p){
   // Fresh social video present -> fold old photo gallery by default.
   if(items.length){const g=document.getElementById('sec-media');if(g&&!g.dataset.freshFold){g.dataset.freshFold='1';g.classList.add('folded-old');g.onclick=()=>g.classList.remove('folded-old');}}
  }).catch(()=>{});}
-window.loadSocialEmbed=function(btn,kind,id){
- if(typeof _unlockSound==='function')_unlockSound();
+window.loadSocialEmbed=function(btn,kind,id,auto){
+ if(!auto&&typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
  if(kind==='douyin'){box.innerHTML='<iframe src="'+douyinSrc(id)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="unsafe-url"></iframe>';}
  else if(kind==='tiktok'){box.innerHTML='<iframe src="'+tiktokSrc(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
@@ -1951,6 +1956,22 @@ window.loadSocialEmbed=function(btn,kind,id){
  else if(kind==='telegram'){box.innerHTML='';const sc=document.createElement('script');
   sc.src='https://telegram.org/js/telegram-widget.js?22';sc.async=true;
   sc.setAttribute('data-telegram-post',id);sc.setAttribute('data-width','100%');box.appendChild(sc);}};
+// v20261227aj: detail platform videos autoplay when scrolled into
+// view (zero clicks); once loaded they stay loaded (no unload).
+const _vidAutoObs=('IntersectionObserver' in window)?new IntersectionObserver(es=>{
+ es.forEach(en=>{if(!en.isIntersecting)return;_vidAutoObs.unobserve(en.target);
+  if(_saveData()||_reduceMotion())return;
+  const oc=en.target.getAttribute('onclick')||'';
+  let m=oc.match(/playEmbed\(this,'(yt|bili)','([^']+)'(?:,(\d+),(\d+))?\)/);
+  if(m){playEmbed(en.target,m[1],m[2],+(m[3]||0),+(m[4]||0),true);return;}
+  m=oc.match(/loadSocialEmbed\(this,'(douyin|tiktok)','([^']+)'\)/);
+  if(m)loadSocialEmbed(en.target,m[1],m[2],true);});
+},{rootMargin:'120px'}):null;
+new MutationObserver(muts=>{if(!_vidAutoObs)return;
+ muts.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;
+  if(n.classList&&n.classList.contains('vid-play'))_vidAutoObs.observe(n);
+  else if(n.querySelectorAll)n.querySelectorAll('.vid-play').forEach(b=>_vidAutoObs.observe(b));}));})
+ .observe(document.documentElement,{childList:true,subtree:true});
 function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
  return '<div class="gallery" aria-label="'+at('photos')+'">'+ph.map(x=>'<figure><span class="ph-wrap"><a href="'+(x.page||x.url)+'" target="_blank" rel="noopener"><img loading="lazy" decoding="async" fetchpriority="low" onload="this.classList.add(\'ld\')" src="'+thumbAt(x.url,500)+'" alt="'+(x.title||D.displayName(p,S.state.lang)).replace(/"/g,'')+'"></a>'+phTag(p,x,'ph-gal')+'</span><figcaption>'+((_isZh()||!/[㐀-鿿]/.test(x.title||''))?(x.title||''):D.displayName(p,S.state.lang))+(x.license?' · '+x.license:'')+(x.artist?' · '+x.artist:'')+'<br>'+at('photoCredit')+'</figcaption></figure>').join('')+'</div>';}
 const _SRC_REPL=[[/（英文旅行指南）/g,'(travel guide)'],[/（英文）/g,'(English)'],[/（中文）/g,'(Chinese)'],[/类别：/g,'category: '],[/地图/g,'map'],[/搜索入口/g,'search entry'],[/官方/g,'official'],[/新闻/g,'news'],[/本地社媒/g,'local social'],[/视频/g,'video'],[/攻略/g,'guides'],[/验证页面存在/g,'page verified'],[/验证类别存在/g,'category verified'],[/抓取时约/g,'approx. '],[/个文件/g,' files'],[/自由许可照片来源，逐张看许可/g,'free-license photos; check each license'],[/概况、历史、行政与参考链接入口/g,'overview, history, admin & references'],[/交通\/住宿\/景点\/安全等旅行信息（更新时间不一，需交叉核对）/g,'transport/stay/sights/safety (dates vary; cross-check)'],[/；/g,'; '],[/，/g,', '],[/：/g,': '],[/（/g,' ('],[/）/g,')']];
@@ -2321,7 +2342,7 @@ function _feedForceRefresh(){const f=$('#feed');if(!f)return;
  // Rebuild neighbours always; rebuild current only if media data arrived
  // after it was built (cover priority) and user is still on slide 0.
  f.querySelectorAll('.feed-item').forEach(it=>{
-  if(it.querySelector('iframe.social-frame')){it.dataset.mediaSig=feedMediaSig();return;}
+  if(it.querySelector('iframe.social-frame')||it.querySelector('video[src]')){it.dataset.mediaSig=feedMediaSig();return;}
   const cur=+it.dataset.idx===_feedIdx;
   if(!cur||(+it.dataset.mediaSig!==feedMediaSig()&&+(it.dataset.photo||0)===0)){
    feedReleaseItem(it);it.remove();}});
@@ -2423,7 +2444,13 @@ function _frameSound(fr){
      [600,1500].forEach(ms=>setTimeout(()=>{if(fr.isConnected
       &&_soundEffective()&&_isActiveFrame(fr)
       &&fr.dataset.ttPlaying==='1')_ttCmd(fr,'unMute');},ms));}}
-  // douyin/bili: state is baked into the mount URL; nothing to send.
+  else if(kind==='bili'){
+   // v20261227aj: volume via callPlayer postMessage; sound toggle
+   // must NEVER remount/reload a loaded player.
+   fr.contentWindow.postMessage({cmd:'callPlayer',
+    args:['setVolume',on?1:0],id:Date.now()},
+    'https://player.bilibili.com');}
+  // douyin: no API; in-frame control governs its sound.
  }catch(e){}}
 function embedSound(slide){
  const fr=slide.querySelector('iframe.social-frame');if(fr)_frameSound(fr);}
@@ -2436,7 +2463,7 @@ function _watchPlayer(fr){
  const kind=_frameKind(fr);if(!kind)return;
  fr.dataset.soundWatched='1';
  if(fr.closest('.vid-box,.hero-frame,.md-video'))_activeFrame=fr;
- if(kind==='douyin'||kind==='bili')return; // URL-baked state
+ if(kind==='douyin')return; // no API; retained iframe keeps state
  const apply=()=>_SOUND_RETRY.forEach(ms=>
   setTimeout(()=>{if(fr.isConnected)_frameSound(fr);},ms));
  fr.addEventListener('load',apply);
@@ -2494,17 +2521,10 @@ addEventListener('message',e=>{
 // Douyin/Bilibili bake mute into the URL: toggling remounts the
 // current feed one inside the gesture; detail ones reload in place.
 function _remountCurrentForSound(){
- const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');
- if(item){const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
-  if(slide&&slide.dataset.kind==='bili'
-     &&slide.querySelector('iframe')){
-   unmountFeedEmbed(slide);mountFeedEmbed(slide);return;}}
- document.querySelectorAll('iframe').forEach(fr=>{
-  const kind=_frameKind(fr);
-  if(kind==='bili'&&fr===_activeFrame&&fr.src){
-   const u=new URL(fr.src);
-   u.searchParams.set('muted',_soundEffective()?'0':'1');
-   fr.src=u.toString();}});}
+ // v20261227aj: name kept for callers, but a loaded player is NEVER
+ // remounted/reloaded for a sound change. Bilibili volume goes via
+ // callPlayer postMessage in _frameSound; Douyin has no API.
+ document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));}
 function _applySound(){
  document.querySelectorAll('iframe').forEach(fr=>_frameSound(fr));
  _scanPlayers(document);
@@ -2552,8 +2572,9 @@ function feedSyncVideo(){
    const kind=slide.dataset.kind;
    if(!kind||kind==='wiki')return;
    const mounted=!!slide.querySelector('iframe.social-frame');
-   if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
-      &&it.dataset.userPaused!=='1'&&!_mediaHold){
+   const _gate=!_saveData()&&!_reduceMotion()&&!_mediaHold;
+   if(isCur&&j===cur&&_gate
+      &&it.dataset.userPaused!=='1'){
     // Swipe-to-play; returning to a retained player resumes in place.
     if(mounted){const _fr=slide.querySelector('iframe.social-frame');
      if(kind==='tiktok'&&_fr&&Date.now()-(+_fr.dataset.ttResetAt||0)>5000){
@@ -2562,15 +2583,22 @@ function feedSyncVideo(){
      if(!_fr||_fr.dataset.platPaused!=='1')embedControl(slide,'play');
      if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}}
     else mountFeedEmbed(slide);
-   }else if(mounted&&dist<=5&&viewMode==='feed'
-      &&!document.body.classList.contains('feed-results')
-      &&(kind==='yt'||kind==='tiktok')){
-    // Within +-5: YouTube/TikTok pause+mute, state retained.
-    // Douyin/Bilibili have no pause/mute API, so they unmount when
-    // not current; retaining them would leak audio off-screen.
-    {const _fr=slide.querySelector('iframe.social-frame');
-     if(_fr){_fr.dataset.sitePaused='1';_fr.dataset.platPaused='0';}}
-    embedControl(slide,'pause');embedSound(slide);
+   }else if(dist<=5&&viewMode==='feed'
+      &&!document.body.classList.contains('feed-results')){
+    // v20261227aj (Jack): an already-loaded video must NOT reload
+    // when swiped back to -- retain EVERY platform within +-5 items
+    // (and horizontal neighbours), pause+mute best-effort (YT/TT
+    // API, Bilibili callPlayer; Douyin has no API so a started
+    // Douyin may keep sounding off-screen until it leaves +-5).
+    // Neighbours (+-1 item / +-1 slide) preload now so swiping to
+    // them autoplays instantly with zero clicks, already loaded.
+    const _near=_gate&&((dist<=1&&j===cur)||(isCur&&Math.abs(j-cur)<=1));
+    if(!mounted&&_near)mountFeedEmbed(slide);
+    if(mounted||_near){
+     const _fr=slide.querySelector('iframe.social-frame');
+     if(_fr){_fr.dataset.sitePaused='1';
+      if(kind==='yt'||kind==='tiktok')_fr.dataset.platPaused='0';}
+     embedControl(slide,'pause');embedSound(slide);}
    }else if(mounted)unmountFeedEmbed(slide);});});
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
