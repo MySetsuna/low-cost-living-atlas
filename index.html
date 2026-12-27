@@ -679,7 +679,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 .social-card b{display:block;margin-bottom:4px}.social-card .note{color:var(--muted);font-size:12px;display:block;margin-bottom:8px}
 .social-card a{display:inline-block;margin:2px 6px 2px 0;color:var(--brand);font-weight:700;font-size:13px}
 .social-embed{margin:10px 0}.social-embed iframe{width:100%;min-height:420px;border:0;border-radius:14px;background:#111}
-.social-load{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;cursor:pointer}
+.folded-old .gallery{max-height:180px;overflow:hidden;mask-image:linear-gradient(#000 60%,transparent);cursor:pointer}.social-load{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-weight:700;cursor:pointer}
 .vid-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:14px;overflow:hidden}
 .vid-box img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -787,7 +787,7 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 .msg.user{align-self:flex-end;background:color-mix(in oklch,var(--brand) 15%,var(--surface));color:var(--ink);border-radius:18px 18px 5px 18px;padding:9px 15px;max-width:84%}
 [dir=rtl] .msg.user{align-self:flex-start}
 .thinking{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
-/* v20261227m atlas thinking: compass needle + sprout + dashed treasure route */
+/* v20261227n atlas thinking: compass needle + sprout + dashed treasure route */
 .atlas-spin{flex:0 0 auto;width:30px;height:30px;overflow:visible}
 .atlas-spin .as-route{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:2.5 5.5;stroke-linecap:round;opacity:.85;transform-origin:24px 24px;animation:asRoute 3.6s linear infinite}
 .atlas-spin .as-ring{fill:none;stroke:color-mix(in srgb,var(--brand) 26%,transparent);stroke-width:1.6}
@@ -1101,7 +1101,7 @@ body.feed-settings-open header{z-index:2900}
 .route-pin.open{background:var(--accent,#b06a1b);transform:scale(1.14)}
 @media(prefers-reduced-motion:reduce){.route-pin{transform:none}}
 
-/* v20261227m sim card layout: choice text wraps, top safe clearance, placeholder contrast */
+/* v20261227n sim card layout: choice text wraps, top safe clearance, placeholder contrast */
 .gal-choices button{flex-wrap:wrap;row-gap:4px}
 .gal-choices button>span{flex:1 1 55%;min-width:min(180px,100%);line-height:1.45;overflow-wrap:anywhere;word-break:normal}
 .gal-choices small{flex:1 1 100%;order:3;white-space:normal;line-height:1.45;overflow-wrap:anywhere}
@@ -1237,7 +1237,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227m</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227n</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1285,7 +1285,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227m';
+const _loaded={};const ASSET_V="20261227n";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1331,8 +1331,8 @@ function ensureAgent(){ensureLocales(true);if(window.AtlasAgent)return Promise.r
   .then(()=>{if(window.AtlasAgent)AtlasAgent.setLang(S.state.lang);});
  return _agentP;}
 function ensureDetail(){return Promise.all([ensureFull(),ensurePhotos(),ensureSources(),ensureAgent(),ensureLocales(true),loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').catch(()=>{})]);}
-async function ensureLang(lang){await loadAll(['i18n/'+lang+'.js','agent-i18n/'+lang+'.js','data-i18n/'+lang+'.js']);}
-const dt=k=>D?D.t(k,S.state.lang):k;
+async function ensureLang(lang){const langs=[...new Set([lang,'en','zh-CN'])];await loadAll(langs.flatMap(l=>['i18n/'+l+'.js','agent-i18n/'+l+'.js','data-i18n/'+l+'.js']));} // en+zh packs always loaded: t() fallback chain target->en->zh, never a bare key
+const dt=k=>D?D.t(k,S.state.lang):'';
 // Locale resolution chain for place data: target lang -> en -> zh source.
 // en data: locales/en-light.js (cards/feed) + locales/en-full.js (detail/agent).
 // Other languages fall back to en data.
@@ -1354,14 +1354,14 @@ function applyPlaceLocales(){
    else if(e&&e[f]!==undefined)p[f]=e[f];
    else if(p._zh[f]!==undefined)p[f]=p._zh[f];});});}
 const _isZh=()=>!S||S.state.lang==='zh-CN';
-const t=(k,v)=>{let x=window.AtlasI18n&&S?AtlasI18n.t(k,S.state.lang):k;if(v)for(const a in v)x=x.replace('{'+a+'}',v[a]);return x;};
+const t=(k,v)=>{let x=window.AtlasI18n&&S?AtlasI18n.t(k,S.state.lang):'';if(v&&typeof x==='string')for(const a in v)x=x.split('{'+a+'}').join(v[a]);return x;};
 const fmt=cny=>S.fmt(cny);
 function fmtDate(d){if(!d)return '';const t0=Date.parse(d);if(isNaN(t0))return d;
  try{return new Intl.DateTimeFormat(S.state.lang,{year:'numeric',month:'short',day:'numeric'}).format(t0);}catch(e){return d;}}
 const savings=()=>S.state.savingsCNY;
 const freeMonths=p=>Math.floor(savings()/(p.costMid||3000));
 const fmtFree=m=>m>=24?(m/12).toFixed(1)+' '+t('years','年'):m+' '+t('months','个月');
-const at=(k,v)=>window.AtlasAgentI18n&&S?AtlasAgentI18n.t(k,S.state.lang,v):k;
+const at=(k,v)=>window.AtlasAgentI18n&&S?AtlasAgentI18n.t(k,S.state.lang,v):'';
 // Wikimedia sizing: thumb URLs resize by px segment; upload.wikimedia originals
 // (63 in photos.js, some multi-MB) are rewritten to /thumb/ form. This was the
 // main slow-image cause: originals bypassed the old 640px rewrite entirely.
@@ -1627,15 +1627,23 @@ function mountSocialEmbeds(p){
  const host=document.querySelector('.social-embeds');if(!host)return;
  loadData('socialembeds','social-embeds.js','AtlasSocialEmbeds').then(()=>{
   const e=(window.AtlasSocialEmbeds||{})[p.nameEn]||(window.AtlasSocialEmbeds||{})[p.name];
-  if(!e||!host.isConnected)return;let h='';
-  (e.douyin||[]).forEach(x=>{h+='<div class="social-embed"><a class="social-load" style="display:block;text-align:center;text-decoration:none;color:inherit" href="'+_escA(x.url)+'" target="_blank" rel="noopener">▶ 抖音 · '+_escA(x.title||'')+' ↗</a></div>';});
-  (e.tiktok||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'tiktok\',\''+_escA(x.id)+'\')">▶ TikTok · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
-  (e.x||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'x\',\''+_escA(x.url)+'\')">▶ X · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
-  (e.telegram||[]).forEach(x=>{h+='<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\'telegram\',\''+_escA(x.post)+'\')">▶ Telegram · '+_escA(x.title||at('socialLoad'))+'</button></div>';});
-  host.innerHTML=h;}).catch(()=>{});}
+  if(!e||!host.isConnected)return;
+  // Newest-dated social videos first; old media yields when fresh info is enough.
+  const items=[];
+  (e.douyin||[]).forEach(x=>items.push({kind:'douyin',date:x.date||'',title:x.title||'',url:x.url,id:(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
+  (e.tiktok||[]).forEach(x=>items.push({kind:'tiktok',date:x.date||'',title:x.title||'',url:x.url,id:x.id||(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
+  (e.x||[]).forEach(x=>items.push({kind:'x',date:x.date||'',title:x.title||'',url:x.url,id:x.url}));
+  (e.telegram||[]).forEach(x=>items.push({kind:'telegram',date:x.date||'',title:x.title||'',url:'',id:x.post}));
+  items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const label={douyin:'抖音 Douyin',tiktok:'TikTok',x:'X',telegram:'Telegram'};
+  host.innerHTML=items.map(x=>'<div class="social-embed"><button class="social-load" onclick="loadSocialEmbed(this,\''+x.kind+'\',\''+_escA(x.id)+'\')">▶ '+label[x.kind]+(x.date?' · '+_escA(x.date):'')+' · '+_escA(x.title||at('socialLoad'))+'</button>'+(x.url?'<a class="meta" href="'+_escA(x.url)+'" target="_blank" rel="noopener">↗</a>':'')+'</div>').join('');
+  // Fresh social video present -> fold old photo gallery by default.
+  if(items.length){const g=document.getElementById('sec-media');if(g&&!g.dataset.freshFold){g.dataset.freshFold='1';g.classList.add('folded-old');g.onclick=()=>g.classList.remove('folded-old');}}
+ }).catch(()=>{});}
 window.loadSocialEmbed=function(btn,kind,id){
  const box=btn.parentElement;if(!box)return;
- if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+ if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
+ else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
   const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
  else if(kind==='telegram'){box.innerHTML='';const sc=document.createElement('script');
@@ -1646,7 +1654,7 @@ function galleryHtml(p){const ph=photosFor(p);if(!ph.length)return '';
 const _SRC_REPL=[[/（英文旅行指南）/g,'(travel guide)'],[/（英文）/g,'(English)'],[/（中文）/g,'(Chinese)'],[/类别：/g,'category: '],[/地图/g,'map'],[/搜索入口/g,'search entry'],[/官方/g,'official'],[/新闻/g,'news'],[/本地社媒/g,'local social'],[/视频/g,'video'],[/攻略/g,'guides'],[/验证页面存在/g,'page verified'],[/验证类别存在/g,'category verified'],[/抓取时约/g,'approx. '],[/个文件/g,' files'],[/自由许可照片来源，逐张看许可/g,'free-license photos; check each license'],[/概况、历史、行政与参考链接入口/g,'overview, history, admin & references'],[/交通\/住宿\/景点\/安全等旅行信息（更新时间不一，需交叉核对）/g,'transport/stay/sights/safety (dates vary; cross-check)'],[/；/g,'; '],[/，/g,', '],[/：/g,': '],[/（/g,' ('],[/）/g,')']];
 function srcTx(s){if(_isZh()||!s)return s||'';let o=String(s);_SRC_REPL.forEach(([r,v])=>{o=o.replace(r,v);});
  return o.replace(/[㐀-鿿]+/g,'').replace(/\s{2,}/g,' ').trim();}
-function sourcesHtml(p){const src=sourcesFor(p);if(!src.length)return '';
+function sourcesHtml(p){const src=sourcesFor(p).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(!src.length)return '';
  const item=x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>';
  const head=src.slice(0,8),rest=src.slice(8);
  return '<div class="src-list">'+head.map(item).join('')+'</div>'+(rest.length?'<details class="src-fold"><summary>'+at('showMore')+' ('+rest.length+')</summary><div class="src-list">'+rest.map(item).join('')+'</div></details>':'');}
@@ -2147,7 +2155,7 @@ function renderSheet(){const p=cur;const i=PLACES.indexOf(p);const g=p.guide||{}
  const treasure='<section class="detail-sec" id="sec-treasure"><div id="poiZone"><p class="meta">'+at('poiLoading')+'</p></div></section>';
  const photos=galleryHtml(p);
  const media=photos?'<section class="detail-sec" id="sec-media">'+secHead('play',at('photos'))+photos+'</section>':'';
- const refs='<section class="detail-sec" id="sec-refs">'+secHead('info',at('linksTitle'))+embedHtml(p)+socialHtml(p)+guideLinksHtml(p)+
+ const refs='<section class="detail-sec" id="sec-refs">'+secHead('info',at('linksTitle'))+socialHtml(p)+embedHtml(p)+guideLinksHtml(p)+
   '<h3 class="detail-subhead">'+agIcon('info')+at('sourcesTitle')+'</h3>'+sourcesHtml(p)+'</section>';
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+

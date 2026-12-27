@@ -85,8 +85,8 @@ function weeklyEvent(p){
 }
 function agentPlan(p,day,savings){
  const A=window.AtlasAgent,D=window.AtlasDataI18n,lang=A?A.getLang():'zh-CN';
- const T=(k,v)=>A?A.T(k,v):k;
- const cat=c=>D?D.t('cat_'+c,lang):c;
+ const T=(k,v)=>A?A.T(k,v):'';
+ const cat=c=>D?D.t('cat_'+c,lang):'';
  const likes=S.prefs.likes.slice(-2).map(cat).join(', ')||T('noneYet');
  const fit=deepItems(p,'fitness')[0],learn=deepItems(p,'learning')[0],soc=deepItems(p,'social')[0]||deepItems(p,'community')[0],gig=deepItems(p,'gig')[0],food=deepItems(p,'food')[0];
  const daily=Math.round(p.costMid/30);

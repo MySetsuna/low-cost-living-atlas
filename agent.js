@@ -11,12 +11,12 @@ function getLang(){ return LANG; }
 function T(key, vars){
   const I = root.AtlasAgentI18n;
   if (I && I.t) return I.t(key, LANG, vars);
-  return key;
+  return ''; // never surface a bare key
 }
 function catLabel(cat){
   const D = root.AtlasDataI18n;
   if (D && D.t) return D.t('cat_' + cat, LANG);
-  return cat;
+  return '';
 }
 function placeName(p){
   const D = root.AtlasDataI18n;

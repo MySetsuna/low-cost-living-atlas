@@ -4,8 +4,14 @@
   var LANGS = ["zh-CN","en","es","fr","de","pt","ja","ko","ru","ar","hi","th","vi","id"];
   var LABELS = {};
   function t(key, lang) {
-    var d = LABELS[lang] || LABELS.en || LABELS["zh-CN"] || {};
-    return d[key] != null ? d[key] : key;
+    // Fallback chain: target lang -> English -> Chinese -> "" (never the bare key).
+    var d = LABELS[lang];
+    if (d && d[key] != null) return d[key];
+    d = LABELS.en;
+    if (d && d[key] != null) return d[key];
+    d = LABELS["zh-CN"];
+    if (d && d[key] != null) return d[key];
+    return "";
   }
   function txt(p) {
     return [p.name, p.country, p.tag, (p.subTags || []).join(" "),
