@@ -703,6 +703,12 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-social iframe{width:min(100%,56.25dvh);height:min(100%,177.78vw);aspect-ratio:9/16;max-width:100%;max-height:100%}
 .feed-embed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
 .feed-embed iframe{width:100%;aspect-ratio:16/9;max-height:100%;border:0}
+/* v20261227aa: Douyin (and other) iframes swallow touch gestures, so the
+   feed could not be swiped vertically over a video. A transparent layer
+   over feed embeds forwards vertical/horizontal swipes to the feed/photo
+   scrollers; taps still bubble to the existing tap-to-pause handler, and
+   rail/badge/info stay above it. Detail embeds keep native controls. */
+.feed-touch{position:absolute;inset:0;z-index:2;touch-action:none;background:transparent}
 a.feed-vid-badge{color:#fff;text-decoration:none;z-index:6}
 .vid-box.vert{width:min(100%,calc(72vh*9/16))}
 .hero-frame{align-items:center;background:#000}
@@ -1311,7 +1317,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227z</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227aa</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1359,7 +1365,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227z";
+const _loaded={};const ASSET_V="20261227aa";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1733,6 +1739,9 @@ function mountFeedEmbed(slide){
  const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
  wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
  slide.appendChild(wrap);
+ const layer=document.createElement('div');layer.className='feed-touch';
+ layer.setAttribute('aria-hidden','true');slide.appendChild(layer);
+ bindFeedTouch(slide,layer);
  const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();
  if(kind==='douyin')fitDouyin(slide);
  const _fr=wrap.querySelector('iframe');
@@ -1778,6 +1787,58 @@ addEventListener('message',e=>{
   if(fr.contentWindow===e.source){
    const slide=fr.closest('.feed-slide');
    if(slide&&typeof v.currentTime==='number')slide.dataset.t=v.currentTime;}});});
+function bindFeedTouch(slide,layer){
+ let x0=0,y0=0,t0=0,axis=null,st0=0,sl0=0,wheelAcc=0,wheelAt=0;
+ const feed=()=>document.getElementById('feed');
+ const photos=()=>slide.closest('.feed-photos');
+ layer.addEventListener('touchstart',e=>{
+  const t=e.touches[0];if(!t)return;
+  x0=t.clientX;y0=t.clientY;t0=Date.now();axis=null;
+  const f=feed(),sc=photos();
+  st0=f?f.scrollTop:0;sl0=sc?sc.scrollLeft:0;
+  // First touch anywhere (incl. over a video) is the sound unlock.
+  if(typeof _unlockSound==='function')_unlockSound();
+ },{passive:true});
+ layer.addEventListener('touchmove',e=>{
+  const t=e.touches[0];if(!t)return;
+  const dx=t.clientX-x0,dy=t.clientY-y0;
+  if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>8)
+   axis=Math.abs(dy)>=Math.abs(dx)?'y':'x';
+  if(!axis)return;
+  e.preventDefault(); // feed swipe wins over the iframe
+  if(axis==='y'){const f=feed();if(f)f.scrollTop=st0-dy;}
+  else{const sc=photos();if(sc)sc.scrollLeft=sl0-dx;}
+ },{passive:false});
+ const end=e=>{
+  const t=(e.changedTouches&&e.changedTouches[0])||null;
+  if(axis==='y'){
+   const f=feed();if(!f)return;
+   const dy=t?t.clientY-y0:0,H=feedH();
+   let idx=Math.round(f.scrollTop/H);
+   if(idx===_feedIdx&&Math.abs(dy)>56)idx+=dy<0?1:-1;
+   idx=Math.max(0,Math.min(_feedList.length-1,idx));
+   f.scrollTo({top:idx*H,behavior:_reduceMotion()?'auto':'smooth'});
+  }else if(axis==='x'){
+   const sc=photos();if(!sc||!sc.clientWidth)return;
+   const dx=t?t.clientX-x0:0;
+   let cur=Math.round(sc.scrollLeft/sc.clientWidth);
+   const was=+((slide.closest('.feed-item')||{}).dataset||{}).photo||0;
+   if(cur===was&&Math.abs(dx)>56)cur+=dx<0?1:-1;
+   cur=Math.max(0,Math.min(sc.children.length-1,cur));
+   sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
+  }
+  axis=null;};
+ layer.addEventListener('touchend',end,{passive:true});
+ layer.addEventListener('touchcancel',end,{passive:true});
+ // Desktop: wheel over an iframe never reaches the feed either.
+ layer.addEventListener('wheel',e=>{
+  e.preventDefault();
+  if(typeof _unlockSound==='function')_unlockSound();
+  const now=Date.now();if(now-wheelAt>700)wheelAcc=0;wheelAt=now;
+  wheelAcc+=e.deltaY;
+  if(Math.abs(wheelAcc)>42){const dir=wheelAcc>0?1:-1;wheelAcc=0;
+   if(typeof feedGo==='function')feedGo(dir);}
+ },{passive:false});}
 function unmountFeedEmbed(slide){
  const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
  if(!slide.querySelector('.feed-social-play'))
@@ -2414,11 +2475,23 @@ function _unlockSound(ev){
  if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#soundBtn'))return;
  _soundUnlocked=true;_soundUnlockAt=Date.now();
  _applySound();
- if(_soundPref){_remountCurrentForSound();feedSyncVideo();}}
+ if(_soundPref){_remountCurrentForSound();feedSyncVideo();
+  // Players may not be ready at the gesture instant; re-apply so the
+  // first swipe reliably ends audible instead of staying muted.
+  [300,900,2000].forEach(ms=>setTimeout(()=>{
+   if(_soundEffective()){_applySound();feedSyncVideo();}},ms));}}
 // First swipe / tap / key anywhere is the user activation browsers
 // require for audible playback; then the header speaker governs.
-['pointerdown','touchstart','keydown'].forEach(ev=>
- addEventListener(ev,_unlockSound,{passive:true}));
+// Capture phase + touchmove/wheel/click: a swipe that starts on an
+// overlay/button (stopPropagation) or is mostly movement still counts.
+// Touches landing INSIDE a cross-origin iframe never reach this page,
+// so an iframe taking focus (window blur + activeElement) also counts
+// as the user's first interaction with that video.
+['pointerdown','touchstart','touchmove','click','wheel','keydown'].forEach(ev=>
+ addEventListener(ev,_unlockSound,{passive:true,capture:true}));
+addEventListener('blur',()=>setTimeout(()=>{
+ const ae=document.activeElement;
+ if(ae&&ae.tagName==='IFRAME')_unlockSound();},0));
 _applySound();
 window.feedVideoMeta=function(v){
  // Hide the speaker when the clip provably has no audio track; unknown
@@ -2462,8 +2535,10 @@ function feedSyncVideo(){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
-    // Unmuted autoplay refused: fall back to muted so video still plays.
-    if(!v.muted){_soundUnlocked=false;v.muted=true;_applySound();v.play().catch(()=>{});}});
+    // Unmuted autoplay refused: fall back to muted for THIS clip only.
+    // Do not revoke the unlock: that undid the first-swipe unmute and
+    // left every following video silent. Next sync re-applies sound.
+    if(!v.muted){v.muted=true;v.play().catch(()=>{});}});
   }else if(!v.paused)v.pause();});}
 window.feedGo=function(dir){
  if(!_feedList.length)return;
