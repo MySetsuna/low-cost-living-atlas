@@ -711,6 +711,12 @@ body.view-feed::before{display:none!important;filter:none!important}
    viewport-sized frame; aspect box misplaced its start button), centre
    64% fully tappable, explicit open-in-Douyin fallback pill. */
 .feed-social iframe.douyin-frame{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none}
+/* v20261227ag TikTok: full touch layer intercepts in-frame taps (its
+   play button jumps to the TikTok app on mobile); swipe forwards to
+   the feed, tap forwards play/pause from this site. Detail overlay
+   keeps vertical page scroll (pan-y) and forwards taps the same way. */
+.feed-touch.full{position:absolute;inset:0;z-index:2;pointer-events:auto;touch-action:none;background:transparent}
+.tt-tap{position:absolute;inset:0;z-index:2;background:transparent;touch-action:pan-y;cursor:pointer}
 .douyin-open{position:absolute;top:calc(108px + env(safe-area-inset-top));right:12px;z-index:6;background:rgba(10,14,8,.55);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;text-decoration:none}
 a.feed-vid-badge{color:#fff;text-decoration:none;z-index:6}
 .vid-box.vert{width:min(100%,calc(72vh*9/16))}
@@ -1320,7 +1326,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227af</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227ag</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1368,7 +1374,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227af";
+const _loaded={};const ASSET_V="20261227ag";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1735,9 +1741,21 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // platforms keep the v20261227z logic untouched.
 function douyinSrc(id){return 'https://open.douyin.com/player/video?vid='
  +encodeURIComponent(id)+'&autoplay=0&width=100%25&height=100%25';}
+// TikTok special (v20261227ag): autoplay=1+force_muted=0 attempts AUDIBLE
+// autoplay; browsers block it (AUTOPLAY_ERROR 3002), the player sits
+// paused, and tapping its own play button jumps to the TikTok app.
+// There is no muted-autoplay URL param (force_muted=1 locks volume at
+// 0 forever), so mount with autoplay=0, hide every in-frame control
+// (play/volume/fullscreen -- the app-jump targets), and drive playback
+// ourselves: mute -> play (muted play is allowed) -> unMute once
+// playing and sound is unlocked. Site touch layer intercepts taps.
+function tiktokSrc(id){return 'https://www.tiktok.com/player/v1/'
+ +encodeURIComponent(id)+'?autoplay=0&loop=1&force_muted=0&music_info=0'
+ +'&description=0&rel=0&play_button=0&volume_control=0'
+ +'&fullscreen_button=0&timestamp=0&closed_caption=0';}
 function feedEmbedSrc(kind,id,slide){
  if(kind==='douyin')return douyinSrc(id);
- if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';
+ if(kind==='tiktok')return tiktokSrc(id);
  if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
  // Bilibili: aid+cid are REQUIRED alongside bvid+isOutside; without them
  // the external player shows its generic cannot-play notice (verified
@@ -1752,6 +1770,10 @@ function mountFeedEmbed(slide){
  const allow=(kind==='douyin'||kind==='tiktok')?'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share':'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
  wrap.innerHTML='<iframe class="social-frame'+(kind==='douyin'?' douyin-frame':'')+'" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="'+allow+'" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>';
  slide.appendChild(wrap);
+ if(kind==='tiktok'){
+  const layer=document.createElement('div');
+  layer.className='feed-touch full';layer.setAttribute('aria-hidden','true');
+  slide.appendChild(layer);bindFeedTouch(slide,layer);}
  if(kind==='douyin'){
   const layer=document.createElement('div');
   layer.className='feed-touch hole';layer.setAttribute('aria-hidden','true');
@@ -1801,7 +1823,7 @@ addEventListener('message',e=>{
    const slide=fr.closest('.feed-slide');
    if(slide&&typeof v.currentTime==='number')slide.dataset.t=v.currentTime;}});});
 function bindFeedTouch(slide,layer){
- let x0=0,y0=0,t0=0,axis=null,st0=0,sl0=0,wheelAcc=0,wheelAt=0;
+ let x0=0,y0=0,t0=0,axis=null,st0=0,sl0=0,wheelAcc=0,wheelAt=0,movedDist=0,downAt=0;
  const feed=()=>document.getElementById('feed');
  const photos=()=>slide.closest('.feed-photos');
  const targets=layer.querySelectorAll('.ft-strip').length
@@ -1809,7 +1831,7 @@ function bindFeedTouch(slide,layer){
  const on=(ev,fn,opt)=>targets.forEach(el=>el.addEventListener(ev,fn,opt));
  on('touchstart',e=>{
   const t=e.touches[0];if(!t)return;
-  x0=t.clientX;y0=t.clientY;t0=Date.now();axis=null;
+  x0=t.clientX;y0=t.clientY;t0=Date.now();axis=null;movedDist=0;
   const f=feed(),sc=photos();
   st0=f?f.scrollTop:0;sl0=sc?sc.scrollLeft:0;
   // First touch anywhere (incl. over a video) is the sound unlock.
@@ -1818,6 +1840,7 @@ function bindFeedTouch(slide,layer){
  on('touchmove',e=>{
   const t=e.touches[0];if(!t)return;
   const dx=t.clientX-x0,dy=t.clientY-y0;
+  movedDist=Math.max(movedDist,Math.abs(dx),Math.abs(dy));
   if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>8)
    axis=Math.abs(dy)>=Math.abs(dx)?'y':'x';
   if(!axis)return;
@@ -1844,7 +1867,11 @@ function bindFeedTouch(slide,layer){
    sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
   }
   axis=null;};
- on('click',e=>e.stopPropagation()); // edge tap must not toggle site pause
+ on('pointerdown',()=>{downAt=Date.now();},{passive:true});
+ on('click',e=>{e.stopPropagation(); // tap never reaches the iframe
+  if(slide.dataset.kind!=='tiktok')return; // douyin edge tap: no toggle
+  if(movedDist>10||Date.now()-downAt>450)return; // swipe / long-press
+  ttFeedTap(slide);});
  on('touchend',end,{passive:true});
  on('touchcancel',end,{passive:true});
  // Desktop: wheel over an iframe never reaches the feed either.
@@ -1857,6 +1884,31 @@ function bindFeedTouch(slide,layer){
    if(typeof feedGo==='function')feedGo(dir);}
  },{passive:false});}
 
+// TikTok tap (v20261227ag): the touch layer intercepts every tap so it
+// can never hit the in-frame play button / app jump. If the player is
+// internally paused (autoplay blocked, buffering, ended) a tap only
+// forwards play from this site and never toggles site pause -- that
+// state conflict previously made it unplayable. Only a tap while it is
+// actually playing pauses, via the site state.
+function ttFeedTap(slide){
+ const item=slide.closest('.feed-item');
+ const fr=slide.querySelector('iframe.social-frame');if(!fr)return;
+ if(typeof _unlockSound==='function')_unlockSound();
+ if(fr.dataset.ttPlaying==='1'&&(!item||item.dataset.userPaused!=='1')){
+  if(item){item.dataset.userPaused='1';feedPauseIcon(item,'\u25b6','on');}
+  embedControl(slide,'pause');return;}
+ if(item){item.dataset.userPaused='0';feedPauseIconSync(item);}
+ fr.dataset.ttResumeN=0;
+ if(typeof embedSound==='function'){embedSound(slide);
+  [400,1000,2000].forEach(ms=>setTimeout(()=>{if(fr.isConnected)embedSound(slide);},ms));}}
+window.ttDetailTap=function(el,ev){if(ev)ev.stopPropagation();
+ const box=el.parentElement;const fr=box&&box.querySelector('iframe');
+ if(!fr)return;
+ if(typeof _unlockSound==='function')_unlockSound();
+ _activeFrame=fr;
+ if(fr.dataset.ttPlaying==='1'){_ttCmd(fr,'pause');return;}
+ fr.dataset.ttResumeN=0;_frameSound(fr);
+ [400,1000,2000].forEach(ms=>setTimeout(()=>{if(fr.isConnected)_frameSound(fr);},ms));};
 function unmountFeedEmbed(slide){
  const layer=slide.querySelector('.feed-touch');if(layer)layer.remove();
  const dopen=slide.querySelector('.douyin-open');if(dopen)dopen.remove();
@@ -1869,7 +1921,7 @@ window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlo
  mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
  ?douyinSrc(id)
- :'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';}
+ :tiktokSrc(id);}
 window.playFeedSocial=function(btn,kind,id,ev){window.playFeedEmbed(btn,ev);};
 function mountHeroSocial(p){Promise.all([ensureSocial(),
   loadData('videos','videos.js','AtlasVideos').catch(()=>{})]).then(()=>{
@@ -1901,7 +1953,7 @@ window.playHeroWiki=function(url){const hero=document.querySelector('#sheet .her
 window.playHeroSocial=function(kind,id){if(typeof _unlockSound==='function')_unlockSound();const hero=document.querySelector('#sheet .hero');if(!hero)return;
  hero.classList.add('playing');
  hero.querySelectorAll('.hero-social-play').forEach(el=>el.remove());
- hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe></div>');
+ hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>'+(kind==='tiktok'?'<div class="tt-tap" aria-hidden="true" onclick="ttDetailTap(this,event)"></div>':'')+'</div>');
  hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 function mountSocialEmbeds(p){
  const host=document.querySelector('.social-embeds');if(!host)return;
@@ -1930,7 +1982,7 @@ window.loadSocialEmbed=function(btn,kind,id){
  if(typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
  if(kind==='douyin'){box.innerHTML='<iframe src="'+douyinSrc(id)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="unsafe-url"></iframe>';}
- else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+ else if(kind==='tiktok'){box.innerHTML='<iframe src="'+tiktokSrc(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><div class="tt-tap" aria-hidden="true" onclick="ttDetailTap(this,event)"></div>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
   const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
  else if(kind==='telegram'){box.innerHTML='';const sc=document.createElement('script');
@@ -2382,6 +2434,8 @@ function _currentFeedFrame(){
  return slide?slide.querySelector('iframe.social-frame'):null;}
 function _isActiveFrame(fr){
  if(!fr||!fr.isConnected)return false;
+ const ov=document.getElementById('overlay');
+ if(ov&&ov.style.display==='block')return fr===_activeFrame;
  const cur=_currentFeedFrame();
  if(cur)return fr===cur;
  return fr===_activeFrame;}
@@ -2406,25 +2460,26 @@ function _frameSound(fr){
    if(on){_ytCmd(fr,'unMute');_ytCmd(fr,'setVolume',[100]);_ytCmd(fr,'playVideo');}
    else _ytCmd(fr,'mute');}
   else if(kind==='tiktok'){
-   // v20261227af TikTok special: autoplay=1+force_muted=0 attempts
-   // AUDIBLE autoplay, browsers block it (AUTOPLAY_ERROR 3002) and the
-   // player sits paused; old code then sent only mute (never play)
-   // until sound unlock, and unMute-before-play was blocked again --
-   // hence two speaker taps. Correct sequence: mute -> play (muted
-   // autoplay always allowed) -> unMute once playing. One tap / first
-   // swipe now suffices; before unlock it plays muted automatically.
+   // v20261227ag: mounted autoplay=0 (audible autoplay attempt left
+   // it paused in AUTOPLAY_ERROR). Drive it ourselves, always in
+   // mute -> play -> unMute order: muted play is allowed on swipe-to
+   // with zero taps; unMute follows once playing + sound unlocked.
+   // Paused-state reports re-enter here and retry (throttled/capped,
+   // reset on playing / tap / return), so no speaker-tap-as-play.
    const item=fr.closest('.feed-item');
    if(!_isActiveFrame(fr)){_ttCmd(fr,'mute');}
    else if(item&&(item.dataset.userPaused==='1'||_mediaHold)){_ttCmd(fr,'mute');}
-   else if(!_soundEffective()){_ttCmd(fr,'mute');_ttCmd(fr,'play');}
-   else if(fr.dataset.ttPlaying==='1'){_ttCmd(fr,'unMute');_ttCmd(fr,'play');}
+   else if(fr.dataset.ttPlaying==='1'){
+    if(_soundEffective())_ttCmd(fr,'unMute');else _ttCmd(fr,'mute');}
    else{const now=Date.now();
-    if(now-(+fr.dataset.ttResumeAt||0)>1200
-       &&(+fr.dataset.ttResumeN||0)<8){fr.dataset.ttResumeAt=now;
+    if(now-(+fr.dataset.ttResumeAt||0)>800
+       &&(+fr.dataset.ttResumeN||0)<12){fr.dataset.ttResumeAt=now;
      fr.dataset.ttResumeN=(+fr.dataset.ttResumeN||0)+1;
      _ttCmd(fr,'mute');_ttCmd(fr,'play');}
-    [350,1000].forEach(ms=>setTimeout(()=>{if(fr.isConnected
-     &&_soundEffective()&&_isActiveFrame(fr))_ttCmd(fr,'unMute');},ms));}}
+    if(_soundEffective())
+     [600,1500].forEach(ms=>setTimeout(()=>{if(fr.isConnected
+      &&_soundEffective()&&_isActiveFrame(fr)
+      &&fr.dataset.ttPlaying==='1')_ttCmd(fr,'unMute');},ms));}}
   // douyin/bili: state is baked into the mount URL; nothing to send.
  }catch(e){}}
 function embedSound(slide){
@@ -2548,7 +2603,10 @@ function feedSyncVideo(){
    if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
       &&it.dataset.userPaused!=='1'&&!_mediaHold){
     // Swipe-to-play; returning to a retained player resumes in place.
-    if(mounted){embedControl(slide,'play');if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}}
+    if(mounted){const _fr=slide.querySelector('iframe.social-frame');
+     if(kind==='tiktok'&&_fr&&Date.now()-(+_fr.dataset.ttResetAt||0)>5000){
+      _fr.dataset.ttResetAt=Date.now();_fr.dataset.ttResumeN=0;}
+     embedControl(slide,'play');if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}}
     else mountFeedEmbed(slide);
    }else if(mounted&&dist<=5&&viewMode==='feed'
       &&!document.body.classList.contains('feed-results')
@@ -3040,7 +3098,7 @@ function mdVideoEmbed(url){
  m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
  if(m)return {src:douyinSrc(m[1]),vert:true};
  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
- if(m)return {src:'https://www.tiktok.com/player/v1/'+m[1]+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0',vert:true};
+ if(m)return {src:tiktokSrc(m[1]),vert:true};
  if(/\.(mp4|webm)(\?|$)/i.test(u))return {file:u,vert:false};
  return null;}
 const MD_IFRAME_OK=/^https:\/\/(www\.youtube-nocookie\.com|player\.bilibili\.com|open\.douyin\.com|www\.tiktok\.com)\//;
