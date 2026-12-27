@@ -1326,7 +1326,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227aj</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227ak</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1374,7 +1374,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227aj";
+const _loaded={};const ASSET_V="20261227ak";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1677,7 +1677,7 @@ window.playEmbed=function(btn,kind,id,aid,cid,auto){
  // when known (official code carries them), p=1 for first part.
  const src=kind==='yt'
   ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)
-  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);
+  :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted=true&hasMuteButton=true&fjw=true';
  box.dataset.embedKind=kind;box.dataset.embedSrc=src;box.dataset.embedPaused='0';
  box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="no-referrer-when-downgrade" scrolling="no" frameborder="no" framespacing="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}; // v20261227ai: no site pause button; clicks belong to the platform
 // v20261227ai: detail embeds have no site pause control at all; the
@@ -1749,7 +1749,7 @@ function feedEmbedSrc(kind,id,slide){
  // the external player shows its generic cannot-play notice (verified
  // 2026-12-27: all 40 videos carry aid/cid fetched from their pages).
  const aid=slide&&slide.dataset.aid,cid=slide&&slide.dataset.cid;
- return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);}
+ return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted=true&hasMuteButton=true&fjw=true';}
 function mountFeedEmbed(slide){
  if(!slide||slide.querySelector('iframe'))return;
  const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
@@ -1798,9 +1798,11 @@ function embedControl(slide,action){
   else if(kind==='yt')fr.contentWindow.postMessage(JSON.stringify(
    {event:'command',func:action==='play'?'playVideo':'pauseVideo',args:[]}),
    'https://www.youtube-nocookie.com');
-  else if(kind==='bili')fr.contentWindow.postMessage(
-   {cmd:'callPlayer',args:[action],id:Date.now()},
-   'https://player.bilibili.com');
+  else if(kind==='bili'){/* v20261227ak: no control API exists in
+   the Bilibili player (verified in its JS); candidate messages are
+   harmless best-effort only, resume uses soft reload in feedSync. */
+   fr.contentWindow.postMessage({cmd:'callPlayer',args:[action],id:Date.now()},'https://player.bilibili.com');
+   fr.contentWindow.postMessage({eventName:action},'https://player.bilibili.com');}
   // Douyin: no documented control API at all; the retained iframe
   // itself preserves the loaded state (v20261227aj: never unmount
   // within +-5, so returning never reloads).
@@ -2579,9 +2581,31 @@ function feedSyncVideo(){
     if(mounted){const _fr=slide.querySelector('iframe.social-frame');
      if(kind==='tiktok'&&_fr&&Date.now()-(+_fr.dataset.ttResetAt||0)>5000){
       _fr.dataset.ttResetAt=Date.now();_fr.dataset.ttResumeN=0;}
-     // v20261227ai: never resume over a platform-side user pause.
-     if(!_fr||_fr.dataset.platPaused!=='1')embedControl(slide,'play');
-     if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}}
+     if(kind==='bili'&&_fr&&_fr.dataset.biliWasCur==='1'
+        &&Date.now()-(+_fr.dataset.biliAwayAt||0)>1500){
+      // v20261227ak: Bilibili has NO postMessage control API at all
+      // (verified in player core/wplayer JS: no callPlayer, no
+      // message listener) and its mobile player pauses off-screen,
+      // so returning never resumed (Jack). Only resume route is a
+      // soft reload of the same iframe with autoplay=true&muted=true
+      // + t=<estimated position> + fjw memory. Other platforms keep
+      // the retained no-reload behaviour.
+      const _t=Math.floor(+_fr.dataset.biliAccum||0);
+      _fr.dataset.biliWasCur='0';_fr.dataset.biliCurAt=Date.now();
+      try{_fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)
+        +(_t>3?'&t='+_t:'');}catch(e){}}
+     else if(kind==='bili'&&_fr&&!_fr.dataset.biliCurAt)
+      _fr.dataset.biliCurAt=Date.now();
+     // v20261227ak: play is retried, not sent once -- a player that
+     // was preloaded/paused off-screen may miss the first command.
+     // Platform-side user pause is cleared on swipe-away (below), so
+     // returning always autoplays; pausing while current is respected
+     // until the user swipes away and back.
+     const _play=()=>{if(!slide.isConnected)return;
+      const f=slide.querySelector('iframe.social-frame');
+      if(f&&f.dataset.platPaused!=='1')embedControl(slide,'play');
+      if(typeof embedSound==='function')embedSound(slide);};
+     _play();[400,1200,2500].forEach(ms=>setTimeout(_play,ms));}
     else mountFeedEmbed(slide);
    }else if(dist<=5&&viewMode==='feed'
       &&!document.body.classList.contains('feed-results')){
@@ -2597,7 +2621,12 @@ function feedSyncVideo(){
     if(mounted||_near){
      const _fr=slide.querySelector('iframe.social-frame');
      if(_fr){_fr.dataset.sitePaused='1';
-      if(kind==='yt'||kind==='tiktok')_fr.dataset.platPaused='0';}
+      if(kind==='yt'||kind==='tiktok')_fr.dataset.platPaused='0';
+      if(kind==='bili'&&_fr.dataset.biliCurAt){
+       _fr.dataset.biliAccum=(+_fr.dataset.biliAccum||0)
+        +(Date.now()-(+_fr.dataset.biliCurAt))/1000;
+       _fr.dataset.biliCurAt='';_fr.dataset.biliWasCur='1';
+       _fr.dataset.biliAwayAt=Date.now();}}
      embedControl(slide,'pause');embedSound(slide);}
    }else if(mounted)unmountFeedEmbed(slide);});});
  feed.querySelectorAll('.feed-item').forEach(it=>{
@@ -2608,7 +2637,7 @@ function feedSyncVideo(){
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
     // Unmuted autoplay refused: fall back to muted so video still plays.
-    if(!v.muted){_soundUnlocked=false;v.muted=true;_applySound();v.play().catch(()=>{});}});
+    if(!v.muted){v.muted=true;v.play().catch(()=>{});}});
   }else if(!v.paused)v.pause();});}
 window.feedGo=function(dir){
  if(!_feedList.length)return;
@@ -3075,7 +3104,7 @@ function mdVideoEmbed(url){
  if(m){let aid='',cid='';
   if(window.AtlasEmbedVideos)for(const k in AtlasEmbedVideos){const b=AtlasEmbedVideos[k]&&AtlasEmbedVideos[k].bilibili;
    if(b&&b.bvid===m[1]){aid=b.aid||'';cid=b.cid||'';break;}}
-  return {src:'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+m[1]+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1),vert:false};}
+  return {src:'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+m[1]+(cid?'&cid='+cid:'')+'&p=1&autoplay=true&danmaku=false&danmakuClosed=true&muted=true&hasMuteButton=true&fjw=true',vert:false};}
  m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
  if(m)return {src:douyinSrc(m[1]),vert:true};
  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
