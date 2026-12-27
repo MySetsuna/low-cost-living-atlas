@@ -703,13 +703,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-social iframe{width:min(100%,56.25dvh);height:min(100%,177.78vw);aspect-ratio:9/16;max-width:100%;max-height:100%}
 .feed-embed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
 .feed-embed iframe{width:100%;aspect-ratio:16/9;max-height:100%;border:0}
-/* v20261227ac: Douyin (and other) iframes swallow touch gestures, so the
-   feed could not be swiped vertically over a video. A transparent layer
-   over feed embeds forwards vertical/horizontal swipes to the feed/photo
-   scrollers; taps still bubble to the existing tap-to-pause handler, and
-   rail/badge/info stay above it. Detail embeds keep native controls. */
-.feed-touch{position:absolute;inset:0;z-index:2;touch-action:none;background:transparent}
-.feed-touch.hole{pointer-events:none}
+.feed-touch.hole{position:absolute;inset:0;z-index:2;pointer-events:none;background:transparent}
 .feed-touch .ft-strip{position:absolute;pointer-events:auto;touch-action:none;background:transparent}
 .ft-t{top:0;left:0;right:0;height:24%}.ft-b{bottom:0;left:0;right:0;height:24%}
 .ft-l{top:24%;bottom:24%;left:0;width:14%}.ft-r{top:24%;bottom:24%;right:0;width:14%}
@@ -1321,7 +1315,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ad</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227ae</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1369,7 +1363,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227ad";
+const _loaded={};const ASSET_V="20261227ae";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1727,23 +1721,16 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // links to the original post. Auto-mounted when the slide becomes current
 // (swipe-to-play, zero clicks); poster + one-tap play under data-saver /
 // reduced-motion / user-paused.
-// Douyin special (v20261227ad, verified against the player bundle +
-// official get_iframe_by_video API 2026-12-27): the open player reads
-// ONLY vid/mode/width/height/source_from from the query. autoplay and
-// muted are ignored -- it NEVER autoplays and has no mute/pause API;
-// playback starts only from a real in-frame tap on its play button.
-// Official iframe_code is vid+autoplay=0 with referrerpolicy=unsafe-url.
-// width/height=100% make its mobile container fill the frame (default
-// is a fixed 324x672 canvas, hence the old scale hack); mode=mobile
-// pins the mobile layout. So: official URL form, no invented params,
-// and the feed touch layer leaves the centre play area truly tappable.
+// Douyin special (v20261227ae): open player reads only
+// vid/mode/width/height/source_from; autoplay/muted ignored, never
+// autoplays, no mute/pause API. Official form autoplay=0 +
+// referrerpolicy=unsafe-url; width/height=100% fills frame natively.
+// Playback starts only from a real in-frame tap on its play button,
+// so the feed touch layer leaves the centre truly tappable. All other
+// platforms keep the v20261227z logic untouched.
 function douyinSrc(id){return 'https://open.douyin.com/player/video?vid='
  +encodeURIComponent(id)+'&autoplay=0&mode=mobile&width=100%25&height=100%25';}
 function feedEmbedSrc(kind,id,slide){
- // Bili mounts muted; forceSound is set only inside a tap/unlock
- // gesture, when unmuted autoplay is actually permitted.
- const snd=slide&&slide.dataset.forceSound==='1'
-  &&typeof _soundEffective==='function'&&_soundEffective();
  if(kind==='douyin')return douyinSrc(id);
  if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';
  if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
@@ -1751,7 +1738,7 @@ function feedEmbedSrc(kind,id,slide){
  // the external player shows its generic cannot-play notice (verified
  // 2026-12-27: all 40 videos carry aid/cid fetched from their pages).
  const aid=slide&&slide.dataset.aid,cid=slide&&slide.dataset.cid;
- return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+(snd?0:1);}
+ return 'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1);}
 function mountFeedEmbed(slide){
  if(!slide||slide.querySelector('iframe'))return;
  const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
@@ -1759,23 +1746,15 @@ function mountFeedEmbed(slide){
  const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
  wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>';
  slide.appendChild(wrap);
- const layer=document.createElement('div');
- layer.setAttribute('aria-hidden','true');
  if(kind==='douyin'){
-  // Centre hole: the Douyin play button must receive the FIRST tap
-  // directly (no autoplay/API exists to start it any other way).
-  // Edge strips still forward vertical/horizontal swipes to the feed.
-  layer.className='feed-touch hole';
+  const layer=document.createElement('div');
+  layer.className='feed-touch hole';layer.setAttribute('aria-hidden','true');
   layer.innerHTML='<div class="ft-strip ft-t"></div><div class="ft-strip ft-b"></div>'
    +'<div class="ft-strip ft-l"></div><div class="ft-strip ft-r"></div>';
- }else layer.className='feed-touch';
- slide.appendChild(layer);
- bindFeedTouch(slide,layer);
+  slide.appendChild(layer);bindFeedTouch(slide,layer);}
  const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();
  const _fr=wrap.querySelector('iframe');
- _fr.addEventListener('load',()=>[300,1000,2400].forEach(ms=>
-  setTimeout(()=>{embedControl(slide,'play');
-   if(typeof embedSound==='function')embedSound(slide);},ms)));
+ _fr.addEventListener('load',()=>setTimeout(()=>{if(typeof embedSound==='function')embedSound(slide);},500));
  if(kind==='tiktok'&&+slide.dataset.t>1){
   const fr=wrap.querySelector('iframe'),t=+slide.dataset.t;
   fr.addEventListener('load',()=>setTimeout(()=>{try{
@@ -1800,8 +1779,6 @@ function embedControl(slide,action){
   // Douyin/Bilibili: no documented control API; caller unmounts them
   // when they stop being current instead of sending invented messages.
  }catch(e){}}
-// (v20261227ad: fitDouyin 324x672 scale hack removed -- width/height
-// query params make the Douyin container fill the frame natively.)
 addEventListener('message',e=>{
  if(e.origin!=='https://www.tiktok.com'||!e.data||!e.data['x-tiktok-player'])return;
  if(e.data.type!=='onCurrentTime')return;
@@ -1854,6 +1831,7 @@ function bindFeedTouch(slide,layer){
    sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
   }
   axis=null;};
+ on('click',e=>e.stopPropagation()); // edge tap must not toggle site pause
  on('touchend',end,{passive:true});
  on('touchcancel',end,{passive:true});
  // Desktop: wheel over an iframe never reaches the feed either.
@@ -1865,16 +1843,15 @@ function bindFeedTouch(slide,layer){
   if(Math.abs(wheelAcc)>42){const dir=wheelAcc>0?1:-1;wheelAcc=0;
    if(typeof feedGo==='function')feedGo(dir);}
  },{passive:false});}
+
 function unmountFeedEmbed(slide){
- delete slide.dataset.forceSound;
+ const layer=slide.querySelector('.feed-touch');if(layer)layer.remove();
  const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
  if(!slide.querySelector('.feed-social-play'))
   slide.insertAdjacentHTML('beforeend','<button class="feed-social-play" aria-label="Play video" onclick="playFeedEmbed(this,event)">&#9654;</button>');}
 window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlockSound==='function')_unlockSound();
  const slide=btn.closest('.feed-slide');if(!slide)return;
  const item=slide.closest('.feed-item');if(item)item.dataset.userPaused='0';
- if(typeof _soundEffective==='function'&&_soundEffective())
-  slide.dataset.forceSound='1'; // explicit play tap = gesture
  mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
  ?douyinSrc(id)
@@ -2233,10 +2210,9 @@ window.feedPhoto=function(i,dir,ev){if(ev)ev.stopPropagation();
 // after snap settles, scrollTop restored to the same offset (no jump).
 let _feedIdx=0,_feedScrollBound=false,_feedPhotosP=null;
 function feedH(){const f=$('#feed');return (f&&f.clientHeight)||innerHeight||600;}
-// Pause model (v20261227ac): tap only plays/resumes, never pauses;
-// long-press pauses while held and resumes on release; detail embeds
-// have explicit pause buttons. Any swipe movement (>10px) cancels the
-// hold, so scrolling never pauses by accident.
+// v20261226u pause: tap toggles pause (video + carousel auto-advance gate),
+// long-press pauses while held and resumes on release. Any swipe movement
+// (>10px) cancels both, so scrolling never toggles pause by accident.
 let _mediaHold=false;
 function feedPauseIcon(item,glyph,mode){ // mode: 'on' sticky | 'flash' | 'off'
  const ic=item.querySelector('.feed-pause-ic');if(!ic)return;
@@ -2249,54 +2225,11 @@ function feedPauseIconSync(item){
  if(_mediaHold){feedPauseIcon(item,'\u275a\u275a','on');return;}
  if(item.dataset.userPaused==='1')feedPauseIcon(item,'\u25b6','on');
  else feedPauseIcon(item,'\u25b6','off');}
-// v20261227ac: tap NEVER pauses. Tap = play/resume nudge only; pausing
-// is long-press-and-hold (feedBindPause) or explicit detail buttons.
-// The old tap-to-pause fought the platforms: tap paused/unmounted the
-// embed, no-tap left some players paused internally with no resume.
-// Explicit pause toggle: space key only (a deliberate control, like a
-// button). Touch tap never calls this.
 function feedTogglePause(item){
  const paused=item.dataset.userPaused!=='1';
  item.dataset.userPaused=paused?'1':'0';
- feedPauseIcon(item,'\u25b6',paused?'on':'flash');
+ feedPauseIcon(item,paused?'\u25b6':'\u25b6',paused?'on':'flash');
  feedSyncVideo();}
-function feedTapResume(item){
- const wasPaused=item.dataset.userPaused==='1';
- item.dataset.userPaused='0';
- feedPauseIcon(item,'\u25b6',wasPaused?'flash':'off');
- feedSyncVideo();
- const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
- if(!slide)return;
- if(slide.dataset.kind==='wiki'){
-  const v=slide.querySelector('video');
-  if(v&&v.paused)v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});});
-  return;}
- if(!slide.dataset.kind)return;
- if(!slide.querySelector('iframe.social-frame'))mountFeedEmbed(slide);
- const kind=slide.dataset.kind;
- if(kind==='bili'){
-  const fr=slide.querySelector('iframe.social-frame');
-  if(typeof _soundEffective==='function'&&_soundEffective()
-     &&fr&&/[?&]muted=1/.test(fr.src)){
-   // Inside the tap gesture: swap muted-autoplay for the sound version.
-   unmountFeedEmbed(slide);slide.dataset.forceSound='1';
-   mountFeedEmbed(slide);return;}}
- // Douyin: no autoplay/mute API and remounting only resets it to the
- // paused poster, so a tap must fall through to the passthrough below
- // (centre hole already lets the play button take the first tap).
- else{
-  embedControl(slide,'play');
-  [350,1000].forEach(ms=>setTimeout(()=>{embedControl(slide,'play');
-   if(typeof embedSound==='function')embedSound(slide);},ms));}
- // Passthrough fallback: briefly drop the touch layer so a follow-up
- // tap lands on the platform's own play button if it is still paused
- // internally. Restores itself; swipes work again after the window.
- const layer=slide.querySelector('.feed-touch');
- if(layer){layer.style.pointerEvents='none';
-  layer.querySelectorAll('.ft-strip').forEach(el=>el.style.pointerEvents='none');
-  clearTimeout(layer._passT);
-  layer._passT=setTimeout(()=>{layer.style.pointerEvents='';
-   layer.querySelectorAll('.ft-strip').forEach(el=>el.style.pointerEvents='');},4000);}}
 function feedBindPause(item,sc){
  let x0=0,y0=0,t0=0,moved=false,hold=false,suppress=false,timer=null;
  const interactive=e=>e.target.closest&&e.target.closest('button,a,.ph-tag');
@@ -2317,7 +2250,7 @@ function feedBindPause(item,sc){
  sc.addEventListener('pointercancel',up,{passive:true});
  sc.addEventListener('click',e=>{
   if(suppress||moved||Date.now()-t0>400||interactive(e))return;
-  feedTapResume(item);});}
+  feedTogglePause(item);});}
 function feedBindItem(item){
  // Neighbours beyond +-1 stay lightweight (no image loads) but remain in
  // DOM so mounted players keep state within the +-5 retention window.
@@ -2457,13 +2390,10 @@ function _frameSound(fr){
     {event:'listening',id:1,channel:'widget'}),
     'https://www.youtube-nocookie.com');
    if(on){_ytCmd(fr,'unMute');_ytCmd(fr,'setVolume',[100]);_ytCmd(fr,'playVideo');}
-   else{_ytCmd(fr,'mute');
-    // Active-but-muted must still PLAY: mute-only left platform-paused
-    // videos stuck paused whenever sound was off or not yet unlocked.
-    if(_isActiveFrame(fr))_ytCmd(fr,'playVideo');}}
+   else _ytCmd(fr,'mute');}
   else if(kind==='tiktok'){
    if(on){_ttCmd(fr,'unMute');_ttCmd(fr,'play');}
-   else{_ttCmd(fr,'mute');if(_isActiveFrame(fr))_ttCmd(fr,'play');}}
+   else _ttCmd(fr,'mute');}
   // douyin/bili: state is baked into the mount URL; nothing to send.
  }catch(e){}}
 function embedSound(slide){
@@ -2512,44 +2442,20 @@ addEventListener('message',e=>{
  if(!isYt&&!isTt)return;
  document.querySelectorAll('iframe').forEach(fr=>{
   if(fr.contentWindow!==e.source)return;
-  const pausedState=(isYt&&d.event==='onStateChange'&&d.info===2)
-   ||(isTt&&d.type==='onStateChange'&&(d.value===2||d.value==='paused'));
-  const playingState=(isYt&&d.event==='onStateChange'&&d.info===1)
-   ||(isTt&&d.type==='onStateChange'&&(d.value===1||d.value==='playing'));
-  if(playingState&&fr.closest('#feed')){
-   const item=fr.closest('.feed-item');
-   if(item&&item.dataset.userPaused!=='1'&&!_mediaHold)
-    feedPauseIcon(item,'\u25b6','off');}
-  if(pausedState&&fr.closest('#feed')&&_isActiveFrame(fr)&&!_mediaHold){
-   const item=fr.closest('.feed-item');
-   if(item&&item.dataset.userPaused!=='1'){
-    feedPauseIcon(item,'\u25b6','on'); // site state follows platform
-    [150,700,1800].forEach(ms=>setTimeout(()=>{
-     if(fr.isConnected&&_isActiveFrame(fr)&&!_mediaHold){
-      // Resume muted first (unmuted play may be what was refused);
-      // the playing-state event then re-applies sound via _frameSound.
-      try{if(isYt)_ytCmd(fr,'mute');else _ttCmd(fr,'mute');}catch(e){}
-      const slide=fr.closest('.feed-slide');
-      if(slide)embedControl(slide,'play');}},ms));
-    return;}}
   // TikTok reports it is still muted while it should be audible:
   // one more unMute (iOS may still refuse without an in-frame tap).
   if(isTt&&d.type==='onMute'&&d.value===true&&
      _soundEffective()&&_isActiveFrame(fr)){
    setTimeout(()=>_frameSound(fr),350);}
   else _frameSound(fr);});});
-// Bilibili bakes mute into the URL: toggling remounts the current
-// feed one inside the gesture; detail ones reload in place. Douyin
-// is excluded: it ignores muted/autoplay, and remounting only resets
-// it to the paused poster (its sound is governed in-frame).
+// Douyin/Bilibili bake mute into the URL: toggling remounts the
+// current feed one inside the gesture; detail ones reload in place.
 function _remountCurrentForSound(){
  const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');
  if(item){const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
   if(slide&&slide.dataset.kind==='bili'
      &&slide.querySelector('iframe')){
-   unmountFeedEmbed(slide);
-   if(_soundEffective())slide.dataset.forceSound='1';
-   mountFeedEmbed(slide);return;}}
+   unmountFeedEmbed(slide);mountFeedEmbed(slide);return;}}
  document.querySelectorAll('iframe').forEach(fr=>{
   const kind=_frameKind(fr);
   if(kind==='bili'&&fr===_activeFrame&&fr.src){
@@ -2575,23 +2481,11 @@ function _unlockSound(ev){
  if(ev&&ev.target&&ev.target.closest&&ev.target.closest('#soundBtn'))return;
  _soundUnlocked=true;_soundUnlockAt=Date.now();
  _applySound();
- if(_soundPref){_remountCurrentForSound();feedSyncVideo();
-  // Players may not be ready at the gesture instant; re-apply so the
-  // first swipe reliably ends audible instead of staying muted.
-  [300,900,2000].forEach(ms=>setTimeout(()=>{
-   if(_soundEffective()){_applySound();feedSyncVideo();}},ms));}}
+ if(_soundPref){_remountCurrentForSound();feedSyncVideo();}}
 // First swipe / tap / key anywhere is the user activation browsers
 // require for audible playback; then the header speaker governs.
-// Capture phase + touchmove/wheel/click: a swipe that starts on an
-// overlay/button (stopPropagation) or is mostly movement still counts.
-// Touches landing INSIDE a cross-origin iframe never reach this page,
-// so an iframe taking focus (window blur + activeElement) also counts
-// as the user's first interaction with that video.
-['pointerdown','touchstart','touchmove','click','wheel','keydown'].forEach(ev=>
- addEventListener(ev,_unlockSound,{passive:true,capture:true}));
-addEventListener('blur',()=>setTimeout(()=>{
- const ae=document.activeElement;
- if(ae&&ae.tagName==='IFRAME')_unlockSound();},0));
+['pointerdown','touchstart','keydown'].forEach(ev=>
+ addEventListener(ev,_unlockSound,{passive:true}));
 _applySound();
 window.feedVideoMeta=function(v){
  // Hide the speaker when the clip provably has no audio track; unknown
@@ -2618,10 +2512,7 @@ function feedSyncVideo(){
    if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
       &&it.dataset.userPaused!=='1'&&!_mediaHold){
     // Swipe-to-play; returning to a retained player resumes in place.
-    if(mounted){embedControl(slide,'play');if(typeof embedSound==='function')embedSound(slide);
-     [400,1200,2600].forEach(ms=>setTimeout(()=>{embedControl(slide,'play');
-      if(typeof embedSound==='function')embedSound(slide);},ms));
-}
+    if(mounted){embedControl(slide,'play');if(typeof embedSound==='function'){embedSound(slide);[400,1200].forEach(ms=>setTimeout(()=>embedSound(slide),ms));}}
     else mountFeedEmbed(slide);
    }else if(mounted&&dist<=5&&viewMode==='feed'
       &&!document.body.classList.contains('feed-results')
@@ -2638,10 +2529,8 @@ function feedSyncVideo(){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
-    // Unmuted autoplay refused: fall back to muted for THIS clip only.
-    // Do not revoke the unlock: that undid the first-swipe unmute and
-    // left every following video silent. Next sync re-applies sound.
-    if(!v.muted){v.muted=true;v.play().catch(()=>{});}});
+    // Unmuted autoplay refused: fall back to muted so video still plays.
+    if(!v.muted){_soundUnlocked=false;v.muted=true;_applySound();v.play().catch(()=>{});}});
   }else if(!v.paused)v.pause();});}
 window.feedGo=function(dir){
  if(!_feedList.length)return;
@@ -3133,8 +3022,6 @@ function renderMd(el,text){
   if(!MD_IFRAME_OK.test(f.getAttribute('src')||'')){f.remove();return;}
   f.setAttribute('loading','lazy');f.setAttribute('allowfullscreen','');
   f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
-  if(/open\.douyin\.com/.test(f.getAttribute('src')||''))
-   f.setAttribute('referrerpolicy','unsafe-url');
   if(!f.parentElement.classList.contains('md-video')){
    const w=document.createElement('div');w.className='md-video';
    f.replaceWith(w);w.appendChild(f);}});
