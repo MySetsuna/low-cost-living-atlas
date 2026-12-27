@@ -1017,6 +1017,22 @@ body.feed-settings-open header{z-index:2900}
 .plan-row .ic2{color:var(--brand);display:inline-flex;margin-top:1px}
 .plan-row .grow{flex:1;min-width:0}
 .plan-row .meta{display:block}
+/* v20261227p agent live tools trace + find/timeline differentiation */
+.tool-trace{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.tool-trace .hd{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.tool-chip{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--ink);background:var(--surface)}
+.tool-chip .ic{width:12px;height:12px;color:var(--brand)}
+.tool-chip.off{opacity:.55}.tool-chip.off .ic{color:var(--muted)}
+.tl{display:flex;flex-direction:column}
+.tl-row{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl-row:first-child{border-top:0}
+.tl-time{flex:0 0 52px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--brand);font-size:14px;padding-top:1px}
+.tl-body{flex:1;min-width:0;font-size:13.5px;line-height:1.5}
+.tl-body .meta{display:block}
+.budget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.budget-grid .b{border:1px solid var(--line);border-radius:var(--r-md);padding:9px 11px;background:var(--surface)}
+.budget-grid .b b{display:block;font-size:15px}
+.budget-grid .b span{font-size:12px;color:var(--muted)}
 .galgame{position:relative;border-radius:20px;overflow:hidden;background:#10160e;color:#fff;box-shadow:var(--shadow);margin:2px 0 0 36px}
 @media(max-width:640px){.galgame{margin-inline-start:0}}
 .galgame .gal-bg{width:100%;height:min(52dvh,430px);object-fit:cover;display:block;opacity:.92}
@@ -1237,7 +1253,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227o</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227p</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1285,7 +1301,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227o";
+const _loaded={};const ASSET_V="20261227p";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -2559,43 +2575,69 @@ function optionGroup(question,options){const w=document.createElement('div');w.c
  w.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{w.remove();agentSend(options[i][2]||options[i][0],options[i][0]);});
  $('#chatLog').appendChild(w);w.scrollIntoView({behavior:'smooth',block:'nearest'});return w;}
 function askOptions(){const t=agTxt();optionGroup(t.optQ[0],t.optBudget);optionGroup(t.optQ[1],t.optLife);}
-// Live public sources (CORS-friendly only): Wikipedia, Wikivoyage,
-// Open-Meteo weather, GDELT news. Each result carries source + date;
-// failures are silent — local data remains the ground truth.
+// ===== Agent live search tools (v20261227p) =====
+// Real retrieval tools the Agent actually calls, in parallel, CORS-friendly
+// public sources only: Wikipedia search, Wikivoyage search, GDELT news,
+// Open-Meteo live weather, plus Douyin/TikTok/X/Telegram official public
+// search entries (labelled as entries, not fetched content) and, in the
+// find/plan flows, OpenStreetMap Overpass POIs. Every run records a trace
+// (tool, ok, result count, date) that is shown to the user and fed to the
+// model; failures degrade honestly, local data stays the ground truth.
+async function toolFetchJson(url){
+ const c=new AbortController();const iv=setTimeout(()=>c.abort(),6000);
+ try{const r=await fetch(url,{signal:c.signal});if(!r.ok)return null;return await r.json();}
+ catch(e){return null;}finally{clearTimeout(iv);}}
 async function liveSearch(place,query){
- const out=[];const today=new Date().toISOString().slice(0,10);
- const get=async url=>{const c=new AbortController();const iv=setTimeout(()=>c.abort(),6000);
-  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)return null;return await r.json();}
-  catch(e){return null;}finally{clearTimeout(iv);}};
+ const out=[];const trace=[];const today=new Date().toISOString().slice(0,10);
  const q=encodeURIComponent((place&&(place.nameEn||place.name))||query||'');
  const zh=S&&S.state.lang==='zh-CN';
+ const run=async(tool,label,fn)=>{const t0=Date.now();
+  try{const items=(await fn())||[];items.forEach(x=>out.push(x));
+   trace.push({tool:tool,label:label,ok:items.length>0,n:items.length,ms:Date.now()-t0,date:today});}
+  catch(e){trace.push({tool:tool,label:label,ok:false,n:0,ms:Date.now()-t0,date:today});}};
+ const wikiItems=(host,source)=>async()=>{
+  const j=await toolFetchJson('https://'+host+'/w/api.php?action=query&list=search&srsearch='+q+'&srlimit=2&format=json&origin=*');
+  return ((j&&j.query&&j.query.search)||[]).map(x=>({title:x.title,
+   url:'https://'+host+'/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),
+   source:source,date:(x.timestamp||'').slice(0,10),
+   snippet:String(x.snippet||'').replace(/<[^>]+>/g,'').slice(0,140)}));};
  const jobs=[
-  get('https://'+(zh?'zh':'en')+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+q+'&srlimit=2&format=json&origin=*')
-   .then(j=>{((j&&j.query&&j.query.search)||[]).forEach(x=>out.push({title:x.title,
-     url:'https://'+(zh?'zh':'en')+'.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),
-     source:'Wikipedia',date:(x.timestamp||'').slice(0,10),
-     snippet:String(x.snippet||'').replace(/<[^>]+>/g,'').slice(0,140)}));}),
-  get('https://en.wikivoyage.org/w/api.php?action=query&list=search&srsearch='+q+'&srlimit=2&format=json&origin=*')
-   .then(j=>{((j&&j.query&&j.query.search)||[]).forEach(x=>out.push({title:x.title,
-     url:'https://en.wikivoyage.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),
-     source:'Wikivoyage',date:(x.timestamp||'').slice(0,10),
-     snippet:String(x.snippet||'').replace(/<[^>]+>/g,'').slice(0,140)}));}),
-  get('https://api.gdeltproject.org/api/v2/doc/doc?query='+q+'&mode=ArtList&maxrecords=3&sort=DateDesc&format=json')
-   .then(j=>{((j&&j.articles)||[]).slice(0,2).forEach(a=>out.push({title:a.title||'',url:a.url||'',
-     source:'GDELT · '+(a.domain||'news'),date:String(a.seendate||'').replace(/(\d{4})(\d{2})(\d{2}).*/,'$1-$2-$3'),snippet:''}));})
+  run('wikipedia','Wikipedia',wikiItems((zh?'zh':'en')+'.wikipedia.org','Wikipedia')),
+  run('wikivoyage','Wikivoyage',wikiItems('en.wikivoyage.org','Wikivoyage')),
+  run('gdelt',at('toolNews')+' · GDELT',async()=>{
+   const j=await toolFetchJson('https://api.gdeltproject.org/api/v2/doc/doc?query='+q+'&mode=ArtList&maxrecords=3&sort=DateDesc&format=json');
+   return ((j&&j.articles)||[]).slice(0,2).map(a=>({title:a.title||'',url:a.url||'',
+    source:'GDELT · '+(a.domain||'news'),
+    date:String(a.seendate||'').replace(/(\d{4})(\d{2})(\d{2}).*/,'$1-$2-$3'),snippet:''}));})
  ];
- if(place&&place.lat!=null)jobs.push(
-  get('https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lng+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto')
-   .then(j=>{if(j&&j.current)out.push({title:D.displayName(place,S.state.lang)+' '+j.current.temperature_2m+'°C · '+j.current.relative_humidity_2m+'%',
-     url:'https://open-meteo.com/',source:'Open-Meteo',date:today,snippet:''});}));
+ if(place&&place.lat!=null)jobs.push(run('weather',at('toolWeather'),async()=>{
+  const j=await toolFetchJson('https://api.open-meteo.com/v1/forecast?latitude='+place.lat+'&longitude='+place.lng+'&current=temperature_2m,relative_humidity_2m,wind_speed_10m&timezone=auto');
+  if(!j||!j.current)return [];
+  return [{title:D.displayName(place,S.state.lang)+' '+j.current.temperature_2m+'°C',
+   url:'https://open-meteo.com/',source:'Open-Meteo',date:today,
+   snippet:j.current.relative_humidity_2m+'% · '+j.current.wind_speed_10m+' km/h'}];}));
+ if(place)jobs.push(run('social',at('toolSocial'),async()=>
+  socialLinks(place).map(x=>({title:at('socialSearch')+' · '+D.displayName(place,S.state.lang),
+   url:x.links[0][1],source:x.name,date:today,snippet:at('socialSearchNote')}))));
  await Promise.allSettled(jobs);
- if(place){socialLinks(place).forEach(x=>out.push({title:at('socialSearch')+' · '+D.displayName(place,S.state.lang),
-  url:x.links[0][1],source:x.name,date:today,snippet:at('socialSearchNote')}));}
- return out.filter(x=>x.title&&x.url).slice(0,9);}
-function renderSources(list){if(!list||!list.length)return null;
+ const res=out.filter(x=>x.title&&x.url).slice(0,10);
+ res.trace=trace;res.fetchedAt=new Date().toISOString();
+ return res;}
+function toolTraceHtml(trace){
+ if(!trace||!trace.length)return '';
+ const date=(trace[0]&&trace[0].date)||'';
+ return '<div class="tool-trace"><span class="hd">'+agIcon('spark')+at('toolsHd')+(date?' · '+date:'')+'</span>'+
+  trace.map(x=>'<span class="tool-chip'+(x.ok?'':' off')+'">'+agIcon(x.ok?'check':'info')+_escA(x.label)+' · '+(x.ok?at('toolItems',{n:x.n}):at('toolFail'))+'</span>').join('')+'</div>';}
+function liveContextText(live){
+ return (live||[]).map(x=>x.source+' '+(x.date||'')+': '+x.title+(x.snippet?' — '+x.snippet:'')+' ('+x.url+')').join('\n');}
+function renderSources(list){
+ const trace=list&&list.trace;
+ if((!list||!list.length)&&!trace)return null;
  const w=document.createElement('div');w.className='srcrow';
- w.innerHTML='<div class="hd">'+agTxt().liveHd+'</div>'+list.map(x=>
-  '<a href="'+_escA(x.url)+'" target="_blank" rel="noopener"><span class="from">'+_escA(x.source)+(x.date?' · '+x.date:'')+'</span><span>'+_escA(x.title)+(x.snippet?' <span class="sn">'+_escA(x.snippet)+'</span>':'')+'</span></a>').join('');
+ w.innerHTML=toolTraceHtml(trace)+'<div class="hd">'+agTxt().liveHd+'</div>'+
+  ((list||[]).length?list.map(x=>
+   '<a href="'+_escA(x.url)+'" target="_blank" rel="noopener"><span class="from">'+_escA(x.source)+(x.date?' · '+x.date:'')+'</span><span>'+_escA(x.title)+(x.snippet?' <span class="sn">'+_escA(x.snippet)+'</span>':'')+'</span></a>').join('')
+   :'<p class="meta">'+at('liveEmpty')+'</p>');
  $('#chatLog').appendChild(w);return w;}
 // In-chat media: photo strip + map card + click-to-load video.
 function mediaCard(place,media){const want=media||['photos','map','video'];
@@ -2644,7 +2686,7 @@ function renderRecCards(recs){
 // reply shape via a structured directive (AtlasAgent.parseDirective).
 // Cards/map/video/options/sources render ONLY when the directive asks for
 // them. The keyword template below runs only with no model connected.
-async function llmDirective(text,intent){
+async function llmDirective(text,intent,live){
  const catalog=PLACES.map(pl=>placeSlug(pl)+'|'+(pl.nameEn||pl.name)+'|'+pl.name+'|'+pl.country+'|~CNY'+pl.costMid+'/mo|'+pl.tag+'|'+(pl.subTags||[]).join('/')).join('\n');
  const sys='You are the Low-Cost Living Atlas agent: a calm, practical mentor for living well on little money. '+
   'First understand what the user actually wants, then decide the reply shape yourself. '+
@@ -2667,7 +2709,8 @@ async function llmDirective(text,intent){
   {maxTokens:1100,temperature:0.5});
  return r.ok?r.text:null;}
 async function agentSendLLM(text,intent,think){
- const raw=await llmDirective(text,intent).catch(()=>null);
+ const live=intent.place?await liveSearch(intent.place,text).catch(()=>[]):[];
+ const raw=await llmDirective(text,intent,live).catch(()=>null);
  think.stop();
  if(raw==null){chatMsg('agent',agTxt().llmFail,{src:agTxt().aiSrc});return;}
  const d=AtlasAgent.parseDirective(raw,PLACES.map(placeSlug));
@@ -2683,7 +2726,7 @@ async function agentSendLLM(text,intent,think){
      freedomMonths:Math.floor(savings()/(x.place.costMid||3000))})));
    let mediaShown=0;
    for(const x of chosen){if(x.media.length&&mediaShown<2){if(mediaCard(x.place,x.media))mediaShown++;}}}
- if(d.sources){const live=await liveSearch(chosen.length?chosen[0].place:null,text).catch(()=>[]);renderSources(live);}
+ if(d.sources||live.length)renderSources(live.length?live:await liveSearch(chosen.length?chosen[0].place:null,text).catch(()=>[]));
  if(d.mode==='clarify'&&d.options.length)
    optionGroup(d.optionsQuestion||d.reply,d.options.map(o=>[o.label,o.sub,o.value]));
  else if(d.followups.length)suggestRow(d.followups);}
@@ -2723,18 +2766,56 @@ function poiRow(x){const dir=(x.lat!=null)?'https://www.openstreetmap.org/direct
  (x.url?'<a href="'+_escA(x.url)+'" target="_blank" rel="noopener">'+agIcon('info')+'OpenStreetMap</a>':'')+'</span></span></div>';}
 function planSection(icon,title,rows){if(!rows.length)return '';
  return '<section class="plan-sec"><h4>'+agIcon(icon)+title+'</h4>'+rows.join('')+'</section>';}
-function renderPlanCard(p,pois){
- const by=cats=>pois.filter(x=>cats.includes(x.cat)).slice(0,5);
+// Find mode: shops/supplies/scenery/help/contacts directory (nearest first,
+// tap-to-navigate/call). Plan mode: a timed itinerary + budget split.
+// The two modes share retrieved POIs but never the same presentation.
+function deepRows(p,cats){
+ const rows=[];
+ cats.forEach(c=>((p.deep&&p.deep[c])||[]).slice(0,3).forEach(it=>{
+  rows.push('<div class="plan-row"><span class="ic2">'+agIcon('shop')+'</span><span class="grow"><b>'+_escA(it.name)+'</b>'+
+   '<span class="meta">'+_escA([it.detail,it.price,it.when].filter(Boolean).join(' · '))+'</span>'+
+   (it.source?'<span class="poi-actions"><a href="'+_escA(it.source)+'" target="_blank" rel="noopener">'+agIcon('info')+at('sourcesTitle')+'</a></span>':'')+
+   '</span></div>');}));
+ return rows;}
+function renderFindCard(p,pois){
+ const by=cats=>pois.filter(x=>cats.includes(x.cat)).slice(0,6);
  const contacts=pois.filter(x=>x.phone||x.website).slice(0,6);
- const route=(routeState&&routeState.placeKey===(p.nameEn||p.name)&&routeState.stops.length)?routeState.stops.map(sp=>sp.poi):(window.AtlasTreasure?AtlasTreasure.dayRoute(pois):[]);
  const w=document.createElement('div');w.className='plan-card';
  w.innerHTML=
-  planSection('pin',at('planPins'),(route.length?route:pois.slice(0,5)).map(poiRow))+
   planSection('shop',at('planShops'),by(['market','shop','food']).map(poiRow))+
+  planSection('shop',at('findDeepHd'),deepRows(p,['food','gig']))+
   planSection('mountain',at('planScenery'),by(['park','beach','sight','temple']).map(poiRow))+
-  planSection('help',at('planHelp'),by(['medical','station','library','temple']).map(poiRow))+
+  planSection('help',at('planHelp'),by(['medical','station','library']).map(poiRow))+
   planSection('phone',at('planContacts'),contacts.length?contacts.map(poiRow):['<p class="meta">'+at('noContact')+'</p>']);
  $('#chatLog').appendChild(w);w.scrollIntoView({behavior:'smooth',block:'nearest'});return w;}
+function planStops(p,pois){
+ if(routeState&&routeState.placeKey===(p.nameEn||p.name)&&routeState.stops.length)
+  return routeState.stops.map(sp=>({poi:sp.poi,time:sp.time,stay:sp.stay||60}));
+ const route=window.AtlasTreasure?AtlasTreasure.dayRoute(pois):pois.slice(0,6);
+ let mins=8*60+30;
+ return route.map(x=>{const stay=x.cat==='food'||x.cat==='market'?60:75;
+  const time=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+  mins+=stay+30;return {poi:x,time:time,stay:stay};});}
+function renderTimelineCard(p,pois){
+ const stops=planStops(p,pois);
+ const daily=Math.max(1,Math.round((p.costMid||3000)/30));
+ const split=[[at('budgetStay'),0.4],[at('budgetFood'),0.35],[at('budgetMove'),0.1],[at('budgetMisc'),0.15]];
+ const rows=stops.map((sp,i)=>{
+  const x=sp.poi;const nx=stops[i+1]&&stops[i+1].poi;
+  const leg=(nx&&x.lat!=null&&nx.lat!=null)?AtlasTreasure.distM(x.lat,x.lng,nx.lat,nx.lng):null;
+  const dir=(x.lat!=null)?'https://www.openstreetmap.org/directions?to='+x.lat+'%2C'+x.lng:null;
+  return '<div class="tl-row"><span class="tl-time">'+_escA(sp.time)+'</span><span class="tl-body"><b>'+AtlasTreasure.iconOf(x.cat)+' '+_escA(x.name)+'</b>'+
+   '<span class="meta">'+at('poi_'+x.cat)+(x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+
+   ' · '+at('routeStay',{n:sp.stay})+(x.opening?' · '+_escA(x.opening):'')+
+   (leg!=null?' · '+at('walkNext',{d:AtlasTreasure.fmtDist(leg)}):'')+'</span>'+
+   '<span class="poi-actions">'+(dir?'<a href="'+dir+'" target="_blank" rel="noopener">'+agIcon('pin')+at('directions')+'</a>':'')+
+   (x.phone?'<a href="tel:'+_escA(String(x.phone).replace(/[^+0-9]/g,''))+'">'+agIcon('phone')+_escA(x.phone)+'</a>':'')+
+   (x.website?'<a href="'+_escA(x.website)+'" target="_blank" rel="noopener">'+agIcon('info')+at('websiteBtn')+'</a>':'')+'</span></span></div>';});
+ const w=document.createElement('div');w.className='plan-card';
+ w.innerHTML=planSection('calendar',at('planDay'),['<div class="tl">'+rows.join('')+'</div>'])+
+  planSection('wallet',at('budgetHd'),['<div class="budget-grid">'+
+   split.map(b=>'<div class="b"><b>¥'+Math.round(daily*b[1])+'</b><span>'+b[0]+'</span></div>').join('')+'</div>']);
+ $('#chatLog').appendChild(w);w.scrollIntoView({behavior:'smooth',block:'nearest'});return stops;}
 function planContext(p,pois){
  const deep=p.deep?Object.keys(p.deep).map(c=>c+': '+(p.deep[c]||[]).slice(0,3).map(x=>x.name+(x.price?' ('+x.price+')':'')).join('; ')).join('\n'):'';
  const poiTx=pois.slice(0,30).map(x=>x.name+' ['+x.cat+']'+(x.dist!=null?' '+x.dist+'m':'')+(x.phone?' tel '+x.phone:'')+(x.website?' '+x.website:'')+(x.opening?' '+x.opening:'')).join('\n');
@@ -2742,26 +2823,54 @@ function planContext(p,pois){
 async function agentPlacePlan(i,mode,queryText){
  const p=PLACES[i];if(!p||!booted)return;
  openAgentFull();$('#simZone').innerHTML='';
+ const custom=!!queryText;
  const label=queryText||at(mode==='find'?'findAsk':'planAsk',{place:D.displayName(p,S.state.lang)});
  chatMsg('user',label);
  const think=thinkingMsg();
  try{await ensureAgent();}catch(e){}
- let pois=[];
- try{const d=await AtlasTreasure.fetchPOIs(p);pois=(d&&d.pois)||[];}catch(e){}
- const live=await liveSearch(p,label).catch(()=>[]);
+ // Live tools in parallel: fresh Overpass POIs (force, 15s cap then cache)
+ // + Wikipedia/Wikivoyage/GDELT/weather/social entries via liveSearch.
+ const poiP=(async()=>{
+  try{
+   const fresh=await Promise.race([
+    AtlasTreasure.fetchPOIs(p,{force:true}),
+    new Promise(res=>setTimeout(()=>res(null),15000))]);
+   if(fresh&&fresh.pois&&fresh.pois.length)return fresh;
+  }catch(e){}
+  try{return await AtlasTreasure.fetchPOIs(p);}catch(e){return null;}})();
+ const [poiData,live]=await Promise.all([poiP,liveSearch(p,label).catch(()=>[])]);
+ const pois=(poiData&&poiData.pois)||[];
+ if(live&&live.trace)live.trace.push({tool:'overpass',label:at('toolPoi')+' · OpenStreetMap',
+  ok:pois.length>0,n:pois.length,date:new Date().toISOString().slice(0,10)});
  think.stop();
- mediaCard(p,['photos','map','video']);
- renderPlanCard(p,pois);
+ mediaCard(p,mode==='find'?['photos','map']:['photos','map','video']);
+ let stops=null;
+ if(!custom&&mode==='find')renderFindCard(p,pois);
+ else if(!custom)stops=renderTimelineCard(p,pois);
  renderSources(live);
+ const liveTx=liveContextText(live);
+ const ctx=planContext(p,pois)+(liveTx?'\nLive retrieved just now (cite source+date when used):\n'+liveTx:'');
  if(hasLLM()){
-  const ans=await llmChatAnswer(label+'\nStructure briefly: today route with pins, shops/supplies, scenery, where to get help, contacts (only phones given in context, never invent), budget note, one next step.',planContext(p,pois)).catch(()=>null);
-  if(ans){await streamMsg(ans,at('aiPlan'));return;}
+  const ask=custom?label
+   :mode==='find'
+    ?label+'\nAnswer as a shopping/supplies directory, NOT an itinerary: nearest market/shop/food first with distances, what to buy where, scenery worth the trip, where to get help, contacts (only phones given in context, never invent). No timeline, no budget table.'
+    :label+'\nAnswer as a timed one-day itinerary, NOT a directory: follow the stop times given in context, weave in the live weather/news, end with the daily budget split from the figures given. Do not list every shop.';
+  const stopTx=stops?'\nTimeline stops: '+stops.map(sp=>sp.time+' '+sp.poi.name+' ['+sp.poi.cat+'] stay '+sp.stay+'min').join('; '):'';
+  const ans=await llmChatAnswer(ask,ctx+stopTx).catch(()=>null);
+  if(ans){await streamMsg(ans,at('aiPlan'));suggestRow(agTxt().follow);return;}
   chatMsg('agent',agTxt().llmFail,{src:at('aiPlan')});return;}
- const ap=window.AtlasGame?AtlasGame.agentPlan(p,day||{money:0,self:20},savings()):null;
- const lines=ap?ap.lines.map(l=>l.agent+': '+l.text):[];
- if(ap&&ap.plan.length)lines.push(at('planExecute')+': '+ap.plan.map(x=>x.label).join(' → '));
- lines.push(AtlasAgent.askAgent(p,queryText||'',simLive));
- await streamMsg(lines.join('\n'),at('localPlan'));
+ // No model: present the actually retrieved results, no template lines.
+ const weather=(live||[]).find(x=>x.source==='Open-Meteo');
+ let summary;
+ if(custom)summary=at('askLiveSummary',{n:(live||[]).length});
+ else if(mode==='find'){
+  const near=pois.find(x=>['market','shop','food'].includes(x.cat))||pois[0];
+  summary=pois.length?at('findSummary',{place:D.displayName(p,S.state.lang),n:pois.length,near:near?near.name:''})
+   :at('liveEmpty');}
+ else summary=at('planSummary',{stops:stops?stops.length:0,
+  daily:Math.round((p.costMid||3000)/30),monthly:p.costMid||3000,
+  weather:weather?weather.title+' · '+weather.snippet:''});
+ await streamMsg(summary,at('localPlan'));
  suggestRow(agTxt().follow);}
 function agentPlaceAsk(i){const el=document.getElementById('detailAsk');const q=el?el.value.trim():'';if(!q)return;agentPlacePlan(i,'plan',q);}
 function agentPoiPlan(id){if(!cur||!treasureData)return;const x=treasureData.pois.find(y=>y.id===id);if(!x)return;
