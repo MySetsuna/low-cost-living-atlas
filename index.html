@@ -798,6 +798,36 @@ details.agentinfo summary{cursor:pointer;font-weight:700}
 .msg .src{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:11px;color:var(--muted);letter-spacing:.02em}
 .msg .src .ic{width:12px;height:12px}
 .msg.user{align-self:flex-end;background:color-mix(in oklch,var(--brand) 15%,var(--surface));color:var(--ink);border-radius:18px 18px 5px 18px;padding:9px 15px;max-width:84%}
+/* v20261227s AI markdown replies: tables, lists, images, video embeds */
+.msg .txt.md{white-space:normal;overflow-wrap:anywhere}
+.msg .txt.md>:first-child{margin-top:0}.msg .txt.md>:last-child{margin-bottom:0}
+.msg .txt.md p{margin:0 0 9px}
+.msg .txt.md h1,.msg .txt.md h2,.msg .txt.md h3,.msg .txt.md h4{margin:14px 0 6px;line-height:1.35;font-weight:800}
+.msg .txt.md h1{font-size:19px}.msg .txt.md h2{font-size:17px}.msg .txt.md h3{font-size:15.5px}.msg .txt.md h4{font-size:14.5px}
+.msg .txt.md ul,.msg .txt.md ol{margin:0 0 9px;padding-inline-start:22px}
+.msg .txt.md li{margin:3px 0}
+.msg .txt.md a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.msg .txt.md strong{font-weight:800}
+.msg .txt.md blockquote{margin:0 0 9px;padding:2px 12px;border-inline-start:3px solid var(--brand);color:var(--muted)}
+.msg .txt.md code{background:color-mix(in oklch,var(--brand) 10%,var(--surface));border-radius:6px;padding:1px 5px;font-size:.92em}
+.msg .txt.md pre{background:color-mix(in oklch,var(--brand) 8%,var(--surface));border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow-x:auto;margin:0 0 9px}
+.msg .txt.md pre code{background:none;padding:0}
+.msg .txt.md hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.msg .txt.md .md-table{overflow-x:auto;margin:0 0 10px;border:1px solid var(--line);border-radius:12px}
+.msg .txt.md table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.45}
+.msg .txt.md th,.msg .txt.md td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top;white-space:normal}
+.msg .txt.md th{background:color-mix(in oklch,var(--brand) 10%,var(--surface));font-weight:800;white-space:nowrap}
+.msg .txt.md tr:last-child td{border-bottom:0}
+.msg .txt.md img{max-width:100%;height:auto;border-radius:14px;display:block;margin:6px 0 10px}
+.msg .txt.md .md-video{position:relative;width:100%;max-width:560px;margin:6px auto 10px;border-radius:14px;overflow:hidden;background:#000}
+.msg .txt.md .md-video iframe,.msg .txt.md .md-video video{display:block;width:100%;aspect-ratio:16/9;border:0}
+.msg .txt.md .md-video.vert{max-width:360px}
+.msg .txt.md .md-video.vert iframe,.msg .txt.md .md-video.vert video{aspect-ratio:9/16;max-height:72vh}
+#simAskA.md{white-space:normal}
+#simAskA.md table{border-collapse:collapse;font-size:13.5px}
+#simAskA.md th,#simAskA.md td{padding:6px 9px;border:1px solid var(--line);text-align:start}
+#simAskA.md img{max-width:100%;border-radius:12px}
+
 [dir=rtl] .msg.user{align-self:flex-start}
 .thinking{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13.5px}
 /* v20261227n atlas thinking: compass needle + sprout + dashed treasure route */
@@ -1266,7 +1296,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227r</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227s</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1314,7 +1344,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227r";
+const _loaded={};const ASSET_V="20261227s";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1356,7 +1386,7 @@ function ensureAgent(){ensureLocales(true);if(window.AtlasAgent)return Promise.r
  if(_agentP)return _agentP;
  _agentP=Promise.all([ensureFull(),ensurePhotos(),ensureTreasure(),
    loadScript('agent-i18n/'+S.state.lang+'.js')])
-  .then(()=>loadAll(['game.js','agent.js','runtime.js']))
+  .then(()=>loadAll(['vendor/marked.min.js','vendor/purify.min.js','game.js','agent.js','runtime.js']))
   .then(()=>{if(window.AtlasAgent)AtlasAgent.setLang(S.state.lang);});
  return _agentP;}
 function ensureDetail(){return Promise.all([ensureFull(),ensurePhotos(),ensureSources(),ensureAgent(),ensureLocales(true),loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').catch(()=>{})]);}
@@ -2591,11 +2621,66 @@ function spinSvg(){return '<svg class="atlas-spin" viewBox="0 0 48 48" aria-hidd
  +'<circle class="as-dot" cx="24" cy="24" r="2.1"/>'
  +'<path class="as-spark" d="M39 4.5v5M36.5 7h5"/>'
  +'</svg>';}
+
+// ===== AI reply rendering (v20261227s): marked + DOMPurify, locally bundled.
+// Tables/lists/images render; video links (YouTube/Bilibili/Douyin/TikTok/
+// mp4) become embeds. Model JSON must never reach the screen raw.
+function cleanAiText(t){return String(t||'').replace(/�/g,'')
+ .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'')
+ .replace(/\\n/g,'\n').replace(/\\t/g,'\t').trim();}
+function mdVideoEmbed(url){
+ const u=String(url||'');
+ let m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+ if(m)return {src:'https://www.youtube-nocookie.com/embed/'+m[1],vert:/shorts\//.test(u)};
+ m=u.match(/bilibili\.com\/video\/(BV[A-Za-z0-9]+)/);
+ if(m)return {src:'https://player.bilibili.com/player.html?isOutside=true&bvid='+m[1]+'&p=1&danmaku=0',vert:false};
+ m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
+ if(m)return {src:'https://open.douyin.com/player/video?vid='+m[1],vert:true};
+ m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
+ if(m)return {src:'https://www.tiktok.com/embed/v2/'+m[1],vert:true};
+ if(/\.(mp4|webm)(\?|$)/i.test(u))return {file:u,vert:false};
+ return null;}
+const MD_IFRAME_OK=/^https:\/\/(www\.youtube-nocookie\.com|player\.bilibili\.com|open\.douyin\.com|www\.tiktok\.com)\//;
+function renderMd(el,text){
+ if(!el)return;const clean=cleanAiText(text);
+ if(!window.marked||!window.DOMPurify){el.classList.remove('md');el.textContent=clean;return;}
+ let html;
+ try{html=marked.parse(clean,{gfm:true,breaks:true});}
+ catch(e){el.classList.remove('md');el.textContent=clean;return;}
+ html=DOMPurify.sanitize(html,{ADD_TAGS:['iframe','video','source'],
+  ADD_ATTR:['allow','allowfullscreen','loading','controls','poster','target','rel','frameborder']});
+ el.innerHTML=html;el.classList.add('md');
+ // Only whitelisted embed hosts survive; anything else is dropped.
+ el.querySelectorAll('iframe').forEach(f=>{
+  if(!MD_IFRAME_OK.test(f.getAttribute('src')||'')){f.remove();return;}
+  f.setAttribute('loading','lazy');f.setAttribute('allowfullscreen','');
+  f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
+  if(!f.parentElement.classList.contains('md-video')){
+   const w=document.createElement('div');w.className='md-video';
+   f.replaceWith(w);w.appendChild(f);}});
+ el.querySelectorAll('video').forEach(v=>{v.setAttribute('controls','');v.setAttribute('preload','metadata');
+  if(!v.parentElement.classList.contains('md-video')){
+   const w=document.createElement('div');w.className='md-video';v.replaceWith(w);w.appendChild(v);}});
+ // Video links -> embeds (bare URL or markdown link alike).
+ el.querySelectorAll('a[href]').forEach(a=>{
+  const emb=mdVideoEmbed(a.getAttribute('href'));
+  if(emb){const w=document.createElement('div');w.className='md-video'+(emb.vert?' vert':'');
+   w.innerHTML=emb.file?'<video controls preload="metadata" src="'+_escA(emb.file)+'"></video>'
+    :'<iframe loading="lazy" allowfullscreen allow="accelerometer; autoplay; encrypted-media; picture-in-picture" src="'+_escA(emb.src)+'"></iframe>';
+   const host=a.closest('p,li')||a;
+   if(host!==a&&host.textContent.trim()===a.textContent.trim())host.replaceWith(w);
+   else a.replaceWith(w);return;}
+  a.setAttribute('target','_blank');a.setAttribute('rel','noopener');});
+ el.querySelectorAll('img').forEach(im=>{im.setAttribute('loading','lazy');im.setAttribute('decoding','async');});
+ el.querySelectorAll('table').forEach(tb=>{
+  if(tb.parentElement.classList.contains('md-table'))return;
+  const w=document.createElement('div');w.className='md-table';tb.replaceWith(w);w.appendChild(tb);});
+}
 const chatHistory=[];
 function hasLLM(){return !!(window.AtlasLLM&&AtlasLLM.hasKey());}
 function chatMsg(who,text,opts){opts=opts||{};const d=document.createElement('div');d.className='msg '+who;
  if(who==='agent'){d.innerHTML='<span class="ava">'+agIcon('spark')+'</span><div class="body"><div class="txt"></div>'+(opts.src?'<span class="src">'+agIcon('info')+opts.src+'</span>':'')+'</div>';
-  d.querySelector('.txt').textContent=text;}
+  renderMd(d.querySelector('.txt'),text);}
  else d.textContent=text;
  $('#chatLog').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});
  if(text)chatHistory.push({role:who==='user'?'user':'assistant',content:String(text).slice(0,600)});
@@ -2618,10 +2703,12 @@ function thinkingMsg(){const d=document.createElement('div');d.className='msg ag
  return {el:d,stop(){clearInterval(iv);d.remove();}};}
 async function streamMsg(text,src){const d=chatMsg('agent','',{src:src});const el=d.querySelector('.txt');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduced||text.length<40){el.textContent=text;}
- else{const step=Math.max(2,Math.round(text.length/90));let i=0;
-  await new Promise(res=>{const iv=setInterval(()=>{i=Math.min(text.length,i+step);el.textContent=text.slice(0,i);
-   if(i>=text.length){clearInterval(iv);res();}},24);});}
+ const clean=cleanAiText(text);
+ if(reduced||clean.length<40){renderMd(el,clean);}
+ else{el.classList.remove('md');const step=Math.max(2,Math.round(clean.length/90));let i=0;
+  await new Promise(res=>{const iv=setInterval(()=>{i=Math.min(clean.length,i+step);el.textContent=clean.slice(0,i);
+   if(i>=clean.length){clearInterval(iv);res();}},24);});
+  renderMd(el,clean);}
  chatHistory.push({role:'assistant',content:String(text).slice(0,600)});
  return d;}
 function suggestRow(items){const w=document.createElement('div');w.className='suggest';
@@ -2759,14 +2846,14 @@ async function llmDirective(text,intent,live){
   'simulate = the user explicitly wants to experience/plan living in one specific place: exactly 1 place and a duration. '+
   'sources=true only when live/current public information matters. followups: 0-3 short next messages the user might send, only when useful. '+
   'Never invent slugs, prices, rents or visas; figures only from the catalog/context. Costs are Dec 2026 frugal single-person estimates incl. rent; visa notes are general information, not legal advice; local work usually needs a permit, remote income first. '+
-  'Write reply, reasons, options and followups in language '+(S?S.state.lang:'en')+'. Lead with the conclusion, be concrete and warm, no template filler. Remember earlier turns.';
+  'Write reply, reasons, options and followups in language '+(S?S.state.lang:'en')+'. The reply may use Markdown (headings, lists, tables, image/video links) and is rendered as such; keep it under about 550 words so the JSON always closes. Lead with the conclusion, be concrete and warm, no template filler. Remember earlier turns.';
  const hints='User savings about CNY '+savings()+'. Parsed hints (not decisions): duration '+intent.duration+
   (intent.budget?', budget CNY '+intent.budget+'/month':'')+(intent.prefs.length?', prefs '+intent.prefs.join(','):'')+
   (intent.regions.length?', regions '+intent.regions.join(','):'')+
   (intent.place?', mentioned place slug '+placeSlug(intent.place):'')+'.\nCatalog (slug|nameEn|name|country|cost|tag|subTags):\n'+catalog;
  const hist=chatHistory.slice(-10).filter(m=>m.content&&m.content!==text);
  const r=await AtlasLLM.chat([{role:'system',content:sys}].concat(hist,[{role:'user',content:hints+'\n\nUser: '+text}]),
-  {maxTokens:1100,temperature:0.5});
+  {maxTokens:1800,temperature:0.5});
  return r.ok?r.text:null;}
 async function agentSendLLM(text,intent,think){
  const live=intent.place?await liveSearch(intent.place,text).catch(()=>[]):[];
@@ -2774,7 +2861,8 @@ async function agentSendLLM(text,intent,think){
  think.stop();
  if(raw==null){chatMsg('agent',agTxt().llmFail,{src:agTxt().aiSrc});return;}
  const d=AtlasAgent.parseDirective(raw,PLACES.map(placeSlug));
- if(!d){await streamMsg(raw,agTxt().aiSrc);return;} // model answered in plain text: text only, no template
+ if(!d){const ex=AtlasAgent.extractReplyText(raw);
+  await streamMsg(ex||(/^\s*[{[]/.test(raw)||raw.includes('"reply"')?agTxt().llmFail:raw),agTxt().aiSrc);return;} // plain text only, never bare JSON, no template
  await streamMsg(d.reply,agTxt().aiSrc);
  const chosen=d.places.map(x=>({place:PLACES.find(pl=>placeSlug(pl)===x.slug),media:x.media,reason:x.reason})).filter(x=>x.place);
  if(d.mode==='simulate'&&chosen.length){
@@ -2991,7 +3079,7 @@ async function renderSim(){
     'Place '+sum.place+', ~CNY '+sum.costMid+'/month incl. rent; simulation net CNY '+sum.net+' over '+sum.days+' days; freedom '+sum.freedomMonths+' months; income: '+sum.income.level+' — '+sum.income.detail+'; survival: '+sum.survival.label+'. Choices made in simulation: '+(simHistoryText()||'none')+'. Log: '+sum.log.join(' | '))
     .then(async a=>{if(a&&planEl){const d=document.createElement('div');d.className='msg agent';
       d.innerHTML='<span class="ava">'+agIcon('spark')+'</span><div class="body"><div class="txt"></div><span class="src">'+agIcon('info')+agTxt().planSrc+'</span></div>';
-      planEl.appendChild(d);const el=d.querySelector('.txt');el.textContent=a;}}).catch(()=>{});}
+      planEl.appendChild(d);renderMd(d.querySelector('.txt'),a);}}).catch(()=>{});}
   return;}
  const sc=sim.scenes[sim.idx],st=sim.state;
  zone.innerHTML='<div class="galgame"><div class="gal-dialog"><span class="thinking" role="status" aria-live="polite">'+spinSvg()+'<span class="st" id="galThink"></span></span>'+simHistoryHtml('gal-history')+'</div></div>';
@@ -3040,7 +3128,7 @@ async function simAskGo(){const q=$('#simAsk').value.trim();if(!q)return;const a
  if(hasLLM()){a.innerHTML='<span class="thinking" role="status" aria-live="polite">'+spinSvg()+'<span class="st"></span></span>';
   const askThinkIv=rotateThink(a.querySelector('.st'));
   const ans=await llmChatAnswer(q,ctx).catch(()=>null);clearInterval(askThinkIv);
-  if(ans){a.textContent=ans;const src=document.createElement('span');src.className='src';
+  if(ans){renderMd(a,ans);const src=document.createElement('span');src.className='src';
    src.style.cssText='display:flex;gap:5px;align-items:center;margin-top:7px;font-size:11px;color:var(--muted)';
    src.innerHTML=agIcon('info')+agTxt().aiSrc;a.appendChild(src);
    chatHistory.push({role:'assistant',content:ans.slice(0,600)});return;}}
@@ -3129,10 +3217,12 @@ async function llmChatAnswer(text,context){
   'Answer in language '+(S?S.state.lang:'en')+'. Ground every figure in the local data provided; never invent prices, rents, visas or places. '+
   'Costs are Dec 2026 frugal single-person estimates incl. rent; visa notes are general information, not legal advice; local work usually needs a permit, remote income first. '+
   'Structure: lead with the conclusion in one line, then the trade-offs that matter to this user, a budget split only from given figures, and end with one useful next step or one clarifying question if key facts are missing. '+
-  'Be concrete and warm, no template filler, no excessive formatting. Remember earlier turns.';
+  'Be concrete and warm, no template filler. Use Markdown where it helps (headings, lists, a table for budget splits, image/video links); it is rendered. Remember earlier turns.';
  const hist=chatHistory.slice(-10).filter(m=>m.content&&m.content!==text);
- const r=await AtlasLLM.chat([{role:'system',content:sys}].concat(hist,[{role:'user',content:(context?context+'\n\n':'')+text}]),{maxTokens:900,temperature:0.6});
- return r.ok?r.text:null;}
+ const r=await AtlasLLM.chat([{role:'system',content:sys}].concat(hist,[{role:'user',content:(context?context+'\n\n':'')+text}]),{maxTokens:1500,temperature:0.6});
+ if(!r.ok)return null;
+ const ex=window.AtlasAgent&&AtlasAgent.extractReplyText?AtlasAgent.extractReplyText(r.text):null;
+ return ex||r.text;}
 function initSettings(){initLlm();
  $('#currencySel').innerHTML=S.CURRENCIES.map(c=>'<option value="'+c.code+'">'+c.code+' '+c.symbol+' '+c.name+'</option>').join('');
  $('#savings').addEventListener('input',e=>{S.setSavingsIn(+e.target.value||0);renderGrid();renderMarkers();if(cur&&$('#overlay').style.display==='block')renderSheet();});

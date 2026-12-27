@@ -327,13 +327,121 @@ async function llmNarrate(p, scene) {
 // JSON (caller then shows the plain text only — never the keyword template).
 const DIRECTIVE_MODES = ['chat','answer','clarify','recommend','simulate'];
 const DIRECTIVE_MEDIA = ['photos','map','video'];
+// Tolerant JSON recovery for model output: code fences, prose before/after,
+// literal control chars inside strings, trailing commas, and truncated
+// output (token cap cut the JSON mid-reply) must never surface as bare JSON.
+function scanJsonString(txt, i) {
+  // txt[i] === '"'; returns {value, end} or null. Tolerates truncation:
+  // an unterminated string yields what was written so far.
+  let out = '', j = i + 1;
+  while (j < txt.length) {
+    const c = txt[j];
+    if (c === '"') return {value: out, end: j + 1, closed: true};
+    if (c === '\\') {
+      const n = txt[j + 1];
+      if (n === undefined) break;
+      if (n === 'n') { out += '\n'; j += 2; }
+      else if (n === 't') { out += '\t'; j += 2; }
+      else if (n === 'r') { j += 2; }
+      else if (n === 'b' || n === 'f') { j += 2; }
+      else if (n === 'u') {
+        const hex = txt.slice(j + 2, j + 6);
+        if (/^[0-9a-fA-F]{4}$/.test(hex)) { out += String.fromCharCode(parseInt(hex, 16)); j += 6; }
+        else break; // truncated \u escape: stop, keep what we have
+      }
+      else { out += n; j += 2; }
+    } else { out += c; j++; }
+  }
+  return out ? {value: out, end: j, closed: false} : null;
+}
+function extractJsonField(txt, field) {
+  const re = new RegExp('"' + field + '"\\s*:\\s*"');
+  const m = re.exec(txt);
+  if (!m) return null;
+  const r = scanJsonString(txt, m.index + m[0].length - 1);
+  return r ? r.value : null;
+}
+function repairJson(txt) {
+  // Escape literal control chars inside strings; drop trailing commas.
+  let out = '', inStr = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (inStr) {
+      if (c === '\\') { out += c + (txt[i + 1] || ''); i++; continue; }
+      if (c === '"') { inStr = false; out += c; continue; }
+      if (c === '\n') { out += '\\n'; continue; }
+      if (c === '\r') continue;
+      if (c === '\t') { out += '\\t'; continue; }
+      out += c;
+    } else {
+      if (c === '"') inStr = true;
+      out += c;
+    }
+  }
+  return out.replace(/,\s*([}\]])/g, '$1');
+}
+function tryParseJsonObject(txt) {
+  const a = txt.indexOf('{');
+  if (a < 0) return null;
+  // Try progressively: whole tail, balanced prefixes ending at each '}',
+  // then repaired variants of each.
+  const candidates = [txt.slice(a)];
+  let depth = 0, inStr = false;
+  for (let i = a; i < txt.length; i++) {
+    const c = txt[i];
+    if (inStr) {
+      if (c === '\\') i++;
+      else if (c === '"') inStr = false;
+    } else if (c === '"') inStr = true;
+    else if (c === '{') depth++;
+    else if (c === '}') { depth--; if (depth === 0) candidates.push(txt.slice(a, i + 1)); }
+  }
+  for (const cand of candidates) {
+    for (const variant of [cand, repairJson(cand)]) {
+      try { const j = JSON.parse(variant); if (j && typeof j === 'object') return j; } catch (e) {}
+    }
+  }
+  return null;
+}
+function cleanReplyText(t) {
+  return String(t || '')
+    .replace(/�/g, '')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '')
+    .trim();
+}
+// If raw model output is (or contains) a directive-like JSON object, return
+// just its reply text; otherwise null. Callers must never show raw JSON.
+function extractReplyText(raw) {
+  if (!raw || typeof raw !== 'string') return null;
+  const txt = raw.replace(/```(?:json)?/gi, '').trim();
+  if (!txt.includes('"reply"')) return null;
+  const j = tryParseJsonObject(txt);
+  if (j && typeof j.reply === 'string' && j.reply.trim()) return cleanReplyText(j.reply);
+  const field = extractJsonField(txt, 'reply');
+  return field && field.trim() ? cleanReplyText(field) : null;
+}
 function parseDirective(raw, validSlugs) {
   if (!raw || typeof raw !== 'string') return null;
-  let txt = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-  const a = txt.indexOf('{'), b = txt.lastIndexOf('}');
-  if (a < 0 || b <= a) return null;
-  let j; try { j = JSON.parse(txt.slice(a, b + 1)); } catch (e) { return null; }
-  if (!j || typeof j !== 'object' || typeof j.reply !== 'string' || !j.reply.trim()) return null;
+  const txt = raw.replace(/```(?:json)?/gi, '').trim();
+  let j = tryParseJsonObject(txt);
+  if (!j || typeof j.reply !== 'string' || !j.reply.trim()) {
+    // Truncated / malformed JSON: recover mode + reply by field scan so a
+    // long answer cut off by the token cap still renders as the answer.
+    const reply = extractJsonField(txt, 'reply');
+    if (!reply || !reply.trim()) return null;
+    const modeM = /"mode"\s*:\s*"([a-z]+)"/.exec(txt);
+    const slugs = [];
+    const slugRe = /"slug"\s*:\s*"([a-z0-9-]+)"/g; let sm;
+    while ((sm = slugRe.exec(txt)) && slugs.length < 4) slugs.push({slug: sm[1], media: [], reason: ''});
+    j = {mode: modeM ? modeM[1] : 'answer', reply: reply, places: slugs,
+      options: [], followups: [], sources: /"sources"\s*:\s*true/.test(txt),
+      duration: (/"duration"\s*:\s*"(day|week|month)"/.exec(txt) || [])[1] || 'day'};
+  }
+  // A reply that is itself a stringified directive: unwrap one level.
+  if (typeof j.reply === 'string' && j.reply.includes('"reply"')) {
+    const inner = extractReplyText(j.reply);
+    if (inner) j.reply = inner;
+  }
   const valid = new Set(validSlugs || []);
   const mode = DIRECTIVE_MODES.includes(j.mode) ? j.mode : 'answer';
   const places = (Array.isArray(j.places) ? j.places : [])
@@ -349,7 +457,7 @@ function parseDirective(raw, validSlugs) {
       value: String(x.value || x.label).slice(0, 200)}));
   const followups = (Array.isArray(j.followups) ? j.followups : [])
     .filter(x => typeof x === 'string' && x.trim()).slice(0, 3).map(x => x.slice(0, 80));
-  return {mode: mode, reply: j.reply.trim(),
+  return {mode: mode, reply: cleanReplyText(j.reply),
     // Guardrails: cards/media only when the model chose recommend/simulate,
     // option buttons only when it chose clarify.
     places: (mode === 'recommend' || mode === 'simulate') ? places : [],
@@ -360,7 +468,7 @@ function parseDirective(raw, validSlugs) {
     duration: ['day','week','month'].includes(j.duration) ? j.duration : 'day'};
 }
 const api = {SYSTEM_PROMPT,systemPrompt,setLang,getLang,T,PREF_RULES,parseIntent,recommend,scorePlace,incomeAssessment,survivalDifficulty,buildSimulation,
-  applySimChoice,simSummary,askAgent,fetchLive,llmNarrate,sceneFor,placeName,parseDirective};
+  applySimChoice,simSummary,askAgent,fetchLive,llmNarrate,sceneFor,placeName,parseDirective,extractReplyText};
 root.AtlasAgent = api;
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
