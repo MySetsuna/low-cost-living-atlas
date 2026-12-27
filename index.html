@@ -693,6 +693,20 @@ body.view-feed::before{display:none!important;filter:none!important}
 .gal-social img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85}
 .gal-social span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .folded-old .gallery{max-height:180px;overflow:hidden;mask-image:linear-gradient(#000 60%,transparent);cursor:pointer}
+/* v20261227t feed video priority + centered fullscreen embeds:
+   free-license direct-play (Wikimedia) is the cover; Douyin/TikTok/
+   YouTube/Bilibili official embeds are extra slides, auto-mounted when
+   swiped to. Vertical players are 9:16 centered (their internal layout
+   left-aligns in a full-height frame, hence the aspect box). */
+.feed-social{background:#000}
+.feed-social iframe{width:min(100%,56.25dvh);height:min(100%,177.78vw);aspect-ratio:9/16;max-width:100%;max-height:100%}
+.feed-embed{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+.feed-embed iframe{width:100%;aspect-ratio:16/9;max-height:100%;border:0}
+a.feed-vid-badge{color:#fff;text-decoration:none;z-index:6}
+.vid-box.vert{width:min(100%,calc(72vh*9/16))}
+.hero-frame{align-items:center;background:#000}
+.hero-frame iframe{aspect-ratio:9/16;width:auto;height:100%;max-width:100%}
+.hero-frame video{width:100%;height:100%;object-fit:cover}
 .vid-box{position:relative;aspect-ratio:16/9;background:#111;border-radius:14px;overflow:hidden}
 .vid-box img{width:100%;height:100%;object-fit:cover;opacity:.85}
 .vid-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -1296,7 +1310,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227s</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227t</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1344,7 +1358,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227s";
+const _loaded={};const ASSET_V="20261227t";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1690,32 +1704,70 @@ let _socialP=null;
 function ensureSocial(){if(window.AtlasSocialEmbeds)return Promise.resolve();
  if(!_socialP)_socialP=loadData('socialembeds','social-embeds.js','AtlasSocialEmbeds').catch(()=>{});
  return _socialP;}
-function socialBest(p){const e=window.AtlasSocialEmbeds&&(AtlasSocialEmbeds[p.nameEn]||AtlasSocialEmbeds[p.name]);
- if(!e)return null;const items=[];
+function socialItems(p){const e=window.AtlasSocialEmbeds&&(AtlasSocialEmbeds[p.nameEn]||AtlasSocialEmbeds[p.name]);
+ if(!e)return[];const items=[];
  (e.douyin||[]).forEach(x=>items.push({kind:'douyin',date:x.date||'',title:x.title||'',url:x.url,id:(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
  (e.tiktok||[]).forEach(x=>items.push({kind:'tiktok',date:x.date||'',title:x.title||'',url:x.url,id:x.id||(String(x.url).match(/video\/(\d+)/)||[])[1]||''}));
- const ok=items.filter(x=>x.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
- return ok[0]||null;}
+ return items.filter(x=>x.id).sort((a,b)=>String(b.date).localeCompare(String(a.date)));}
+function socialBest(p){return socialItems(p)[0]||null;}
+// Feed embed slides (v20261227t): official players only, attribution badge
+// links to the original post. Auto-mounted when the slide becomes current
+// (swipe-to-play, zero clicks); poster + one-tap play under data-saver /
+// reduced-motion / user-paused.
+function feedEmbedSrc(kind,id){
+ if(kind==='douyin')return 'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1';
+ if(kind==='tiktok')return 'https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'?autoplay=1';
+ if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0';
+ return 'https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(id)+'&p=1&autoplay=1&danmaku=0';}
+function mountFeedEmbed(slide){
+ if(!slide||slide.querySelector('iframe'))return;
+ const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
+ const vert=(kind==='douyin'||kind==='tiktok');
+ const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
+ wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
+ slide.appendChild(wrap);
+ const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();}
+function unmountFeedEmbed(slide){
+ const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
+ if(!slide.querySelector('.feed-social-play'))
+  slide.insertAdjacentHTML('beforeend','<button class="feed-social-play" aria-label="Play video" onclick="playFeedEmbed(this,event)">&#9654;</button>');}
+window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();
+ const slide=btn.closest('.feed-slide');if(!slide)return;
+ const item=slide.closest('.feed-item');if(item)item.dataset.userPaused='0';
+ mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
  ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1'
  :'https://www.tiktok.com/embed/v2/'+encodeURIComponent(id);}
-window.playFeedSocial=function(btn,kind,id,ev){if(ev)ev.stopPropagation();
- const slide=btn.closest('.feed-slide');if(!slide)return;
- slide.innerHTML='<div class="feed-social"><iframe class="social-frame" src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>';};
-function mountHeroSocial(p){ensureSocial().then(()=>{const best=socialBest(p);if(!best)return;
+window.playFeedSocial=function(btn,kind,id,ev){window.playFeedEmbed(btn,ev);};
+function mountHeroSocial(p){Promise.all([ensureSocial(),
+  loadData('videos','videos.js','AtlasVideos').catch(()=>{})]).then(()=>{
  const hero=document.querySelector('#sheet .hero');if(!hero||hero.dataset.social)return;hero.dataset.social='1';
+ const wiki=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
+ if(wiki&&wiki.url){
+  const credit=(wiki.license||'Wikimedia Commons')+(wiki.artist?' \u00b7 '+wiki.artist:'');
+  hero.insertAdjacentHTML('beforeend','<a class="hero-social-badge" href="'+_escA(wiki.page||wiki.url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+_escA(credit)+' \u2197</a>'
+   +'<button class="hero-social-play" aria-label="Play video" onclick="playHeroWiki(\''+wiki.url+'\')">&#9654;</button>');
+ }else{
+  const best=socialBest(p);
+  if(best){const label=(best.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(best.date?' \u00b7 '+best.date:'');
+   hero.insertAdjacentHTML('beforeend','<a class="hero-social-badge" href="'+_escA(best.url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+label+' \u2197</a>'
+    +'<button class="hero-social-play" aria-label="Play '+label+'" onclick="playHeroSocial(\''+best.kind+'\',\''+best.id+'\')">&#9654;</button>');}}
+ const best=socialBest(p);if(!best)return;
  const label=(best.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(best.date?' \u00b7 '+best.date:'');
- hero.insertAdjacentHTML('beforeend','<span class="hero-social-badge">'+label+'</span>'
-  +'<button class="hero-social-play" aria-label="Play '+label+'" onclick="playHeroSocial(\''+best.kind+'\',\''+best.id+'\')">&#9654;</button>');
  const gal=document.querySelector('#sec-media .gallery');
  if(gal&&!gal.dataset.social){gal.dataset.social='1';const cover=thumbAt(p.cover||'',500);
   gal.insertAdjacentHTML('afterbegin','<figure><button class="gal-social" onclick="playHeroSocial(\''+best.kind+'\',\''+best.id+'\')" aria-label="Play '+label+'">'
    +(cover?'<img loading="lazy" src="'+cover+'" alt="">':'')+'<span>&#9654;</span></button>'
    +'<figcaption>'+label+(best.title?' \u00b7 '+_escA(best.title):'')+'</figcaption></figure>');}
 }).catch(()=>{});}
+window.playHeroWiki=function(url){const hero=document.querySelector('#sheet .hero');if(!hero)return;
+ hero.classList.add('playing');
+ const btn=hero.querySelector('.hero-social-play');if(btn)btn.remove();
+ hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><video src="'+url+'" controls autoplay muted loop playsinline></video></div>');
+ hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 window.playHeroSocial=function(kind,id){const hero=document.querySelector('#sheet .hero');if(!hero)return;
  hero.classList.add('playing');
- hero.querySelectorAll('.hero-social-play,.hero-social-badge').forEach(el=>el.remove());
+ hero.querySelectorAll('.hero-social-play').forEach(el=>el.remove());
  hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>');
  hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 function mountSocialEmbeds(p){
@@ -1971,16 +2023,34 @@ function feedItemHtml({p,i},idx,active){
  const name=D.displayName(p,S.state.lang);
  const ph=carouselPhotos(p);
  const urls=ph.length?ph.map(x=>x.url):(p.cover?[p.cover]:[]);
- const soc=socialBest(p);
- const socSlide=soc?'<div class="feed-slide" data-soc-kind="'+soc.kind+'" data-soc-id="'+soc.id+'"><img alt="'+name+'" decoding="async" loading="'+(active?'eager':'lazy')+'" '+(active?'fetchpriority="high" src="':'data-src="')+thumbAt(urls[0]||p.cover||'',feedImgW())+'" onload="this.classList.add(\'ld\')"><button class="feed-social-play" aria-label="Play video" onclick="playFeedSocial(this,\''+soc.kind+'\',\''+soc.id+'\',event)">&#9654;</button><span class="feed-vid-badge">'+(soc.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(soc.date?' \u00b7 '+soc.date:'')+'</span></div>':'';
- const vid=!soc&&window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
- const vidSlide=vid&&vid.url?'<div class="feed-slide"><video muted loop playsinline preload="none" poster="'+thumbAt(vid.poster||urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video>'+phTag(p,vid,'ph-feed feed-vid-badge')+'</div>':'';
- const slides=socSlide+vidSlide+(ph.length?ph.map((x,j)=>{
-   const eager=active&&j===0&&!vidSlide&&!socSlide;
+ // Media priority (v20261227t): free-license direct-play first (cover),
+ // then official embeds (Douyin/TikTok, YouTube, Bilibili) as extra
+ // slides, then photos. One place can carry several videos.
+ const vid=window.AtlasVideos&&(AtlasVideos[p.nameEn]||AtlasVideos[p.name]);
+ const vidSlide=vid&&vid.url?'<div class="feed-slide" data-kind="wiki"><video muted loop playsinline preload="none" poster="'+thumbAt(vid.poster||urls[0]||p.cover||'',feedImgW())+'" data-src="'+vid.url+'" onloadedmetadata="feedVideoMeta(this)" aria-label="'+name+' video"></video>'+phTag(p,vid,'ph-feed feed-vid-badge')+'</div>':'';
+ const poster=thumbAt(urls[0]||p.cover||'',feedImgW());
+ const embSlide=(kind,id,img,label,url,first)=>'<div class="feed-slide" data-kind="'+kind+'" data-id="'+_escA(id)+'">'
+  +'<img alt="'+name+'" decoding="async" loading="'+(first&&active?'eager':'lazy')+'" '+((first&&active)?'fetchpriority="high" src="':'data-src="')+img+'" onload="this.classList.add(\'ld\')">'
+  +'<button class="feed-social-play" aria-label="Play video" onclick="playFeedEmbed(this,event)">&#9654;</button>'
+  +'<a class="feed-vid-badge" href="'+_escA(url)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+label+' \u2197</a></div>';
+ let _embN=vidSlide?1:0;
+ const socSlides=socialItems(p).slice(0,2).map(soc=>embSlide(soc.kind,soc.id,poster,
+  (soc.kind==='douyin'?'\u6296\u97f3 Douyin':'TikTok')+(soc.date?' \u00b7 '+soc.date:''),soc.url,_embN++===0)).join('');
+ const emb=window.AtlasEmbedVideos&&(AtlasEmbedVideos[p.nameEn]||AtlasEmbedVideos[p.name]);
+ const ytSlide=emb&&emb.youtube&&emb.youtube.id?embSlide('yt',emb.youtube.id,
+  'https://i.ytimg.com/vi/'+emb.youtube.id+'/hqdefault.jpg',
+  'YouTube'+(emb.youtube.channel?' \u00b7 '+_escA(emb.youtube.channel):''),
+  'https://www.youtube.com/watch?v='+emb.youtube.id,_embN++===0):'';
+ const biliSlide=emb&&emb.bilibili&&emb.bilibili.bvid?embSlide('bili',emb.bilibili.bvid,poster,
+  'Bilibili'+(emb.bilibili.up?' \u00b7 '+_escA(emb.bilibili.up):''),
+  'https://www.bilibili.com/video/'+emb.bilibili.bvid,_embN++===0):'';
+ const mediaSlides=vidSlide+socSlides+ytSlide+biliSlide;
+ const slides=mediaSlides+(ph.length?ph.map((x,j)=>{
+   const eager=active&&j===0&&!mediaSlides;
    return '<div class="feed-slide"><img alt="'+name+'" decoding="async" '+(eager?'loading="eager" fetchpriority="high" src="':'loading="lazy" data-src="')+thumbAt(x.url,feedImgW())+'" onload="this.classList.add(\'ld\')">'+phTag(p,x,'ph-feed')+'</div>';
   }).join('')
   :'<div class="feed-slide"><img alt="'+name+'" decoding="async" data-wiki="'+(p.wikiTitle||'').replace(/"/g,'')+'" data-fallback="'+fallbackImg(p)+'"></div>');
- const nav=(urls.length+((vidSlide||socSlide)?1:0))>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+((vidSlide||socSlide)?1:0)},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
+ const nav=(urls.length+_embN)>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+_embN},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
  return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div><div class="feed-pause-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
  '<div class="feed-info"><h3>'+name+'</h3>'+
@@ -2068,10 +2138,12 @@ function feedBindItem(item){
   if(sc.children.length>1){let tick=false;
    sc.addEventListener('scroll',()=>{if(!tick){tick=true;
     requestAnimationFrame(()=>{tick=false;feedSyncPhoto(item);});}},{passive:true});}}}
+function feedMediaSig(){return (window.AtlasVideos?1:0)+(window.AtlasSocialEmbeds?2:0)+(window.AtlasEmbedVideos?4:0);}
 function feedMakeItem(k){
  const t=document.createElement('template');
  t.innerHTML=feedItemHtml(_feedList[k],k,k===_feedIdx);
- const item=t.content.firstElementChild;feedBindItem(item);return item;}
+ const item=t.content.firstElementChild;item.dataset.mediaSig=feedMediaSig();
+ feedBindItem(item);return item;}
 // No-flash: recycle existing item nodes; only edge items are created/removed.
 // Current item node (and its decoded image) is never re-created on settle,
 // scrollTop is not reset when it already matches.
@@ -2111,10 +2183,17 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
  if(!window.AtlasVideos&&!_feedVideosP){
   _feedVideosP=loadData('videos','videos.js','AtlasVideos').then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}
  if(!window.AtlasSocialEmbeds&&!_feedSocialP){
-  _feedSocialP=ensureSocial().then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}}
-let _feedVideosP=null,_feedSocialP=null;
+  _feedSocialP=ensureSocial().then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}
+ if(!window.AtlasEmbedVideos&&!_feedEmbedP){
+  _feedEmbedP=loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').then(()=>{if(viewMode==='feed')_feedForceRefresh();}).catch(()=>{});}}
+let _feedVideosP=null,_feedSocialP=null,_feedEmbedP=null;
 function _feedForceRefresh(){const f=$('#feed');if(!f)return;
- f.querySelectorAll('.feed-item').forEach(it=>{if(+it.dataset.idx!==_feedIdx){feedReleaseItem(it);it.remove();}});
+ // Rebuild neighbours always; rebuild current only if media data arrived
+ // after it was built (cover priority) and user is still on slide 0.
+ f.querySelectorAll('.feed-item').forEach(it=>{
+  const cur=+it.dataset.idx===_feedIdx;
+  if(!cur||(+it.dataset.mediaSig!==feedMediaSig()&&+(it.dataset.photo||0)===0)){
+   feedReleaseItem(it);it.remove();}});
  renderFeed();}
 function feedReleaseItem(it){
  it.querySelectorAll('video').forEach(v=>{try{v.pause();v.removeAttribute('src');v.load();}catch(e){}});it.querySelectorAll('iframe').forEach(fr=>fr.remove());
@@ -2155,13 +2234,21 @@ window.feedVideoMeta=function(v){
 function feedSyncVideo(){
  const feed=$('#feed');if(!feed)return;
  feed.querySelectorAll('.feed-item').forEach(it=>{
-  const fr=it.querySelector('iframe.social-frame');if(!fr)return;
-  if(+it.dataset.idx!==_feedIdx||+(it.dataset.photo||0)!==0||viewMode!=='feed'){
-   const slide=fr.closest('.feed-slide');
-   if(slide)slide.innerHTML='<button class="feed-social-play" aria-label="Play video" onclick="playFeedSocial(this,\''+slide.dataset.socKind+'\',\''+slide.dataset.socId+'\',event)">&#9654;</button>';}});
+  const cur=+it.dataset.photo||0;
+  const isCur=+it.dataset.idx===_feedIdx&&viewMode==='feed'
+   &&!document.body.classList.contains('feed-results');
+  it.querySelectorAll('.feed-photos>.feed-slide').forEach((slide,j)=>{
+   const kind=slide.dataset.kind;
+   if(!kind||kind==='wiki')return;
+   // Swipe-to-play: mount the official player as soon as its slide is
+   // current; unmount (stops sound) when leaving it.
+   if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
+      &&it.dataset.userPaused!=='1'&&!_mediaHold)mountFeedEmbed(slide);
+   else unmountFeedEmbed(slide);});});
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
-  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!document.body.classList.contains('feed-results')&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&+(it.dataset.photo||0)===0){
+  const curSlide=it.querySelectorAll('.feed-photos>.feed-slide')[+it.dataset.photo||0];
+  if(+it.dataset.idx===_feedIdx&&viewMode==='feed'&&!document.body.classList.contains('feed-results')&&!_saveData()&&!_reduceMotion()&&it.dataset.userPaused!=='1'&&!_mediaHold&&curSlide&&curSlide.dataset.kind==='wiki'){
    if(v.dataset.src&&!v.src){v.src=v.dataset.src;}
    v.muted=!_soundEffective();v.volume=1;
    if(v.paused)v.play().catch(()=>{
