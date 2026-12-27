@@ -1201,26 +1201,26 @@ body.has-page-back .dock-head,#agentDock.full .dock-head{padding-left:calc(62px 
 #agentDock.expanded .dock-row input::placeholder,#agentDock.full .dock-row input::placeholder{color:var(--muted);opacity:1}
 .dock-row input::placeholder{opacity:1}
 
-/* v20261227ap (Jack): compact floating action row. Buttons shrink to
-   ~32px and sit closer to the dock, so the info text only lifts 44px
-   (was 70px) and keeps its full height/size -- space is taken from the
-   buttons and gaps, not from the text. */
-.feed-rail{left:50%;right:auto;inset-inline:auto;transform:translateX(-50%);
+/* v20261227aq (Jack): action buttons float at the bottom-RIGHT corner,
+   over the info text. The centred row overflowed and clipped the left
+   buttons; right-anchoring + wrap means nothing is ever cut off (long
+   languages wrap upward over the text). The info text is NOT lifted:
+   it returns to its original bottom offset, buttons simply overlay it. */
+.feed-rail{left:auto;right:10px;inset-inline:auto;transform:none;
  bottom:calc(var(--dock-h) + 6px + env(safe-area-inset-bottom));
- flex-direction:row;gap:5px;max-width:calc(100vw - 12px);
- overflow-x:auto;scrollbar-width:none;padding:1px}
-.feed-rail::-webkit-scrollbar{display:none}
+ flex-direction:row;flex-wrap:wrap;justify-content:flex-end;gap:5px;
+ max-width:calc(100% - 20px);overflow:visible;padding:0;z-index:6}
 .rail-btn{flex:none;width:auto;min-width:0;min-height:32px;flex-direction:row;
  border-radius:999px;padding:3px 9px;gap:4px;font-size:11px;line-height:1;white-space:nowrap;
  box-shadow:0 4px 12px rgba(0,0,0,.32)}
 .rail-btn .ic{width:14px;height:14px}
 .rail-btn .ck-count{top:-5px;right:-5px;min-width:16px;height:16px;font-size:10px;border-width:1.5px}
-.feed-info{inset-inline:16px;bottom:calc(var(--dock-h) + 44px + env(safe-area-inset-bottom))}
+.feed-info{inset-inline:16px;bottom:calc(var(--dock-h) + 12px + env(safe-area-inset-bottom))}
 .feed-tags{margin-top:6px;gap:5px}
 .feed-tags span{padding:2px 8px;font-size:11.5px}
-.feed-hint{bottom:calc(var(--dock-h) + 46px + env(safe-area-inset-bottom))}
+.feed-hint{bottom:calc(var(--dock-h) + 14px + env(safe-area-inset-bottom))}
 @media(max-width:480px){.rail-btn{padding:3px 8px;font-size:11px}.feed-rail{gap:4px}}
-@media(max-height:640px){.rail-btn{min-height:30px}.feed-info{bottom:calc(var(--dock-h) + 42px + env(safe-area-inset-bottom))}}
+@media(max-height:640px){.rail-btn{min-height:30px}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -1347,7 +1347,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ap</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227aq</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1395,7 +1395,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227ap";
+const _loaded={};const ASSET_V="20261227aq";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
