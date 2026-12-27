@@ -1310,7 +1310,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227t</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227u</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1358,7 +1358,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227t";
+const _loaded={};const ASSET_V="20261227u";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1716,8 +1716,8 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // reduced-motion / user-paused.
 function feedEmbedSrc(kind,id){
  if(kind==='douyin')return 'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1';
- if(kind==='tiktok')return 'https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'?autoplay=1';
- if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0';
+ if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0';
+ if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1';
  return 'https://player.bilibili.com/player.html?isOutside=true&bvid='+encodeURIComponent(id)+'&p=1&autoplay=1&danmaku=0';}
 function mountFeedEmbed(slide){
  if(!slide||slide.querySelector('iframe'))return;
@@ -1726,7 +1726,49 @@ function mountFeedEmbed(slide){
  const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
  wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
  slide.appendChild(wrap);
- const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();}
+ const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();
+ if(kind==='douyin')fitDouyin(slide);
+ if(kind==='tiktok'&&+slide.dataset.t>1){
+  const fr=wrap.querySelector('iframe'),t=+slide.dataset.t;
+  fr.addEventListener('load',()=>setTimeout(()=>{try{
+   fr.contentWindow.postMessage({'x-tiktok-player':true,type:'seekTo',value:t},
+    'https://www.tiktok.com');}catch(e){}},600));}}
+// Retention (v20261227u): within +-5 feed items (and horizontal swipes
+// inside an item) the player iframe stays mounted and is paused, so
+// playback position/state survives; beyond that it unmounts.
+// TikTok player/v1 and YouTube have postMessage pause/play; Douyin's
+// official player documents no control API, so messages are best-effort
+// and the retained iframe itself preserves state.
+function embedControl(slide,action){
+ const fr=slide.querySelector('iframe.social-frame');
+ if(!fr||!fr.contentWindow)return;
+ const kind=slide.dataset.kind;
+ try{
+  if(kind==='tiktok')fr.contentWindow.postMessage(
+   {'x-tiktok-player':true,type:action},'https://www.tiktok.com');
+  else if(kind==='yt')fr.contentWindow.postMessage(JSON.stringify(
+   {event:'command',func:action==='play'?'playVideo':'pauseVideo',args:''}),'*');
+  else if(kind==='douyin'){
+   fr.contentWindow.postMessage({type:action},'https://open.douyin.com');
+   fr.contentWindow.postMessage(JSON.stringify({event:action}),'https://open.douyin.com');}
+ }catch(e){}}
+// Douyin official player renders a fixed 324x672 portrait canvas and
+// left-aligns it in larger frames (the off-center black bar). Scale the
+// fixed canvas to fill the slide, centered.
+function fitDouyin(slide){
+ const fr=slide.querySelector('iframe.social-frame');if(!fr)return;
+ const w=slide.clientWidth||innerWidth,h=slide.clientHeight||innerHeight;
+ const sc=Math.min(w/324,h/672);
+ fr.style.width='324px';fr.style.height='672px';fr.style.flex='0 0 auto';
+ fr.style.transform='scale('+sc+')';}
+addEventListener('message',e=>{
+ if(e.origin!=='https://www.tiktok.com'||!e.data||!e.data['x-tiktok-player'])return;
+ if(e.data.type!=='onCurrentTime')return;
+ const v=e.data.value||{};
+ document.querySelectorAll('#feed iframe.social-frame').forEach(fr=>{
+  if(fr.contentWindow===e.source){
+   const slide=fr.closest('.feed-slide');
+   if(slide&&typeof v.currentTime==='number')slide.dataset.t=v.currentTime;}});});
 function unmountFeedEmbed(slide){
  const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
  if(!slide.querySelector('.feed-social-play'))
@@ -1737,7 +1779,7 @@ window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();
  mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
  ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1'
- :'https://www.tiktok.com/embed/v2/'+encodeURIComponent(id);}
+ :'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0';}
 window.playFeedSocial=function(btn,kind,id,ev){window.playFeedEmbed(btn,ev);};
 function mountHeroSocial(p){Promise.all([ensureSocial(),
   loadData('videos','videos.js','AtlasVideos').catch(()=>{})]).then(()=>{
@@ -1796,7 +1838,7 @@ function mountSocialEmbeds(p){
 window.loadSocialEmbed=function(btn,kind,id){
  const box=btn.parentElement;if(!box)return;
  if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
- else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/embed/v2/'+encodeURIComponent(id)+'" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
+ else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
   const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
  else if(kind==='telegram'){box.innerHTML='';const sc=document.createElement('script');
@@ -2131,8 +2173,11 @@ function feedBindPause(item,sc){
   if(suppress||moved||Date.now()-t0>400||interactive(e))return;
   feedTogglePause(item);});}
 function feedBindItem(item){
- feedLoadSlides(item,+(item.dataset.photo||0));
- item.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));
+ // Neighbours beyond +-1 stay lightweight (no image loads) but remain in
+ // DOM so mounted players keep state within the +-5 retention window.
+ if(Math.abs(+item.dataset.idx-_feedIdx)<=1){
+  feedLoadSlides(item,+(item.dataset.photo||0));
+  item.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));}
  const sc=item.querySelector('.feed-photos');
  if(sc&&!sc._bound){sc._bound=true;feedBindPause(item,sc);
   if(sc.children.length>1){let tick=false;
@@ -2150,7 +2195,7 @@ function feedMakeItem(k){
 function renderFeed(){const feed=$('#feed');if(!feed)return;
  if(!_feedList.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
  _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx));
- const H=feedH(),lo=Math.max(0,_feedIdx-1),hi=Math.min(_feedList.length-1,_feedIdx+1);
+ const H=feedH(),lo=Math.max(0,_feedIdx-5),hi=Math.min(_feedList.length-1,_feedIdx+5);
  const want=new Set();for(let k=lo;k<=hi;k++)want.add(k);
  let top=feed.querySelector('.feed-spacer.top'),bot=feed.querySelector('.feed-spacer.bot');
  if(!top){feed.innerHTML='<div class="feed-spacer top"></div><div class="feed-spacer bot"></div>';
@@ -2164,6 +2209,8 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
   const item=feedMakeItem(k);
   const after=[...feed.querySelectorAll('.feed-item')].find(it=>+it.dataset.idx>k);
   feed.insertBefore(item,after||bot);}
+ feed.querySelectorAll('.feed-item').forEach(it=>{
+  if(Math.abs(+it.dataset.idx-_feedIdx)<=1)feedLoadSlides(it,+(it.dataset.photo||0));});
  top.style.height=(lo*H)+'px';
  bot.style.height=((_feedList.length-1-hi)*H)+'px';
  const target=_feedIdx*H;
@@ -2191,6 +2238,7 @@ function _feedForceRefresh(){const f=$('#feed');if(!f)return;
  // Rebuild neighbours always; rebuild current only if media data arrived
  // after it was built (cover priority) and user is still on slide 0.
  f.querySelectorAll('.feed-item').forEach(it=>{
+  if(it.querySelector('iframe.social-frame')){it.dataset.mediaSig=feedMediaSig();return;}
   const cur=+it.dataset.idx===_feedIdx;
   if(!cur||(+it.dataset.mediaSig!==feedMediaSig()&&+(it.dataset.photo||0)===0)){
    feedReleaseItem(it);it.remove();}});
@@ -2237,14 +2285,23 @@ function feedSyncVideo(){
   const cur=+it.dataset.photo||0;
   const isCur=+it.dataset.idx===_feedIdx&&viewMode==='feed'
    &&!document.body.classList.contains('feed-results');
+  const dist=Math.abs(+it.dataset.idx-_feedIdx);
   it.querySelectorAll('.feed-photos>.feed-slide').forEach((slide,j)=>{
    const kind=slide.dataset.kind;
    if(!kind||kind==='wiki')return;
-   // Swipe-to-play: mount the official player as soon as its slide is
-   // current; unmount (stops sound) when leaving it.
+   const mounted=!!slide.querySelector('iframe.social-frame');
    if(isCur&&j===cur&&!_saveData()&&!_reduceMotion()
-      &&it.dataset.userPaused!=='1'&&!_mediaHold)mountFeedEmbed(slide);
-   else unmountFeedEmbed(slide);});});
+      &&it.dataset.userPaused!=='1'&&!_mediaHold){
+    // Swipe-to-play; returning to a retained player resumes in place.
+    if(mounted){embedControl(slide,'play');if(kind==='douyin')fitDouyin(slide);}
+    else mountFeedEmbed(slide);
+   }else if(mounted&&dist<=5&&viewMode==='feed'
+      &&!document.body.classList.contains('feed-results')
+      &&kind!=='bili'){
+    // Within +-5 items / horizontal swipe: pause, keep state.
+    // (Bilibili has no pause API, so it unmounts to stop sound.)
+    embedControl(slide,'pause');
+   }else if(mounted)unmountFeedEmbed(slide);});});
  feed.querySelectorAll('.feed-item').forEach(it=>{
   const v=it.querySelector('video');if(!v)return;
   const curSlide=it.querySelectorAll('.feed-photos>.feed-slide')[+it.dataset.photo||0];
@@ -2724,7 +2781,7 @@ function mdVideoEmbed(url){
  m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
  if(m)return {src:'https://open.douyin.com/player/video?vid='+m[1],vert:true};
  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
- if(m)return {src:'https://www.tiktok.com/embed/v2/'+m[1],vert:true};
+ if(m)return {src:'https://www.tiktok.com/player/v1/'+m[1]+'?autoplay=1&loop=1&music_info=0&description=0&rel=0',vert:true};
  if(/\.(mp4|webm)(\?|$)/i.test(u))return {file:u,vert:false};
  return null;}
 const MD_IFRAME_OK=/^https:\/\/(www\.youtube-nocookie\.com|player\.bilibili\.com|open\.douyin\.com|www\.tiktok\.com)\//;
