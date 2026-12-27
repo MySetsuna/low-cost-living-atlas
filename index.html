@@ -1232,6 +1232,15 @@ body.has-page-back .dock-head,#agentDock.full .dock-head{padding-left:calc(62px 
  margin:6px 0 8px;padding:0;overflow:visible;pointer-events:none}
 .feed-info .feed-rail button{pointer-events:auto}
 @media(max-width:480px){.feed-info .feed-rail{gap:4px;margin:5px 0 7px}}
+
+/* v20261227as (Jack): place title and location (country/tag) share
+   one line to compress the info block height. Baseline-aligned flex
+   row; long titles/locations wrap gracefully instead of clipping. */
+.feed-title-row{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:1px}
+.feed-title-row h3{margin:0}
+.feed-title-row .fmeta{flex:0 1 auto;min-width:0}
+.feed-info .feed-rail{margin:5px 0 6px}
+@media(max-width:480px){.feed-title-row{column-gap:8px}.feed-info .feed-rail{margin:5px 0 6px}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -1358,7 +1367,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ar</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227as</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -2277,14 +2286,14 @@ function feedItemHtml({p,i},idx,active){
  const nav=(urls.length+_embN)>1?'<div class="feed-dots" aria-hidden="true">'+Array.from({length:urls.length+_embN},(x,j)=>'<i class="'+(j===0?'on':'')+'"></i>').join('')+'</div>':'';
  return '<article class="feed-item" data-i="'+i+'" data-idx="'+idx+'" data-photo="0"><div class="feed-photos" aria-label="'+name+'">'+slides+'</div><div class="feed-pause-ic" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l11-6.5z"/></svg></div>'+nav+'<div class="feed-grad"></div>'+
  '<span class="feed-count">'+(idx+1)+' / '+_feedList.length+'</span>'+
- '<div class="feed-info"><h3>'+name+'</h3>'+
+ '<div class="feed-info"><div class="feed-title-row"><h3>'+name+'</h3><div class="fmeta">'+(p.country+' \u00b7 '+p.tag)+'</div></div>'+
  '<div class="feed-rail">'+
  '<button class="rail-btn live" onclick="liveHere('+i+',event)" aria-label="'+at('liveHere')+' \u00b7 '+name+'">'+LIVE_ICON+'<span>'+at('liveHere')+'</span></button>'+
  '<button class="rail-btn" onclick="openPlace('+i+')" aria-label="'+dt('detail')+' \u00b7 '+name+'">'+INFO_ICON+'<span>'+dt('detail')+'</span></button>'+
  '<button class="rail-btn" onclick="openComments('+i+',event)" aria-label="'+dt('comments')+' \u00b7 '+name+'">'+COMMENT_ICON+'<span>'+dt('comments')+'</span>'+ckBadge(p)+'</button>'+
  '<button class="rail-btn" onclick="sharePlace('+i+',event)" aria-label="'+dt('share')+' \u00b7 '+name+'">'+SHARE_ICON+'<span>'+dt('share')+'</span></button>'+
  '</div>'+
- '<div class="fmeta">'+(p.country+' \u00b7 '+p.tag)+'</div>'+
+
  '<div class="fcost">'+t('monthlyCost')+' '+fmt(p.costMid)+' <span class="ffree">\u00b7 '+t('freedom')+' '+fmtFree(freeMonths(p))+'</span></div>'+
  '<div class="ffeat">'+(p.feature||'')+'</div>'+
  ((p.subTags&&p.subTags.length)?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
