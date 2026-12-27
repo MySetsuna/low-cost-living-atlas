@@ -670,6 +670,7 @@ body.view-feed::before{display:none!important;filter:none!important}
 #soundBtn[aria-pressed="false"] .snd-waves{display:none}
 #soundBtn[aria-pressed="false"] .snd-slash{display:block}
 #soundBtn[aria-pressed="false"]{opacity:.75}
+#soundBtn[data-pending="1"]{opacity:1;box-shadow:inset 0 0 0 1.5px #e8a33d}
 @media(max-width:480px){.toolbar{gap:4px;padding-left:8px;padding-right:8px}.feed-top-btn{width:40px;height:40px;flex-basis:40px}#langBtn{width:40px;height:40px;min-width:40px}.viewtoggle button{min-width:38px;padding:6px 6px}}
 
 /* v20261226n embed video click-to-load */
@@ -1310,7 +1311,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227w</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227x</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1358,7 +1359,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227w";
+const _loaded={};const ASSET_V="20261227x";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1653,13 +1654,14 @@ function embedHtml(p){
    +' · <a href="https://www.bilibili.com/video/'+e.bilibili.bvid+'" target="_blank" rel="noopener">bilibili.com</a></div></div>';}
  return h;}
 window.playEmbed=function(btn,kind,id,aid,cid){
+ if(typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
  // Bilibili official share-embed form requires isOutside=true (external-site
  // player); without it the player treats the frame as internal and shows
  // the generic cannot-play notice on foreign referers. aid/cid included
  // when known (official code carries them), p=1 for first part.
  const src=kind==='yt'
-  ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1'
+  ?'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)+'&rel=0&playsinline=1&enablejsapi=1'
   :'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+encodeURIComponent(id)+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0';
  box.dataset.embedKind=kind;box.dataset.embedSrc=src;box.dataset.embedPaused='0';
  box.innerHTML='<iframe src="'+src+'" title="video" loading="lazy" referrerpolicy="no-referrer-when-downgrade" scrolling="no" frameborder="no" framespacing="0" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
@@ -1779,7 +1781,7 @@ function unmountFeedEmbed(slide){
  const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
  if(!slide.querySelector('.feed-social-play'))
   slide.insertAdjacentHTML('beforeend','<button class="feed-social-play" aria-label="Play video" onclick="playFeedEmbed(this,event)">&#9654;</button>');}
-window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();
+window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlockSound==='function')_unlockSound();
  const slide=btn.closest('.feed-slide');if(!slide)return;
  const item=slide.closest('.feed-item');if(item)item.dataset.userPaused='0';
  mountFeedEmbed(slide);};
@@ -1811,9 +1813,10 @@ function mountHeroSocial(p){Promise.all([ensureSocial(),
 window.playHeroWiki=function(url){const hero=document.querySelector('#sheet .hero');if(!hero)return;
  hero.classList.add('playing');
  const btn=hero.querySelector('.hero-social-play');if(btn)btn.remove();
- hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><video src="'+url+'" controls autoplay muted loop playsinline></video></div>');
+ if(typeof _unlockSound==='function')_unlockSound();
+ hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><video src="'+url+'" controls autoplay '+((typeof _soundEffective==='function'&&_soundEffective())?'':'muted ')+'loop playsinline></video></div>');
  hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
-window.playHeroSocial=function(kind,id){const hero=document.querySelector('#sheet .hero');if(!hero)return;
+window.playHeroSocial=function(kind,id){if(typeof _unlockSound==='function')_unlockSound();const hero=document.querySelector('#sheet .hero');if(!hero)return;
  hero.classList.add('playing');
  hero.querySelectorAll('.hero-social-play').forEach(el=>el.remove());
  hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>');
@@ -1842,6 +1845,7 @@ function mountSocialEmbeds(p){
   if(items.length){const g=document.getElementById('sec-media');if(g&&!g.dataset.freshFold){g.dataset.freshFold='1';g.classList.add('folded-old');g.onclick=()=>g.classList.remove('folded-old');}}
  }).catch(()=>{});}
 window.loadSocialEmbed=function(btn,kind,id){
+ if(typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
  if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
  else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&music_info=0&description=0&rel=0" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
@@ -2260,7 +2264,7 @@ function feedReleaseItem(it){
 let _soundPref=true;try{_soundPref=localStorage.getItem('atlas-sound')!=='0';}catch(e){}
 let _soundUnlocked=false,_soundUnlockAt=0;
 function _soundEffective(){return _soundPref&&_soundUnlocked;}
-// Unified site sound (v20261227w): the header speaker is the single
+// Unified site sound (v20261227x): the header speaker is the single
 // control for every player. Douyin/TikTok/YouTube start muted by
 // platform/browser policy; sound turns on automatically once the user
 // has interacted (first tap unlocks) while the site switch is on, and
@@ -2289,10 +2293,27 @@ function _remountCurrentForSound(){
  if(slide.dataset.kind==='bili'&&!_soundEffective()){unmountFeedEmbed(slide);return;}
  unmountFeedEmbed(slide);mountFeedEmbed(slide);}
 function _applySound(){
- document.querySelectorAll('#feed .feed-item video').forEach(v=>{v.muted=!_soundEffective();v.volume=1;});
+ const on=_soundEffective();
+ document.querySelectorAll('#feed .feed-item video,#sheet .hero-frame video').forEach(v=>{v.muted=!on;v.volume=1;});
  document.querySelectorAll('#feed .feed-slide[data-kind]').forEach(s=>embedSound(s));
+ // Detail/hero YouTube + TikTok iframes follow the same switch.
+ document.querySelectorAll('#sheet .vid-box iframe,#sheet .hero-frame iframe').forEach(fr=>{
+  if(!fr.contentWindow)return;const src=fr.src||'';
+  try{
+   if(/youtube/.test(src)){fr.contentWindow.postMessage(JSON.stringify({event:'command',func:on?'unMute':'mute',args:''}),'*');
+    if(on)fr.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[100]}),'*');}
+   else if(/tiktok/.test(src))fr.contentWindow.postMessage({'x-tiktok-player':true,type:on?'unMute':'mute'},'https://www.tiktok.com');
+   else if(/douyin/.test(src)){fr.contentWindow.postMessage({type:on?'unMute':'mute'},'https://open.douyin.com');
+    fr.contentWindow.postMessage(JSON.stringify({event:on?'unMute':'mute'}),'https://open.douyin.com');}
+  }catch(e){}});
+ // Icon reflects ACTUAL audible state, not just preference: before the
+ // first gesture browsers force mute, so show muted + pending ring.
  const sb=document.getElementById('soundBtn');
- if(sb)sb.setAttribute('aria-pressed',_soundPref?'true':'false');}
+ if(sb){sb.setAttribute('aria-pressed',on?'true':'false');
+  sb.dataset.pending=(_soundPref&&!_soundUnlocked)?'1':'0';}
+ // Players may not be ready for the first postMessage; retry twice.
+ [600,1600].forEach(ms=>setTimeout(()=>{
+  document.querySelectorAll('#feed .feed-slide[data-kind]').forEach(s2=>embedSound(s2));},ms));}
 window.toggleFeedSound=function(ev){
  if(ev){ev.stopPropagation();ev.preventDefault();}
  // Tap that merely unlocked remembered sound should not toggle it off.
@@ -2300,9 +2321,15 @@ window.toggleFeedSound=function(ev){
  _soundPref=!_soundPref;_soundUnlocked=true;
  try{localStorage.setItem('atlas-sound',_soundPref?'1':'0');}catch(e){}
  _applySound();_remountCurrentForSound();feedSyncVideo();};
-addEventListener('pointerdown',()=>{
- if(_soundPref&&!_soundUnlocked){_soundUnlocked=true;_soundUnlockAt=Date.now();_applySound();_remountCurrentForSound();feedSyncVideo();}
-},{passive:true});
+function _unlockSound(){
+ if(_soundUnlocked)return;
+ _soundUnlocked=true;_soundUnlockAt=Date.now();
+ _applySound();
+ if(_soundPref){_remountCurrentForSound();feedSyncVideo();}}
+// First swipe / tap / wheel / key anywhere counts as the sound-unlock
+// gesture; from then on only the header speaker controls sound.
+['pointerdown','touchstart','wheel','keydown'].forEach(ev=>
+ addEventListener(ev,_unlockSound,{passive:true}));
 _applySound();
 window.feedVideoMeta=function(v){
  // Hide the speaker when the clip provably has no audio track; unknown
