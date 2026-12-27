@@ -1019,6 +1019,10 @@ body.feed-settings-open header{z-index:2900}
 @media(max-width:640px){.gal-ask{margin-inline-start:0}}
 @media(prefers-reduced-motion:reduce){.plan-card{animation:none}}
 
+/* v20261227g detail hierarchy reorder: facts, agent, map+route, deep, guide, treasure, photos, refs last */
+.detail-subhead{display:flex;align-items:center;gap:8px;font-size:15px;margin:20px 0 10px}
+.detail-subhead .ic{color:var(--brand);width:18px;height:18px}
+#sec-refs .vid-embed:first-of-type{margin-top:0}
 /* v20261227f agent-arranged treasure route: preference, map pins, inline node detail */
 .route-planner{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px}
 .route-planner h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}
@@ -1187,7 +1191,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227f</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227g</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1235,7 +1239,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227f';
+const _loaded={};const ASSET_V='20261227g';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -2039,27 +2043,33 @@ function agentHubHtml(p){const i=PLACES.indexOf(p);
  '<div class="agent-ask"><input id="detailAsk" placeholder="'+at('askPlacePh')+'" onkeydown="if(event.key===\'Enter\')agentPlaceAsk('+i+')">'+
  '<button onclick="agentPlaceAsk('+i+')">'+at('askBtn')+'</button></div></section>';}
 function renderSheet(){const p=cur;const i=PLACES.indexOf(p);const g=p.guide||{};const G=window.AtlasGame;
+ // v20261227g detail hierarchy: hero -> key facts -> Agent -> map+route ->
+ // local living costs -> guide (checklist folded in) -> treasure list ->
+ // photos -> social/web/video intros & sources last. No duplicated blocks.
  const facts='<section class="detail-sec" id="sec-facts">'+secHead('info',at('secFacts'))+
   (p.feature?'<p class="detail-lead">'+p.feature+'</p>':'')+
-  factGrid([[t('monthlyCost'),p.cost],[t('rent'),p.rent],[t('climate'),p.climate],[t('visa'),p.visa],[t('medical'),p.medical],[t('internet'),p.internet],[t('suitable'),p.suitable],[t('risk'),p.risk]])+'</section>';
+  factGrid([[t('rent'),p.rent],[t('climate'),p.climate],[t('visa'),p.visa],[t('medical'),p.medical],[t('internet'),p.internet],[t('suitable'),p.suitable],[t('risk'),p.risk]])+'</section>';
  const map='<section class="detail-sec" id="sec-map">'+secHead('pin',at('secMap'))+renderTreasure(p)+'</section>';
  const deep='<section class="detail-sec" id="sec-deep">'+secHead('sprout',at('secDeep'))+renderDeep(p)+'</section>';
- const guide='<section class="detail-sec" id="sec-guide">'+secHead('flag',at('secGuide'))+
-  factGrid([[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]])+'</section>';
  let checklist='';
  if(G){const done=G.S.quests[p.nameEn||p.name]||[];const c=G.checklists(p);
-  checklist='<section class="detail-sec" id="sec-checklist">'+secHead('check',at('secChecklist'))+
+  checklist='<details class="src-fold" id="sec-checklist"><summary>'+at('secChecklist')+'</summary>'+
   G.questsFor(p).map(q=>'<label class="goal"><input type="checkbox" disabled '+(done.includes(q.id)?'checked':'')+'> '+q.text+'</label>').join('')+
   '<div class="fact-grid" style="margin-top:10px">'+
   '<div class="fact"><b>'+t('skillsTitle')+'</b><span>'+c.survival.join(' · ')+'</span></div>'+
   '<div class="fact"><b>'+t('prepTitle')+'</b><span>'+c.income.concat(c.cost).join(' · ')+'</span></div></div>'+
-  '<p class="meta" style="margin-top:10px">'+t('exploredFmt',{n:G.S.stamps.length,m:G.S.collection.length,f:G.favorLevel(p)})+'</p></section>';}
- const media='<section class="detail-sec" id="sec-media">'+secHead('play',at('secMedia'))+embedHtml(p)+galleryHtml(p)+'</section>';
- const sources='<section class="detail-sec" id="sec-sources">'+secHead('info',at('sourcesTitle'))+sourcesHtml(p)+'</section>';
+  '<p class="meta" style="margin-top:10px">'+t('exploredFmt',{n:G.S.stamps.length,m:G.S.collection.length,f:G.favorLevel(p)})+'</p></details>';}
+ const guide='<section class="detail-sec" id="sec-guide">'+secHead('flag',at('secGuide'))+
+  factGrid([[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]])+checklist+'</section>';
+ const treasure='<section class="detail-sec" id="sec-treasure"><div id="poiZone"><p class="meta">'+at('poiLoading')+'</p></div></section>';
+ const photos=galleryHtml(p);
+ const media=photos?'<section class="detail-sec" id="sec-media">'+secHead('play',at('photos'))+photos+'</section>':'';
+ const refs='<section class="detail-sec" id="sec-refs">'+secHead('info',at('linksTitle'))+embedHtml(p)+guideLinksHtml(p)+
+  '<h3 class="detail-subhead">'+agIcon('info')+at('sourcesTitle')+'</h3>'+sourcesHtml(p)+'</section>';
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
    '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+i+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg><span>'+dt('videoFeed')+'</span></button>'+commentBtn(i)+shareBtn(i)+'</div>'+
-  '<div class="body">'+agentHubHtml(p)+facts+map+deep+guide+checklist+media+sources+'</div>';
+  '<div class="body">'+facts+agentHubHtml(p)+map+deep+guide+treasure+media+refs+'</div>';
  document.querySelectorAll('#sheet img').forEach(img=>loadCover(img));
  observeTreasureMap();}
 function switchTab(k){const m={live:'sec-map',agents:'sec-facts',deep:'sec-deep',intel:'sec-facts',goals:'sec-checklist',guide:'sec-guide'};const el=document.getElementById(m[k]||'sec-facts');if(el)el.scrollIntoView({behavior:'smooth'});}
@@ -2070,8 +2080,7 @@ function saveFound(set){try{localStorage.setItem('atlas-treasure',JSON.stringify
 function unmountTreasure(){if(treasureMap){treasureMap.remove();treasureMap=null;}treasureMarkers=[];routeLayers=[];}
 function renderTreasure(p){
  return '<div id="treasureCats" class="tag-row"></div><div id="liveMap" role="application" aria-label="'+at('treasureMap')+'"></div>'+
- '<p class="meta" id="poiStatus">'+at('poiLoading')+'</p><div id="routeZone"></div><div id="poiZone"></div>'+
- '<h3 style="margin-top:16px">'+at('linksTitle')+'</h3>'+guideLinksHtml(p);
+ '<p class="meta" id="poiStatus">'+at('poiLoading')+'</p><div id="routeZone"></div>';
 }
 let _treasureObs=null;
 function observeTreasureMap(){const el=document.getElementById('liveMap');if(!el)return;
@@ -2081,7 +2090,6 @@ function observeTreasureMap(){const el=document.getElementById('liveMap');if(!el
  _treasureObs.observe(el);}
 function guideLinksHtml(p){
  const seen=new Set(),items=[];
- sourcesFor(p).forEach(x=>{if(!seen.has(x.url)){seen.add(x.url);items.push(x);}});
  AtlasTreasure.guideLinks(p).forEach(x=>{if(!seen.has(x.url)){seen.add(x.url);items.push({type:x.type,label:x.label,url:x.url});}});
  return '<div class="src-list">'+items.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>').join('')+'</div>';
 }
