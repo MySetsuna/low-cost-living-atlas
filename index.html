@@ -926,13 +926,13 @@ body.has-page-back .toolbar{padding-left:60px}
 body.has-page-back .comment-head{padding-left:54px}
 body.has-page-back #feedResults .fr-head{padding-left:54px}
 .feed-entry-btn{background:var(--brand);color:var(--brand-ink);border-color:transparent;font-weight:800}
-/* v20261227d agent shrink button level with page back */
+/* v20261227e agent shrink button level with page back */
 :root{--page-top-btn-top:calc(10px + env(safe-area-inset-top));--page-top-btn-size:42px}
 .page-back{top:var(--page-top-btn-top);width:var(--page-top-btn-size);height:var(--page-top-btn-size)}
 #agentDock.full .dock-head{padding:var(--page-top-btn-top) max(10px,env(safe-area-inset-right)) 2px;min-height:calc(var(--page-top-btn-top) + var(--page-top-btn-size));box-sizing:border-box;align-items:flex-start}
 #agentDock.full #dockFull{width:var(--page-top-btn-size)!important;height:var(--page-top-btn-size)!important;min-width:var(--page-top-btn-size);flex-basis:var(--page-top-btn-size)}
 
-/* v20261227d detail tabs sticky clear of back/close + safe area, agent panel usable */
+/* v20261227e detail tabs sticky clear of back/close + safe area, agent panel usable */
 #overlay{scroll-padding-top:calc(64px + env(safe-area-inset-top))}
 .sheet .tabs{position:sticky;top:0;z-index:1500;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 62px 10px;margin:0;border-bottom:1px solid var(--line)}
 .sheet .hero .t{padding-left:62px;padding-right:62px}
@@ -943,6 +943,81 @@ body.has-page-back #feedResults .fr-head{padding-left:54px}
 .askrow .ask{flex:1 1 200px;min-width:0}
 body.feed-settings-open header{z-index:2900}
 @media(max-width:640px){.sheet .tabs{padding-left:58px;padding-right:58px}}
+
+/* v20261227e detail scroll-all, agent hub, folded treasure, galgame sim */
+.sheet .tabs{display:none!important}
+.sheet .body{padding:6px 18px calc(110px + env(safe-area-inset-bottom))}
+.detail-sec{padding:18px 0 6px;border-top:1px solid var(--line);scroll-margin-top:calc(64px + env(safe-area-inset-top))}
+.detail-sec:first-child{border-top:0}
+.detail-sec>h3{display:flex;align-items:center;gap:8px;font-size:17px;margin:0 0 12px}
+.detail-sec>h3 .ic{color:var(--brand);width:20px;height:20px}
+.detail-lead{font-size:15px;line-height:1.65;margin:0 0 12px}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;min-width:0}
+.fact b{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:800}
+.fact span{font-size:13.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:560px){.fact-grid{grid-template-columns:1fr}}
+.agent-hub{margin:14px 0 4px;padding:16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#23451f,#3f6b35 58%,#8a5a17);box-shadow:var(--shadow)}
+.agent-hub h3{margin:0 0 4px;font-size:18px;display:flex;gap:8px;align-items:center}
+.agent-hub h3 .ic{width:22px;height:22px}
+.agent-hub p{margin:0 0 12px;font-size:13px;opacity:.88}
+.agent-roles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.agent-roles span{display:inline-flex;gap:5px;align-items:center;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.agent-roles .ic{width:14px;height:14px}
+.agent-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.agent-actions button{border:0;border-radius:14px;padding:12px 8px;background:#fff;color:#23451f;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;min-height:64px}
+.agent-actions button .ic{width:21px;height:21px}
+.agent-actions button:active{transform:scale(.98)}
+@media(max-width:560px){.agent-actions{grid-template-columns:1fr 1fr 1fr}.agent-actions button{font-size:12px;padding:10px 4px}}
+.agent-ask{display:flex;gap:8px;margin-top:10px}
+.agent-ask input{flex:1;min-width:0;border:0;border-radius:999px;padding:12px 16px;font-size:15px;background:rgba(255,255,255,.96);color:var(--ink)}
+.agent-ask button{border:0;border-radius:999px;padding:12px 18px;background:#172b14;color:#fff;font-weight:800;cursor:pointer}
+.treasure-fold{border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);margin-top:12px;overflow:hidden}
+.treasure-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:800;min-height:48px}
+.treasure-fold>summary::-webkit-details-marker{display:none}
+.treasure-fold>summary .ic{color:var(--brand)}
+.treasure-fold>summary .cnt{margin-inline-start:auto;color:var(--muted);font-size:13px}
+.treasure-fold .poi-list{padding:0 12px 12px}
+.poi-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.poi-actions a,.poi-actions button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;min-height:30px}
+.poi-actions .ic{width:13px;height:13px;color:var(--brand)}
+.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.deep-grid{grid-template-columns:1fr}}
+.deepcat{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px}
+.deepitem{padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.deepitem:first-of-type{border-top:0}
+.src-fold>summary{cursor:pointer;font-weight:800;padding:10px 0}
+.plan-card{margin:4px 0 0 36px;display:flex;flex-direction:column;gap:12px;animation:msgIn .35s ease both}
+@media(max-width:640px){.plan-card{margin-inline-start:0}}
+.plan-sec h4{display:flex;align-items:center;gap:7px;margin:0 0 7px;font-size:14px}
+.plan-sec h4 .ic{color:var(--brand);width:17px;height:17px}
+.plan-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.plan-row .ic2{color:var(--brand);display:inline-flex;margin-top:1px}
+.plan-row .grow{flex:1;min-width:0}
+.plan-row .meta{display:block}
+.galgame{position:relative;border-radius:20px;overflow:hidden;background:#10160e;color:#fff;box-shadow:var(--shadow);margin:2px 0 0 36px}
+@media(max-width:640px){.galgame{margin-inline-start:0}}
+.galgame .gal-bg{width:100%;height:min(52dvh,430px);object-fit:cover;display:block;opacity:.92}
+.galgame .gal-top{position:absolute;top:0;left:0;right:0;padding:12px 14px;display:flex;gap:6px;flex-wrap:wrap;background:linear-gradient(180deg,rgba(8,12,6,.62),transparent)}
+.galgame .gal-top span{display:inline-flex;gap:5px;align-items:center;background:rgba(8,12,6,.48);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}
+.galgame .gal-top .ic{width:14px;height:14px}
+.gal-dialog{position:relative;margin:-86px 12px 12px;background:rgba(12,18,10,.82);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:18px;padding:16px}
+.gal-speaker{display:inline-flex;gap:6px;align-items:center;background:var(--brand);color:var(--brand-ink);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;margin-bottom:9px}
+.gal-speaker .ic{width:14px;height:14px}
+.gal-dialog h3{margin:0 0 6px;font-size:17px}
+.gal-dialog p{margin:0;line-height:1.7;font-size:15px;white-space:pre-wrap}
+.gal-choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.gal-choices button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14.5px;min-height:48px}
+.gal-choices button:hover,.gal-choices button:active{background:rgba(255,255,255,.22)}
+.gal-choices small{color:rgba(255,255,255,.75);white-space:nowrap}
+.gal-choices .ic{width:16px;height:16px;flex:0 0 auto}
+.gal-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.gal-foot button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:36px}
+.gal-src{font-size:11px;color:rgba(255,255,255,.72);margin-top:10px;display:flex;gap:5px;align-items:center}
+.gal-src .ic{width:12px;height:12px}
+.gal-ask{margin:12px 0 0 36px}
+@media(max-width:640px){.gal-ask{margin-inline-start:0}}
+@media(prefers-reduced-motion:reduce){.plan-card{animation:none}}
 </style></head><body><a class="skip-link" href="#main" data-i18n="skip">跳到主要内容</a>
 <header><h1 data-i18n="title">低成本安身地图</h1><div class="sub" data-i18n="subtitle">Low-Cost Living Atlas · 低成本优先，在真实地图上住进去，过一天看看</div>
 <div class="settings" role="group" aria-label="Settings">
@@ -1069,7 +1144,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227d</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227e</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1117,7 +1192,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V='20261227d';
+const _loaded={};const ASSET_V='20261227e';
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1442,7 +1517,9 @@ const _SRC_REPL=[[/（英文旅行指南）/g,'(travel guide)'],[/（英文）/g
 function srcTx(s){if(_isZh()||!s)return s||'';let o=String(s);_SRC_REPL.forEach(([r,v])=>{o=o.replace(r,v);});
  return o.replace(/[㐀-鿿]+/g,'').replace(/\s{2,}/g,' ').trim();}
 function sourcesHtml(p){const src=sourcesFor(p);if(!src.length)return '';
- return '<h3>'+at('sourcesTitle')+'</h3><div class="src-list">'+src.map(x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>').join('')+'</div>';}
+ const item=x=>'<div class="src-item"><span class="tp">'+x.type+'</span><span><a href="'+x.url+'" target="_blank" rel="noopener">'+srcTx(x.label)+'</a>'+(x.note?'<br><span class="note">'+srcTx(x.note)+'</span>':'')+(x.date?'<br><span class="note">'+fmtDate(x.date)+'</span>':'')+'</span></div>';
+ const head=src.slice(0,8),rest=src.slice(8);
+ return '<div class="src-list">'+head.map(item).join('')+'</div>'+(rest.length?'<details class="src-fold"><summary>'+at('showMore')+' ('+rest.length+')</summary><div class="src-list">'+rest.map(item).join('')+'</div></details>':'');}
 function fallbackImg(p){const t=(p.tag||'')+(p.subTags||[]).join('');
  if(/海|岛|渔|冲浪|红海|湖/.test(t))return 'assets/seaside.webp';
  if(/梯田|山|高原|峡谷|雪/.test(t))return 'assets/terrace.webp';
@@ -1616,11 +1693,13 @@ function currentPageFrame(){
 function updatePageBack(){
  const b=document.getElementById('pageBack');if(!b)return;
  const ov=document.getElementById('overlay'),co=document.getElementById('commentOverlay'),fr=document.getElementById('feedResults');
- const show=!!((co&&co.style.display==='block')||(ov&&ov.style.display==='block')||(fr&&!fr.hidden)||(viewMode==='feed'&&_navStack.length));
+ const dockFull=typeof dockState!=='undefined'&&dockState!=='collapsed';
+ const show=!!((co&&co.style.display==='block')||(ov&&ov.style.display==='block')||(fr&&!fr.hidden)||(viewMode==='feed'&&_navStack.length)||dockFull);
  b.hidden=!show;document.body.classList.toggle('has-page-back',show);
  if(typeof D!=='undefined'&&D&&S)b.setAttribute('aria-label',dt('back'));}
 window.pageBack=function(){
  const co=document.getElementById('commentOverlay'),ov=document.getElementById('overlay'),fr=document.getElementById('feedResults');
+ if(typeof dockState!=='undefined'&&dockState!=='collapsed'&&!(co&&co.style.display==='block')){setDock('collapsed');updatePageBack();return;}
  if(co&&co.style.display==='block'){closeComments();return;}
  if(ov&&ov.style.display==='block'){
   const frame=_navStack.pop();closeSheet({keepStack:true});
@@ -1904,44 +1983,59 @@ async function openPlace(i,opts){if(!booted)return;opts=opts||{};if(!opts.noPush
  try{await ensureDetail();}catch(e){}
  if($('#overlay').style.display!=='block'||cur!==PLACES[i])return;
  renderSheet();syncRoute(true,true);updatePageBack();const c=document.querySelector('#sheet .close');if(c)c.focus();}
-function closeSheet(opts){opts=opts||{};if(!opts.keepStack)_navStack=[];$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);updatePageBack();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
-function renderSheet(){const p=cur;let body='';
- if(tab==='live')body=renderTreasure(p);
- else if(tab==='deep')body=renderDeep(p);
- else if(tab==='agents')body=renderAgents(p);
- else if(tab==='intel')body='<div class="kv">'+
-  [[t('monthlyCost'),p.cost],[t('rent'),p.rent],[t('climate'),p.climate],[t('visa'),p.visa],[t('medical'),p.medical],[t('internet'),p.internet],[t('feature'),p.feature],[t('suitable'),p.suitable],[t('risk'),p.risk]]
-  .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>'+
-  '<div class="credit">'+at('photoCredit')+'</div>'+sourcesHtml(p);
- else if(tab==='goals'){const G=AtlasGame,done=G.S.quests[p.nameEn||p.name]||[];
-  body='<h3>'+t('goalsTitle')+'</h3>'+G.questsFor(p).map(q=>'<label class="goal"><input type="checkbox" disabled '+(done.includes(q.id)?'checked':'')+'> '+q.text+'</label>').join('')+
-  '<h3>'+t('skillsTitle')+'</h3><div class="meters">'+Object.entries(G.S.skills).map(([k,v])=>'<span>'+G.SKILL_NAMES[k]+' Lv'+G.level(v)+' ('+v+'xp)</span>').join('')+'</div>'+
-  '<h3>'+t('prepTitle')+'</h3>'+(()=>{const c=G.checklists(p);return '<p class="meta"><b>'+t('skillsTitle')+'</b>: '+c.survival.join('; ')+'<br><b>'+(t('goalsTitle').split('/')[1]||'')+'</b>: '+c.income.join('; ')+'<br><b>'+(t('goalsTitle').split('/')[2]||'')+'</b>: '+c.cost.join('; ')+'</p>';})()+
-  '<h3>'+t('progressTitle')+'</h3>'+(G.S.achievements.map(a=>'<span class="badge">'+(G.achName?G.achName(a):a)+'</span>').join('')||t('noRecord'))+
-  '<h3>'+t('exploreTitle')+'</h3><p class="meta">'+t('exploredFmt',{n:G.S.stamps.length,m:G.S.collection.length,f:G.favorLevel(p)})+'</p>'+
-  '<p class="meta">'+G.S.collection.slice(-12).join(' · ')+'</p>';}
- else{const g=p.guide||{};body='<div class="kv">'+[[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]]
-  .map(([k,v])=>'<b>'+k+'</b><div>'+(v||t('unknown'))+'</div>').join('')+'</div>';}
+function closeSheet(opts){opts=opts||{};if(_treasureObs)_treasureObs.disconnect();if(!opts.keepStack)_navStack=[];$('#overlay').style.display='none';document.body.style.overflow='';unmountTreasure();syncRoute(true,true);updatePageBack();if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function secHead(icon,title){return '<h3>'+agIcon(icon)+title+'</h3>';}
+function factGrid(rows){return '<div class="fact-grid">'+rows.filter(r=>r[1]).map(r=>'<div class="fact"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>').join('')+'</div>';}
+function agentHubHtml(p){const i=PLACES.indexOf(p);
+ return '<section class="agent-hub" aria-label="Agent"><h3>'+agIcon('spark')+at('agentHubTitle')+'</h3><p>'+at('agentHubSub')+'</p>'+
+ '<div class="agent-roles"><span>'+agIcon('flag')+at('planner')+'</span><span>'+agIcon('pin')+at('localGuide')+'</span><span>'+agIcon('wallet')+at('ledgerMgr')+'</span><span>'+agIcon('smile')+at('socialCoach')+'</span></div>'+
+ '<div class="agent-actions">'+
+ '<button onclick="agentPlacePlan('+i+',\'plan\')">'+agIcon('calendar')+at('planDay')+'</button>'+
+ '<button onclick="agentPlacePlan('+i+',\'find\')">'+agIcon('shop')+at('findStuff')+'</button>'+
+ '<button onclick="agentSimDay('+i+')">'+agIcon('play')+at('simDay')+'</button></div>'+
+ '<div class="agent-ask"><input id="detailAsk" placeholder="'+at('askPlacePh')+'" onkeydown="if(event.key===\'Enter\')agentPlaceAsk('+i+')">'+
+ '<button onclick="agentPlaceAsk('+i+')">'+at('askBtn')+'</button></div></section>';}
+function renderSheet(){const p=cur;const i=PLACES.indexOf(p);const g=p.guide||{};const G=window.AtlasGame;
+ const facts='<section class="detail-sec" id="sec-facts">'+secHead('info',at('secFacts'))+
+  (p.feature?'<p class="detail-lead">'+p.feature+'</p>':'')+
+  factGrid([[t('monthlyCost'),p.cost],[t('rent'),p.rent],[t('climate'),p.climate],[t('visa'),p.visa],[t('medical'),p.medical],[t('internet'),p.internet],[t('suitable'),p.suitable],[t('risk'),p.risk]])+'</section>';
+ const map='<section class="detail-sec" id="sec-map">'+secHead('pin',at('secMap'))+renderTreasure(p)+'</section>';
+ const deep='<section class="detail-sec" id="sec-deep">'+secHead('sprout',at('secDeep'))+renderDeep(p)+'</section>';
+ const guide='<section class="detail-sec" id="sec-guide">'+secHead('flag',at('secGuide'))+
+  factGrid([[t('transport'),g.transport],[t('stay'),g.stay],[t('food'),g.food],[t('freeActivities'),g.free],[t('tips'),g.tips]])+'</section>';
+ let checklist='';
+ if(G){const done=G.S.quests[p.nameEn||p.name]||[];const c=G.checklists(p);
+  checklist='<section class="detail-sec" id="sec-checklist">'+secHead('check',at('secChecklist'))+
+  G.questsFor(p).map(q=>'<label class="goal"><input type="checkbox" disabled '+(done.includes(q.id)?'checked':'')+'> '+q.text+'</label>').join('')+
+  '<div class="fact-grid" style="margin-top:10px">'+
+  '<div class="fact"><b>'+t('skillsTitle')+'</b><span>'+c.survival.join(' · ')+'</span></div>'+
+  '<div class="fact"><b>'+t('prepTitle')+'</b><span>'+c.income.concat(c.cost).join(' · ')+'</span></div></div>'+
+  '<p class="meta" style="margin-top:10px">'+t('exploredFmt',{n:G.S.stamps.length,m:G.S.collection.length,f:G.favorLevel(p)})+'</p></section>';}
+ const media='<section class="detail-sec" id="sec-media">'+secHead('play',at('secMedia'))+embedHtml(p)+galleryHtml(p)+'</section>';
+ const sources='<section class="detail-sec" id="sec-sources">'+secHead('info',at('sourcesTitle'))+sourcesHtml(p)+'</section>';
  $('#sheet').innerHTML='<div class="hero">'+coverImg(p)+phTag(p,carouselPhotos(p)[0],'ph-hero')+'<button class="close" onclick="closeSheet()" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>'+
   '<div class="t"><h2>'+D.displayName(p,S.state.lang)+'</h2><div>'+(p.country+' · '+p.tag)+' · '+t('monthlyCost')+' '+fmt(p.costMid)+' · '+t('freedom')+' '+fmtFree(freeMonths(p))+'</div></div></div>'+
-   '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+PLACES.indexOf(p)+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg><span>'+dt('videoFeed')+'</span></button>'+liveCapsule(PLACES.indexOf(p),'hero-live')+commentBtn(PLACES.indexOf(p))+shareBtn(PLACES.indexOf(p))+'</div>'+
-  embedHtml(p)+galleryHtml(p)+'<div class="tabs">'+[['live',at('treasureMap')],['agents',t('agents')],['deep',t('deep')],['intel',t('intel')],['goals',t('checklist')],['guide',t('guide')]]
-  .map(([k,t])=>'<button class="'+(tab===k?'on':'')+'" onclick="switchTab(\''+k+'\')">'+t+'</button>').join('')+'</div>'+
-  '<div class="body">'+body+'</div>';
+   '<div class="sheet-actions"><button class="comment-btn feed-entry-btn" onclick="openFeedFromDetail('+i+',event)" aria-label="'+dt('videoFeed')+' · '+D.displayName(p,S.state.lang)+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7.5 11.5 12 16l4.5-4.5"/><path d="M5 20h14"/></svg><span>'+dt('videoFeed')+'</span></button>'+commentBtn(i)+shareBtn(i)+'</div>'+
+  '<div class="body">'+agentHubHtml(p)+facts+map+deep+guide+checklist+media+sources+'</div>';
  document.querySelectorAll('#sheet img').forEach(img=>loadCover(img));
- if(tab==='live')mountTreasure();}
-function switchTab(k){if(k!=='live')unmountTreasure();tab=k;renderSheet();}
+ observeTreasureMap();}
+function switchTab(k){const m={live:'sec-map',agents:'sec-facts',deep:'sec-deep',intel:'sec-facts',goals:'sec-checklist',guide:'sec-guide'};const el=document.getElementById(m[k]||'sec-facts');if(el)el.scrollIntoView({behavior:'smooth'});}
 
 let treasureMap=null,treasureMarkers=[],treasureData=null,treasureFilter='all';
 function foundSet(){try{return new Set(JSON.parse(localStorage.getItem('atlas-treasure')||'[]'));}catch(e){return new Set();}}
 function saveFound(set){try{localStorage.setItem('atlas-treasure',JSON.stringify([...set]));}catch(e){}}
 function unmountTreasure(){if(treasureMap){treasureMap.remove();treasureMap=null;}treasureMarkers=[];}
 function renderTreasure(p){
- return '<div class="agentbox"><b>'+at('treasureMap')+'</b><p>'+at('treasureIntro')+'</p></div>'+
- '<div id="treasureCats" class="tag-row"></div><div id="liveMap" role="application" aria-label="'+at('treasureMap')+'"></div>'+
+ return '<div id="treasureCats" class="tag-row"></div><div id="liveMap" role="application" aria-label="'+at('treasureMap')+'"></div>'+
  '<p class="meta" id="poiStatus">'+at('poiLoading')+'</p><div id="routeZone"></div><div id="poiZone"></div>'+
- '<h3>'+at('linksTitle')+'</h3>'+guideLinksHtml(p);
+ '<h3 style="margin-top:16px">'+at('linksTitle')+'</h3>'+guideLinksHtml(p);
 }
+let _treasureObs=null;
+function observeTreasureMap(){const el=document.getElementById('liveMap');if(!el)return;
+ if(_treasureObs)_treasureObs.disconnect();
+ if(!('IntersectionObserver' in window)){mountTreasure();return;}
+ _treasureObs=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){_treasureObs.disconnect();mountTreasure();}},{root:document.getElementById('overlay'),rootMargin:'240px'});
+ _treasureObs.observe(el);}
 function guideLinksHtml(p){
  const seen=new Set(),items=[];
  sourcesFor(p).forEach(x=>{if(!seen.has(x.url)){seen.add(x.url);items.push(x);}});
@@ -1987,33 +2081,29 @@ function drawTreasure(){
  });
  const route=AtlasTreasure.dayRoute(treasureData.pois);
  const rz=document.getElementById('routeZone');
- if(rz)rz.innerHTML=route.length?'<h3>'+at('dayRoute')+'</h3><p class="meta">'+at('routeIntro')+'</p><div class="route">'+
+ if(rz)rz.innerHTML=route.length?'<h3>'+at('dayRoute')+'</h3><div class="route">'+
   route.map((x,i)=>(i?'<span aria-hidden="true">→</span>':'')+'<span class="step">'+AtlasTreasure.iconOf(x.cat)+' '+x.name+'</span>').join('')+'</div>':'';
  const z=document.getElementById('poiZone');if(!z)return;
- z.innerHTML='<h3>'+at('treasureList')+' ('+[...found].filter(k=>k.startsWith(cur.nameEn+'/')).length+')</h3><div class="poi-list">'+
-  pois.map(x=>{const isF=found.has(cur.nameEn+'/'+x.id);
-   return '<div class="poi-item'+(isF?' found':'')+'"><span class="ic2">'+AtlasTreasure.iconOf(x.cat)+'</span><span><b>'+x.name+'</b><span class="meta">'+at('poi_'+x.cat)+
-    (x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+(x.price?' · '+x.price:'')+
-    (x.url?' · <a href="'+x.url+'" target="_blank" rel="noopener">'+(x.fallback?at('sourcesTitle'):'OpenStreetMap')+'</a>':'')+
-    '</span></span><button class="add" onclick="toggleFound(\''+x.id+'\')">'+(isF?'✓ '+at('foundTreasure'):'+ '+at('addTreasure'))+'</button></div>';}).join('')+'</div>';
+ const foundN=[...found].filter(k=>k.startsWith(cur.nameEn+'/')).length;const wasOpen=!!z.querySelector('.treasure-fold[open]');const shown=pois.slice(0,40);
+ z.innerHTML='<details class="treasure-fold"'+(wasOpen?' open':'')+'><summary>'+agIcon('pin')+at('treasureList2')+'<span class="cnt">'+pois.length+(foundN?' · '+foundN+' ✓':'')+'</span></summary><div class="poi-list">'+
+  shown.map(x=>{const isF=found.has(cur.nameEn+'/'+x.id);
+   const dir=(x.lat!=null)?'https://www.openstreetmap.org/directions?to='+x.lat+'%2C'+x.lng:null;
+   return '<div class="poi-item'+(isF?' found':'')+'"><span class="ic2">'+AtlasTreasure.iconOf(x.cat)+'</span><span class="grow" style="flex:1;min-width:0"><b>'+_escA(x.name)+'</b><span class="meta" style="display:block">'+at('poi_'+x.cat)+
+    (x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+(x.price?' · '+_escA(x.price):'')+(x.opening?' · '+_escA(x.opening):'')+(x.address?' · '+_escA(x.address):'')+
+    '</span><span class="poi-actions">'+
+    (dir?'<a href="'+dir+'" target="_blank" rel="noopener">'+agIcon('pin')+at('directions')+'</a>':'')+
+    (x.phone?'<a href="tel:'+_escA(String(x.phone).replace(/[^+0-9]/g,''))+'">'+agIcon('phone')+at('callBtn')+' '+_escA(x.phone)+'</a>':'')+
+    (x.website?'<a href="'+_escA(x.website)+'" target="_blank" rel="noopener">'+agIcon('info')+at('websiteBtn')+'</a>':'')+
+    (x.url?'<a href="'+_escA(x.url)+'" target="_blank" rel="noopener">'+agIcon('info')+(x.fallback?at('sourcesTitle'):'OpenStreetMap')+'</a>':'')+
+    '<button onclick="agentPoiPlan(\''+_escA(x.id)+'\')">'+agIcon('spark')+at('planDay')+'</button>'+
+    '</span></span><button class="add" onclick="toggleFound(\''+x.id+'\')">'+(isF?'✓ '+at('foundTreasure'):'+ '+at('addTreasure'))+'</button></div>';}).join('')+'</div></details>';
 }
 function toggleFound(id){const set=foundSet();const k=cur.nameEn+'/'+id;
  if(set.has(k))set.delete(k);else set.add(k);saveFound(set);drawTreasure();}
 
-function renderAgents(p){const ap=AtlasGame.agentPlan(p,day,savings()),G=AtlasGame;
- return '<div class="agentbox"><b>'+at('agentsWorking')+'</b><p class="meta agents-how">'+at('agentsHow')+'</p>'+ap.lines.map(l=>'<p><b>'+l.agent+'</b>：'+l.text+'</p>').join('')+
- '<p class="meta">'+at('rememberedPrefs')+': '+(G.S.prefs.likes.map(c=>dt('cat_'+c)).join(', ')||at('noneYet'))+'</p></div>'+
- (ap.plan.length?'<h3>'+at('planExecute')+'</h3><div class="spotbtns">'+ap.plan.map(pl=>'<button onclick="switchTab(\'live\')">'+pl.label+'</button>').join('')+'</div>':'')+
- '<h3>'+at('localGuide')+'</h3><div class="askrow"><input class="ask" id="askQ" placeholder="'+at('askGuidePh')+'"><button class="tag" onclick="askGuide()">'+at('askBtn')+'</button></div><div id="askA" class="act" style="display:none"></div>'+
- '<h3>'+t('optionalAI')+'</h3><p class="meta">'+at('keyNote')+'</p>'+
- '<div class="askrow"><button class="tag" onclick="toggleFeedSettings(event)">'+t('settings')+' · LLM</button> <button class="tag" onclick="genEvent()">'+at('genEvent')+'</button></div><div id="llmOut" class="act" style="display:none"></div>';}
-async function askGuide(){const q=document.getElementById('askQ').value,a=document.getElementById('askA');a.style.display='block';a.textContent='…';const ans=await llmChatAnswer(q,cur?D.displayName(cur,S.state.lang)+', ~CNY '+cur.costMid+'/month':'').catch(()=>null);a.textContent=ans||(hasLLM()?agTxt().llmFail:AtlasAgent.askAgent(cur,q,simLive));}
-async function genEvent(){const o=document.getElementById('llmOut');o.style.display='block';o.textContent=t('generating');
- const _txt=await AtlasGame.llmEvent(cur);const _ev=AtlasGame.weeklyEvent(cur);o.textContent=_txt||(t('noKeyEvent')+_ev.title+': '+_ev.text);}
 function renderDeep(p){const G=AtlasGame;if(!p.deep)return '<p>'+t('deepLoading')+'</p>';
- return Object.keys(G.CAT_NAMES).map(cat=>{const items=G.deepItems(p,cat);if(!items.length)return '';
-  return '<div class="deepcat"><h4>'+dt('cat_'+cat)+'</h4>'+items.map(it=>'<div class="deepitem"><b>'+it.name+'</b>'+((it.price&&!/^(未知|unknown)/i.test(it.price))?' · '+it.price:(it.when?' · '+it.when:''))+(it.note?'<br><span class="meta">'+it.note+'</span>':'')+(it.source?'<br><a class="src" href="'+it.source+'" target="_blank" rel="noopener">'+at('sourcesTitle')+'</a>':'')+'</div>').join('')+'</div>';}).join('')+sourcesHtml(p);}
-
+ return '<div class="deep-grid">'+Object.keys(G.CAT_NAMES).map(cat=>{const items=G.deepItems(p,cat);if(!items.length)return '';
+  return '<div class="deepcat"><h4>'+dt('cat_'+cat)+'</h4>'+items.slice(0,3).map(it=>'<div class="deepitem"><b>'+it.name+'</b>'+((it.price&&!/^(未知|unknown)/i.test(it.price))?' · '+it.price:(it.when?' · '+it.when:''))+(it.note?'<br><span class="meta">'+it.note+'</span>':'')+(it.source?'<br><a class="src" href="'+it.source+'" target="_blank" rel="noopener">'+at('sourcesTitle')+'</a>':'')+'</div>').join('')+'</div>';}).join('')+'</div>';}
 
 
 // ===== Comments: giscus (open source, GitHub Discussions), one thread per place =====
@@ -2057,14 +2147,14 @@ function setDock(state){dockState=state;const tg=$('#dockToggle');if(tg)tg.setAt
  $('#dockToggle').setAttribute('aria-label',state==='collapsed'?t('expand'):t('collapse'));
  $('#dockFull').innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(state==='full'?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>')+'</svg>';
  $('#dockFull').setAttribute('aria-label',state==='full'?t('exitFullscreen'):t('fullscreen'));
- document.body.style.overflow=state==='full'?'hidden':'';
+ document.body.style.overflow=state==='full'?'hidden':($('#overlay').style.display==='block'?'hidden':'');if(typeof updatePageBack==='function')updatePageBack();
  if(state!=='collapsed'){const p=$('#dockPanel');p.scrollTop=p.scrollHeight;}}
 function toggleDock(){setDock(dockState==='collapsed'?'expanded':'collapsed');}
 function toggleFull(){setDock(dockState==='full'?'expanded':'full');}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if($('#commentOverlay').style.display==='block')closeComments();
-  else if($('#overlay').style.display==='block')closeSheet();
-  else if(dockState!=='collapsed')setDock('collapsed');return;}
+  else if(dockState!=='collapsed')setDock('collapsed');
+  else if($('#overlay').style.display==='block')closeSheet();return;}
  if(viewMode!=='feed'||$('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
  const tag=(e.target&&e.target.tagName)||'';
  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
@@ -2096,7 +2186,14 @@ const AG_ICONS={spark:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L
  flag:'M5 21V4h11l-2.5 4L16 12H5',
  pin:'M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
  arrow:'M5 12h14M13 6l6 6-6 6',
- info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01'};
+ info:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01',
+ calendar:'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8 3v4M16 3v4',
+ shop:'M4 9l1.5-4h13L20 9M4 9h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0zM6 14v6h12v-6',
+ play:'M8 5.5v13l11-6.5z',
+ phone:'M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z',
+ help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5A2.5 2.5 0 1 1 12 12v1.5M12 17h.01',
+ mountain:'m3 19 6-10 4 6 3-4 5 8zM9 9l1.5 2.5',
+ check:'M5 12.5 10 17.5 19 7'};
 function agIcon(n){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(AG_ICONS[n]||AG_ICONS.spark)+'"/></svg>';}
 const chatHistory=[];
 function hasLLM(){return !!(window.AtlasLLM&&AtlasLLM.hasKey());}
@@ -2182,7 +2279,7 @@ function mediaCard(place,media){const want=media||['photos','map','video'];
  if(want.includes('video'))h+='<div class="media-vid"></div>';
  if(!h)return null;
  w.innerHTML=h;
- const mc=w.querySelector('.mapcard');if(mc)mc.onclick=()=>openPlace(PLACES.indexOf(place));
+ const mc=w.querySelector('.mapcard');if(mc)mc.onclick=()=>{setDock('collapsed');openPlace(PLACES.indexOf(place));};
  $('#chatLog').appendChild(w);
  if(want.includes('video'))loadData('embedvideos','videos-embed.js','AtlasEmbedVideos').then(()=>{
   const v=w.querySelector('.media-vid');if(v&&window.AtlasEmbedVideos)v.innerHTML=embedHtml(place);}).catch(()=>{});
@@ -2195,13 +2292,13 @@ function toggleChips(show){document.body.classList.toggle('chips-hidden',!show);
 function agentChipIdx(i){const chips=t('chips');const display=Array.isArray(chips)&&chips[i]?chips[i]:CHIP_INTENTS[i];
  agentSend(CHIP_INTENTS[i],display);}
 function agentChip(b){agentSend(b.textContent,b.textContent);}
-async function liveHere(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p=PLACES[i];if(!p)return;
- if($('#overlay').style.display==='block')closeSheet();
- setDock('expanded');$('#agentChat').style.display='block';$('#simZone').innerHTML='';
- chatMsg('user',at('liveHereWeek',{place:D.displayName(p,S.state.lang)}));
+async function liveHere(i,ev,duration){if(ev)ev.stopPropagation();if(!booted)return;const p=PLACES[i];if(!p)return;
+ duration=duration||'week';
+ openAgentFull();$('#simZone').innerHTML='';
+ chatMsg('user',at(duration==='day'?'simDay':'liveHereWeek',{place:D.displayName(p,S.state.lang)}));
  chatMsg('agent',at('fetching',{place:D.displayName(p,S.state.lang)}));
  try{await ensureAgent();}catch(e){}
- lastIntent={duration:'week',place:p};startSim(p,'week');}
+ lastIntent={duration:duration,place:p};startSim(p,duration);}
 function renderRecCards(recs){
  const wrap=document.createElement('div');wrap.className='recgrid';
  wrap.innerHTML=recs.map((r,i)=>'<button class="reccard" onclick="pickRec('+i+')">'+coverImg(r.place)+
@@ -2282,25 +2379,104 @@ async function agentSend(textOverride,displayText){
  renderSources(live);
  if(vague)askOptions();else suggestRow(agTxt().follow);
 }
+
+// ===== Detail -> bottom Agent: detailed plan with pins/shops/scenery/help/contacts =====
+function openAgentFull(){setDock('full');$('#agentChat').style.display='block';}
+function poiRow(x){const dir=(x.lat!=null)?'https://www.openstreetmap.org/directions?to='+x.lat+'%2C'+x.lng:null;
+ return '<div class="plan-row"><span class="ic2">'+AtlasTreasure.iconOf(x.cat)+'</span><span class="grow"><b>'+_escA(x.name)+'</b>'+
+ '<span class="meta">'+at('poi_'+x.cat)+(x.dist!=null?' · '+at('distance',{d:AtlasTreasure.fmtDist(x.dist)}):'')+(x.opening?' · '+_escA(x.opening):'')+(x.address?' · '+_escA(x.address):'')+'</span>'+
+ '<span class="poi-actions">'+(dir?'<a href="'+dir+'" target="_blank" rel="noopener">'+agIcon('pin')+at('directions')+'</a>':'')+
+ (x.phone?'<a href="tel:'+_escA(String(x.phone).replace(/[^+0-9]/g,''))+'">'+agIcon('phone')+_escA(x.phone)+'</a>':'')+
+ (x.website?'<a href="'+_escA(x.website)+'" target="_blank" rel="noopener">'+agIcon('info')+at('websiteBtn')+'</a>':'')+
+ (x.url?'<a href="'+_escA(x.url)+'" target="_blank" rel="noopener">'+agIcon('info')+'OpenStreetMap</a>':'')+'</span></span></div>';}
+function planSection(icon,title,rows){if(!rows.length)return '';
+ return '<section class="plan-sec"><h4>'+agIcon(icon)+title+'</h4>'+rows.join('')+'</section>';}
+function renderPlanCard(p,pois){
+ const by=cats=>pois.filter(x=>cats.includes(x.cat)).slice(0,5);
+ const contacts=pois.filter(x=>x.phone||x.website).slice(0,6);
+ const route=window.AtlasTreasure?AtlasTreasure.dayRoute(pois):[];
+ const w=document.createElement('div');w.className='plan-card';
+ w.innerHTML=
+  planSection('pin',at('planPins'),(route.length?route:pois.slice(0,5)).map(poiRow))+
+  planSection('shop',at('planShops'),by(['market','shop','food']).map(poiRow))+
+  planSection('mountain',at('planScenery'),by(['park','beach','sight','temple']).map(poiRow))+
+  planSection('help',at('planHelp'),by(['medical','station','library','temple']).map(poiRow))+
+  planSection('phone',at('planContacts'),contacts.length?contacts.map(poiRow):['<p class="meta">'+at('noContact')+'</p>']);
+ $('#chatLog').appendChild(w);w.scrollIntoView({behavior:'smooth',block:'nearest'});return w;}
+function planContext(p,pois){
+ const deep=p.deep?Object.keys(p.deep).map(c=>c+': '+(p.deep[c]||[]).slice(0,3).map(x=>x.name+(x.price?' ('+x.price+')':'')).join('; ')).join('\n'):'';
+ const poiTx=pois.slice(0,30).map(x=>x.name+' ['+x.cat+']'+(x.dist!=null?' '+x.dist+'m':'')+(x.phone?' tel '+x.phone:'')+(x.website?' '+x.website:'')+(x.opening?' '+x.opening:'')).join('\n');
+ return 'Place: '+D.displayName(p,S.state.lang)+' ('+(p.nameEn||p.name)+', '+p.country+'), ~CNY '+p.costMid+'/month incl rent. Rent: '+(p.rent||'')+'. Climate: '+(p.climate||'')+'. Visa: '+(p.visa||'')+'. Medical: '+(p.medical||'')+'. Internet: '+(p.internet||'')+'.\nDeep data:\n'+deep+'\nReal POIs (OpenStreetMap, only use these names/phones):\n'+poiTx;}
+async function agentPlacePlan(i,mode,queryText){
+ const p=PLACES[i];if(!p||!booted)return;
+ openAgentFull();$('#simZone').innerHTML='';
+ const label=queryText||at(mode==='find'?'findAsk':'planAsk',{place:D.displayName(p,S.state.lang)});
+ chatMsg('user',label);
+ const think=thinkingMsg();
+ try{await ensureAgent();}catch(e){}
+ let pois=[];
+ try{const d=await AtlasTreasure.fetchPOIs(p);pois=(d&&d.pois)||[];}catch(e){}
+ const live=await liveSearch(p,label).catch(()=>[]);
+ think.stop();
+ mediaCard(p,['photos','map','video']);
+ renderPlanCard(p,pois);
+ renderSources(live);
+ if(hasLLM()){
+  const ans=await llmChatAnswer(label+'\nStructure briefly: today route with pins, shops/supplies, scenery, where to get help, contacts (only phones given in context, never invent), budget note, one next step.',planContext(p,pois)).catch(()=>null);
+  if(ans){await streamMsg(ans,at('aiPlan'));return;}
+  chatMsg('agent',agTxt().llmFail,{src:at('aiPlan')});return;}
+ const ap=window.AtlasGame?AtlasGame.agentPlan(p,day||{money:0,self:20},savings()):null;
+ const lines=ap?ap.lines.map(l=>l.agent+': '+l.text):[];
+ if(ap&&ap.plan.length)lines.push(at('planExecute')+': '+ap.plan.map(x=>x.label).join(' → '));
+ lines.push(AtlasAgent.askAgent(p,queryText||'',simLive));
+ await streamMsg(lines.join('\n'),at('localPlan'));
+ suggestRow(agTxt().follow);}
+function agentPlaceAsk(i){const el=document.getElementById('detailAsk');const q=el?el.value.trim():'';if(!q)return;agentPlacePlan(i,'plan',q);}
+function agentPoiPlan(id){if(!cur||!treasureData)return;const x=treasureData.pois.find(y=>y.id===id);if(!x)return;
+ agentPlacePlan(PLACES.indexOf(cur),'plan',at('planDay')+': '+x.name+' ('+at('poi_'+x.cat)+')');}
+function agentSimDay(i){liveHere(i,null,'day');}
 function pickRec(i){const r=window._recs[i];chatMsg('user',at('picked',{place:D.displayName(r.place,S.state.lang)}));
  chatMsg('agent',at('fetching',{place:D.displayName(r.place,S.state.lang)}));startSim(r.place,lastIntent?lastIntent.duration:'day');}
 async function startSim(place,duration){
+ openAgentFull();
  const poiPromise=AtlasTreasure.fetchPOIs(place).catch(()=>null);
  simLive=await AtlasAgent.fetchLive(place);
  const poiData=await poiPromise;
  const liveNote=simLive.weather?at('weatherLive',{time:simLive.fetchedAt,weather:simLive.weather}):at('weatherFail');
- chatMsg('agent',liveNote+(simLive.wiki?'\n'+at('wikiSummary')+simLive.wiki+'…':''));
+ chatMsg('agent',liveNote);
  sim=AtlasAgent.buildSimulation(place,duration,simLive,poiData?poiData.pois:[]);
+ sim.pois=poiData?poiData.pois:[];sim.snaps=[];sim.llmCache={};sim.curChoices=null;
  renderSim();
 }
+async function llmGalScene(sim,sc){
+ if(!hasLLM())return null;
+ if(sim.llmCache&&sim.llmCache[sim.idx])return sim.llmCache[sim.idx];
+ const st=sim.state,p=sim.place;
+ const poiTx=(sim.pois||[]).slice(0,16).map(x=>x.name+' ['+x.cat+']').join('; ');
+ const prompt='Create the next scene of a galgame-style visual novel about actually living in '+D.displayName(p,S.state.lang)+' ('+p.country+', ~CNY '+p.costMid+'/month). '+
+  'Scene base: '+sc.title+'. '+sc.text+' State: money '+st.money+', mood '+st.mood+', health '+st.health+', self-sufficiency '+st.self+'%. Log: '+st.log.slice(-4).join(' | ')+'. Real nearby places: '+poiTx+'. '+
+  'Reply ONLY JSON: {"title":"...","speaker":"planner|guide|ledger|coach","text":"60-110 words, vivid second-person, one concrete local detail, no invented prices/phones","choices":[{"label":"...","sub":"cost/effect hint","money":-20,"mood":5,"health":2,"self":4}]} with exactly 3 choices, money -150..150 CNY, mood/health -10..10, self 0..15. Language: '+S.state.lang+'.';
+ const ans=await llmChatAnswer(prompt,planContext(p,sim.pois||[])).catch(()=>null);
+ if(!ans)return null;
+ try{const a=ans.indexOf('{'),b=ans.lastIndexOf('}');const j=JSON.parse(ans.slice(a,b+1));
+  if(!j.text||!Array.isArray(j.choices)||j.choices.length<2)return null;
+  const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(+v||0)));
+  const out={title:String(j.title||sc.title).slice(0,80),text:String(j.text).slice(0,900),
+   speaker:['planner','guide','ledger','coach'].includes(j.speaker)?j.speaker:'guide',
+   choices:j.choices.slice(0,4).map(c=>({label:String(c.label||'').slice(0,70),sub:String(c.sub||'').slice(0,50),
+    money:clamp(c.money,-150,150),mood:clamp(c.mood,-10,10),health:clamp(c.health,-10,10),self:clamp(c.self,0,15),
+    cat:sc.cat,item:String(c.label||'').slice(0,70)})).filter(c=>c.label)};
+  if(out.choices.length<2)return null;
+  sim.llmCache[sim.idx]=out;return out;}catch(e){return null;}}
 async function renderSim(){
  const zone=$('#simZone');if(!sim)return;
  if(sim.idx>=sim.scenes.length){const sum=AtlasAgent.simSummary(sim,savings());
-  zone.innerHTML='<div class="simbox"><div class="b"><h3>'+agIcon('flag')+' '+at('summaryTitle')+' · '+sum.place+'</h3><p>'+sum.text+'</p>'+
+  zone.innerHTML='<div class="simbox"><div class="b"><h3>'+agIcon('flag')+' '+at('summaryTitle')+' · '+sum.place+'</h3><p>'+_escA(sum.text)+'</p>'+
    '<div id="simPlan"></div>'+
    '<h4>'+at('prepTitle')+'</h4>'+
    sum.prep.map(x=>'<label class="goal"><input type="checkbox"> '+x+'</label>').join('')+
-   '<div class="spotbtns"><button onclick="openPlace(PLACES.indexOf(sim.place))">'+at('openRealMap')+'</button>'+
+   '<div class="spotbtns"><button onclick="simRestart()">'+at('restartSim')+'</button>'+
+   '<button onclick="setDock(\'collapsed\');openPlace(PLACES.indexOf(sim.place))">'+at('openRealMap')+'</button>'+
    '<button onclick="document.getElementById(\'agentInput\').focus()">'+at('changePlace')+'</button></div></div></div>';
   zone.scrollIntoView({behavior:'smooth'});
   if(hasLLM()){const planEl=$('#simPlan');
@@ -2309,27 +2485,41 @@ async function renderSim(){
     .then(async a=>{if(a&&planEl){const d=document.createElement('div');d.className='msg agent';
       d.innerHTML='<span class="ava">'+agIcon('spark')+'</span><div class="body"><div class="txt"></div><span class="src">'+agIcon('info')+agTxt().planSrc+'</span></div>';
       planEl.appendChild(d);const el=d.querySelector('.txt');el.textContent=a;}}).catch(()=>{});}
-  optionGroup(agTxt().optQ[1],agTxt().optLife);
   return;}
  const sc=sim.scenes[sim.idx],st=sim.state;
- let narrative=sc.text,aiNarr=false;
- const llm=await AtlasAgent.llmNarrate(sim.place,sc);if(llm){narrative=llm;aiNarr=true;}
- const ph=photosFor(sim.place);const sceneImg=ph.length?'<img src="'+ph[(sc.photoIdx||0)%ph.length].url+'" alt="'+D.displayName(sim.place,S.state.lang)+'">':coverImg(sim.place);
- zone.innerHTML='<div class="simbox">'+sceneImg+'<div class="b">'+
-  '<div class="meta">'+at('sceneOf',{place:D.displayName(sim.place,S.state.lang),a:sim.idx+1,b:sim.scenes.length})+'</div>'+
-  '<div class="progress"><i style="width:'+Math.round(sim.idx/sim.scenes.length*100)+'%"></i></div>'+
-  '<h3>'+sc.title+'</h3><p>'+narrative+'</p>'+
-  (aiNarr?'<span class="src" style="display:flex;gap:5px;align-items:center;font-size:11px;color:var(--muted)">'+agIcon('info')+agTxt().aiSrc+'</span>':'')+
-  '<div class="meters"><span>'+agIcon('wallet')+t('net')+' '+S.fmtSigned(st.money)+'</span><span>'+agIcon('smile')+t('mood')+' '+st.mood+'</span>'+
-  '<span>'+agIcon('heart')+t('health')+' '+st.health+'</span><span>'+agIcon('sprout')+t('selfRate')+' '+st.self+'%</span></div>'+
-  sc.choices.map((c,i)=>'<button class="choice" onclick="simChoose('+i+')"><span>'+c.label+'</span><small>'+c.sub+'</small>'+agIcon('arrow')+'</button>').join('')+
-  '<div class="sim-ask"><input id="simAsk" placeholder="'+at('askPh')+'" onkeydown="if(event.key===\'Enter\')simAskGo()">'+
-  '<button onclick="simAskGo()">'+at('askBtn')+'</button></div><div id="simAskA" style="display:none"></div>'+
-  '</div></div>';
- zone.querySelectorAll('img').forEach(loadCover);
+ zone.innerHTML='<div class="galgame"><div class="gal-dialog"><p>'+agTxt().think[3]+'…</p></div></div>';
+ const gal=await llmGalScene(sim,sc).catch(()=>null);
+ if(!sim||sim.scenes[sim.idx]!==sc)return;
+ const title=gal?gal.title:sc.title;
+ const narrative=gal?gal.text:sc.text;
+ const choices=gal?gal.choices:sc.choices;
+ sim.curChoices=choices;
+ const speakers={planner:[at('planner'),'flag'],guide:[at('localGuide'),'pin'],ledger:[at('ledgerMgr'),'wallet'],coach:[at('socialCoach'),'smile']};
+ const sp=speakers[gal?gal.speaker:['planner','guide','ledger','coach'][sim.idx%4]];
+ const ph=photosFor(sim.place);
+ const imgUrl=ph.length?thumbAt(ph[(sc.photoIdx||0)%ph.length].url,500):thumbAt(sim.place.cover||'',500);
+ zone.innerHTML='<div class="galgame">'+
+  (imgUrl?'<img class="gal-bg" src="'+imgUrl+'" alt="'+_escA(D.displayName(sim.place,S.state.lang))+'" decoding="async">':'<div class="gal-bg"></div>')+
+  '<div class="gal-top"><span>'+agIcon('pin')+D.displayName(sim.place,S.state.lang)+' · '+(sim.idx+1)+'/'+sim.scenes.length+'</span>'+
+  '<span>'+agIcon('wallet')+t('net')+' '+S.fmtSigned(st.money)+'</span><span>'+agIcon('smile')+st.mood+'</span>'+
+  '<span>'+agIcon('heart')+st.health+'</span><span>'+agIcon('sprout')+st.self+'%</span></div>'+
+  '<div class="gal-dialog"><span class="gal-speaker">'+agIcon(sp[1])+sp[0]+'</span>'+
+  '<h3>'+_escA(title)+'</h3><p>'+_escA(narrative)+'</p>'+
+  '<div class="gal-choices">'+choices.map((c,i)=>'<button onclick="simChoose('+i+')"><span>'+_escA(c.label)+'</span><small>'+_escA(c.sub||'')+'</small>'+agIcon('arrow')+'</button>').join('')+'</div>'+
+  '<div class="gal-foot">'+(sim.snaps&&sim.snaps.length?'<button onclick="simBack()">'+at('backScene')+'</button>':'')+
+  '<button onclick="simRestart()">'+at('restartSim')+'</button>'+
+  '<button onclick="agentPlacePlan(PLACES.indexOf(sim.place),\'find\')">'+at('findStuff')+'</button></div>'+
+  '<div class="gal-src">'+agIcon('info')+(gal?at('galModel'):at('galLocal'))+'</div>'+
+  '</div></div>'+
+  '<div class="sim-ask gal-ask"><input id="simAsk" placeholder="'+at('askPh')+'" onkeydown="if(event.key===\'Enter\')simAskGo()">'+
+  '<button onclick="simAskGo()">'+at('askBtn')+'</button></div><div id="simAskA" style="display:none"></div>';
  zone.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function simChoose(i){AtlasAgent.applySimChoice(sim,sim.scenes[sim.idx].choices[i]);renderSim();}
+function simChoose(i){const c=(sim.curChoices||sim.scenes[sim.idx].choices)[i];if(!c)return;
+ sim.snaps=sim.snaps||[];sim.snaps.push({idx:sim.idx,state:JSON.parse(JSON.stringify(sim.state))});
+ AtlasAgent.applySimChoice(sim,c);renderSim();}
+function simBack(){if(!sim||!sim.snaps||!sim.snaps.length)return;const snap=sim.snaps.pop();sim.idx=snap.idx;sim.state=snap.state;renderSim();}
+function simRestart(){if(sim)startSim(sim.place,sim.duration);}
 async function simAskGo(){const q=$('#simAsk').value.trim();if(!q)return;const a=$('#simAskA');
  a.style.display='block';chatHistory.push({role:'user',content:q});
  const ctx=D.displayName(sim.place,S.state.lang)+', ~CNY '+sim.place.costMid+'/month, rent '+(sim.place.rent||'n/a')+', visa '+(sim.place.visa||'n/a')+'. '+(simLive&&simLive.weather?simLive.weather:'');

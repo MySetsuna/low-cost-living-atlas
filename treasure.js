@@ -69,6 +69,8 @@ async function fetchPOIs(p){
     dist:distM(p.lat,p.lng,lat,lng),
     url:'https://www.openstreetmap.org/'+id,
     website:tags.website||tags['contact:website']||null,
+    phone:tags.phone||tags['contact:phone']||tags['contact:mobile']||null,
+    address:[tags['addr:housenumber'],tags['addr:street'],tags['addr:city']].filter(Boolean).join(' ')||tags['addr:full']||null,
     opening:tags.opening_hours||null, cuisine:tags.cuisine||null});
   });
   res.pois.sort((a,b)=>a.dist-b.dist);
