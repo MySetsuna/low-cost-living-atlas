@@ -705,8 +705,13 @@ body.view-feed::before{display:none!important;filter:none!important}
 .feed-embed iframe{width:100%;aspect-ratio:16/9;max-height:100%;border:0}
 .feed-touch.hole{position:absolute;inset:0;z-index:2;pointer-events:none;background:transparent}
 .feed-touch .ft-strip{position:absolute;pointer-events:auto;touch-action:none;background:transparent}
-.ft-t{top:0;left:0;right:0;height:24%}.ft-b{bottom:0;left:0;right:0;height:24%}
-.ft-l{top:24%;bottom:24%;left:0;width:14%}.ft-r{top:24%;bottom:24%;right:0;width:14%}
+.ft-t{top:0;left:0;right:0;height:18%}.ft-b{bottom:0;left:0;right:0;height:18%}
+.ft-l{top:18%;bottom:18%;left:0;width:10%}.ft-r{top:18%;bottom:18%;right:0;width:10%}
+/* v20261227af douyin special: full-bleed iframe (mobile player expects
+   viewport-sized frame; aspect box misplaced its start button), centre
+   64% fully tappable, explicit open-in-Douyin fallback pill. */
+.feed-social iframe.douyin-frame{width:100%;height:100%;aspect-ratio:auto;max-width:none;max-height:none}
+.douyin-open{position:absolute;top:calc(108px + env(safe-area-inset-top));right:12px;z-index:6;background:rgba(10,14,8,.55);color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;text-decoration:none}
 a.feed-vid-badge{color:#fff;text-decoration:none;z-index:6}
 .vid-box.vert{width:min(100%,calc(72vh*9/16))}
 .hero-frame{align-items:center;background:#000}
@@ -1315,7 +1320,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ae</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227af</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1363,7 +1368,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227ae";
+const _loaded={};const ASSET_V="20261227af";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1729,7 +1734,7 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // so the feed touch layer leaves the centre truly tappable. All other
 // platforms keep the v20261227z logic untouched.
 function douyinSrc(id){return 'https://open.douyin.com/player/video?vid='
- +encodeURIComponent(id)+'&autoplay=0&mode=mobile&width=100%25&height=100%25';}
+ +encodeURIComponent(id)+'&autoplay=0&width=100%25&height=100%25';}
 function feedEmbedSrc(kind,id,slide){
  if(kind==='douyin')return douyinSrc(id);
  if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';
@@ -1744,14 +1749,22 @@ function mountFeedEmbed(slide){
  const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
  const vert=(kind==='douyin'||kind==='tiktok');
  const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
- wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>';
+ const allow=(kind==='douyin'||kind==='tiktok')?'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share':'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+ wrap.innerHTML='<iframe class="social-frame'+(kind==='douyin'?' douyin-frame':'')+'" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="'+allow+'" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>';
  slide.appendChild(wrap);
  if(kind==='douyin'){
   const layer=document.createElement('div');
   layer.className='feed-touch hole';layer.setAttribute('aria-hidden','true');
   layer.innerHTML='<div class="ft-strip ft-t"></div><div class="ft-strip ft-b"></div>'
    +'<div class="ft-strip ft-l"></div><div class="ft-strip ft-r"></div>';
-  slide.appendChild(layer);bindFeedTouch(slide,layer);}
+  slide.appendChild(layer);bindFeedTouch(slide,layer);
+  const badge=slide.querySelector('a.feed-vid-badge');
+  if(badge&&!slide.querySelector('.douyin-open')){
+   const open=document.createElement('a');open.className='douyin-open';
+   open.href=badge.href;open.target='_blank';open.rel='noopener';
+   open.textContent='\u6296\u97f3\u6253\u5f00 \u2197';
+   open.addEventListener('click',e=>e.stopPropagation());
+   slide.appendChild(open);}}
  const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();
  const _fr=wrap.querySelector('iframe');
  _fr.addEventListener('load',()=>setTimeout(()=>{if(typeof embedSound==='function')embedSound(slide);},500));
@@ -1846,6 +1859,7 @@ function bindFeedTouch(slide,layer){
 
 function unmountFeedEmbed(slide){
  const layer=slide.querySelector('.feed-touch');if(layer)layer.remove();
+ const dopen=slide.querySelector('.douyin-open');if(dopen)dopen.remove();
  const w=slide.querySelector('.feed-social,.feed-embed');if(!w)return;w.remove();
  if(!slide.querySelector('.feed-social-play'))
   slide.insertAdjacentHTML('beforeend','<button class="feed-social-play" aria-label="Play video" onclick="playFeedEmbed(this,event)">&#9654;</button>');}
@@ -2392,8 +2406,25 @@ function _frameSound(fr){
    if(on){_ytCmd(fr,'unMute');_ytCmd(fr,'setVolume',[100]);_ytCmd(fr,'playVideo');}
    else _ytCmd(fr,'mute');}
   else if(kind==='tiktok'){
-   if(on){_ttCmd(fr,'unMute');_ttCmd(fr,'play');}
-   else _ttCmd(fr,'mute');}
+   // v20261227af TikTok special: autoplay=1+force_muted=0 attempts
+   // AUDIBLE autoplay, browsers block it (AUTOPLAY_ERROR 3002) and the
+   // player sits paused; old code then sent only mute (never play)
+   // until sound unlock, and unMute-before-play was blocked again --
+   // hence two speaker taps. Correct sequence: mute -> play (muted
+   // autoplay always allowed) -> unMute once playing. One tap / first
+   // swipe now suffices; before unlock it plays muted automatically.
+   const item=fr.closest('.feed-item');
+   if(!_isActiveFrame(fr)){_ttCmd(fr,'mute');}
+   else if(item&&(item.dataset.userPaused==='1'||_mediaHold)){_ttCmd(fr,'mute');}
+   else if(!_soundEffective()){_ttCmd(fr,'mute');_ttCmd(fr,'play');}
+   else if(fr.dataset.ttPlaying==='1'){_ttCmd(fr,'unMute');_ttCmd(fr,'play');}
+   else{const now=Date.now();
+    if(now-(+fr.dataset.ttResumeAt||0)>1200
+       &&(+fr.dataset.ttResumeN||0)<8){fr.dataset.ttResumeAt=now;
+     fr.dataset.ttResumeN=(+fr.dataset.ttResumeN||0)+1;
+     _ttCmd(fr,'mute');_ttCmd(fr,'play');}
+    [350,1000].forEach(ms=>setTimeout(()=>{if(fr.isConnected
+     &&_soundEffective()&&_isActiveFrame(fr))_ttCmd(fr,'unMute');},ms));}}
   // douyin/bili: state is baked into the mount URL; nothing to send.
  }catch(e){}}
 function embedSound(slide){
@@ -2438,10 +2469,15 @@ addEventListener('message',e=>{
  const isYt=/youtube/.test(e.origin||'')&&
   (d.event==='onReady'||d.event==='onStateChange'||d.event==='initialDelivery');
  const isTt=e.origin==='https://www.tiktok.com'&&d['x-tiktok-player']&&
-  (d.type==='onPlayerReady'||d.type==='onStateChange'||d.type==='onMute');
+  (d.type==='onPlayerReady'||d.type==='onStateChange'||d.type==='onMute'||d.type==='onPlayerError');
  if(!isYt&&!isTt)return;
  document.querySelectorAll('iframe').forEach(fr=>{
   if(fr.contentWindow!==e.source)return;
+  if(isTt&&d.type==='onStateChange'){fr.dataset.ttPlaying=(d.value===1)?'1':'0';
+   if(d.value===1)fr.dataset.ttResumeN=0;}
+  // Detail/hero native pause is the user's: do not auto-resume there.
+  if(isTt&&d.type==='onStateChange'&&d.value===2
+     &&!fr.closest('.feed-slide'))return;
   // TikTok reports it is still muted while it should be audible:
   // one more unMute (iOS may still refuse without an in-frame tap).
   if(isTt&&d.type==='onMute'&&d.value===true&&
