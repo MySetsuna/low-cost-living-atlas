@@ -709,6 +709,10 @@ body.view-feed::before{display:none!important;filter:none!important}
    scrollers; taps still bubble to the existing tap-to-pause handler, and
    rail/badge/info stay above it. Detail embeds keep native controls. */
 .feed-touch{position:absolute;inset:0;z-index:2;touch-action:none;background:transparent}
+.feed-touch.hole{pointer-events:none}
+.feed-touch .ft-strip{position:absolute;pointer-events:auto;touch-action:none;background:transparent}
+.ft-t{top:0;left:0;right:0;height:24%}.ft-b{bottom:0;left:0;right:0;height:24%}
+.ft-l{top:24%;bottom:24%;left:0;width:14%}.ft-r{top:24%;bottom:24%;right:0;width:14%}
 a.feed-vid-badge{color:#fff;text-decoration:none;z-index:6}
 .vid-box.vert{width:min(100%,calc(72vh*9/16))}
 .hero-frame{align-items:center;background:#000}
@@ -1317,7 +1321,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227ac</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261227ad</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1365,7 +1369,7 @@ const $=s=>document.querySelector(s);
 let activeFacet='all',tagsExpanded=false,cur=null,tab='live',day=null,actSpot=null,worldMap=null,markers=[];
 let PLACES=[],S=null,D=null,booted=false;
 // ---- lazy loader: nothing heavy blocks first paint ----
-const _loaded={};const ASSET_V="20261227ac";
+const _loaded={};const ASSET_V="20261227ad";
 function loadScript(src){if(_loaded[src])return _loaded[src];
  _loaded[src]=new Promise((res,rej)=>{const el=document.createElement('script');
   el.src=/^https?:/.test(src)?src:src+'?v='+ASSET_V;el.async=true;el.onload=()=>res(src);
@@ -1723,12 +1727,24 @@ function socialBest(p){return socialItems(p)[0]||null;}
 // links to the original post. Auto-mounted when the slide becomes current
 // (swipe-to-play, zero clicks); poster + one-tap play under data-saver /
 // reduced-motion / user-paused.
+// Douyin special (v20261227ad, verified against the player bundle +
+// official get_iframe_by_video API 2026-12-27): the open player reads
+// ONLY vid/mode/width/height/source_from from the query. autoplay and
+// muted are ignored -- it NEVER autoplays and has no mute/pause API;
+// playback starts only from a real in-frame tap on its play button.
+// Official iframe_code is vid+autoplay=0 with referrerpolicy=unsafe-url.
+// width/height=100% make its mobile container fill the frame (default
+// is a fixed 324x672 canvas, hence the old scale hack); mode=mobile
+// pins the mobile layout. So: official URL form, no invented params,
+// and the feed touch layer leaves the centre play area truly tappable.
+function douyinSrc(id){return 'https://open.douyin.com/player/video?vid='
+ +encodeURIComponent(id)+'&autoplay=0&mode=mobile&width=100%25&height=100%25';}
 function feedEmbedSrc(kind,id,slide){
- // Douyin/Bili mount muted (see above); forceSound is set only inside a
- // tap/unlock gesture, when unmuted autoplay is actually permitted.
+ // Bili mounts muted; forceSound is set only inside a tap/unlock
+ // gesture, when unmuted autoplay is actually permitted.
  const snd=slide&&slide.dataset.forceSound==='1'
   &&typeof _soundEffective==='function'&&_soundEffective();
- if(kind==='douyin')return 'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+(snd?0:1);
+ if(kind==='douyin')return douyinSrc(id);
  if(kind==='tiktok')return 'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';
  if(kind==='yt')return 'https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin='+encodeURIComponent(location.origin);
  // Bilibili: aid+cid are REQUIRED alongside bvid+isOutside; without them
@@ -1741,13 +1757,21 @@ function mountFeedEmbed(slide){
  const kind=slide.dataset.kind,id=slide.dataset.id;if(!kind||!id)return;
  const vert=(kind==='douyin'||kind==='tiktok');
  const wrap=document.createElement('div');wrap.className=vert?'feed-social':'feed-embed';
- wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';
+ wrap.innerHTML='<iframe class="social-frame" src="'+feedEmbedSrc(kind,id,slide)+'" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe>';
  slide.appendChild(wrap);
- const layer=document.createElement('div');layer.className='feed-touch';
- layer.setAttribute('aria-hidden','true');slide.appendChild(layer);
+ const layer=document.createElement('div');
+ layer.setAttribute('aria-hidden','true');
+ if(kind==='douyin'){
+  // Centre hole: the Douyin play button must receive the FIRST tap
+  // directly (no autoplay/API exists to start it any other way).
+  // Edge strips still forward vertical/horizontal swipes to the feed.
+  layer.className='feed-touch hole';
+  layer.innerHTML='<div class="ft-strip ft-t"></div><div class="ft-strip ft-b"></div>'
+   +'<div class="ft-strip ft-l"></div><div class="ft-strip ft-r"></div>';
+ }else layer.className='feed-touch';
+ slide.appendChild(layer);
  bindFeedTouch(slide,layer);
  const btn=slide.querySelector('.feed-social-play');if(btn)btn.remove();
- if(kind==='douyin')fitDouyin(slide);
  const _fr=wrap.querySelector('iframe');
  _fr.addEventListener('load',()=>[300,1000,2400].forEach(ms=>
   setTimeout(()=>{embedControl(slide,'play');
@@ -1776,15 +1800,8 @@ function embedControl(slide,action){
   // Douyin/Bilibili: no documented control API; caller unmounts them
   // when they stop being current instead of sending invented messages.
  }catch(e){}}
-// Douyin official player renders a fixed 324x672 portrait canvas and
-// left-aligns it in larger frames (the off-center black bar). Scale the
-// fixed canvas to fill the slide, centered.
-function fitDouyin(slide){
- const fr=slide.querySelector('iframe.social-frame');if(!fr)return;
- const w=slide.clientWidth||innerWidth,h=slide.clientHeight||innerHeight;
- const sc=Math.min(w/324,h/672);
- fr.style.width='324px';fr.style.height='672px';fr.style.flex='0 0 auto';
- fr.style.transform='scale('+sc+')';}
+// (v20261227ad: fitDouyin 324x672 scale hack removed -- width/height
+// query params make the Douyin container fill the frame natively.)
 addEventListener('message',e=>{
  if(e.origin!=='https://www.tiktok.com'||!e.data||!e.data['x-tiktok-player'])return;
  if(e.data.type!=='onCurrentTime')return;
@@ -1797,7 +1814,10 @@ function bindFeedTouch(slide,layer){
  let x0=0,y0=0,t0=0,axis=null,st0=0,sl0=0,wheelAcc=0,wheelAt=0;
  const feed=()=>document.getElementById('feed');
  const photos=()=>slide.closest('.feed-photos');
- layer.addEventListener('touchstart',e=>{
+ const targets=layer.querySelectorAll('.ft-strip').length
+  ?[...layer.querySelectorAll('.ft-strip')]:[layer];
+ const on=(ev,fn,opt)=>targets.forEach(el=>el.addEventListener(ev,fn,opt));
+ on('touchstart',e=>{
   const t=e.touches[0];if(!t)return;
   x0=t.clientX;y0=t.clientY;t0=Date.now();axis=null;
   const f=feed(),sc=photos();
@@ -1805,7 +1825,7 @@ function bindFeedTouch(slide,layer){
   // First touch anywhere (incl. over a video) is the sound unlock.
   if(typeof _unlockSound==='function')_unlockSound();
  },{passive:true});
- layer.addEventListener('touchmove',e=>{
+ on('touchmove',e=>{
   const t=e.touches[0];if(!t)return;
   const dx=t.clientX-x0,dy=t.clientY-y0;
   if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>8)
@@ -1834,10 +1854,10 @@ function bindFeedTouch(slide,layer){
    sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
   }
   axis=null;};
- layer.addEventListener('touchend',end,{passive:true});
- layer.addEventListener('touchcancel',end,{passive:true});
+ on('touchend',end,{passive:true});
+ on('touchcancel',end,{passive:true});
  // Desktop: wheel over an iframe never reaches the feed either.
- layer.addEventListener('wheel',e=>{
+ on('wheel',e=>{
   e.preventDefault();
   if(typeof _unlockSound==='function')_unlockSound();
   const now=Date.now();if(now-wheelAt>700)wheelAcc=0;wheelAt=now;
@@ -1857,7 +1877,7 @@ window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlo
   slide.dataset.forceSound='1'; // explicit play tap = gesture
  mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
- ?'https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)
+ ?douyinSrc(id)
  :'https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0';}
 window.playFeedSocial=function(btn,kind,id,ev){window.playFeedEmbed(btn,ev);};
 function mountHeroSocial(p){Promise.all([ensureSocial(),
@@ -1890,7 +1910,7 @@ window.playHeroWiki=function(url){const hero=document.querySelector('#sheet .her
 window.playHeroSocial=function(kind,id){if(typeof _unlockSound==='function')_unlockSound();const hero=document.querySelector('#sheet .hero');if(!hero)return;
  hero.classList.add('playing');
  hero.querySelectorAll('.hero-social-play').forEach(el=>el.remove());
- hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>');
+ hero.insertAdjacentHTML('afterbegin','<div class="hero-frame"><iframe src="'+socialFrameSrc(kind,id)+'" title="video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="'+(kind==='douyin'?'unsafe-url':'no-referrer-when-downgrade')+'"></iframe></div>');
  hero.scrollIntoView({behavior:_reduceMotion()?'auto':'smooth',block:'start'});};
 function mountSocialEmbeds(p){
  const host=document.querySelector('.social-embeds');if(!host)return;
@@ -1918,7 +1938,7 @@ function mountSocialEmbeds(p){
 window.loadSocialEmbed=function(btn,kind,id){
  if(typeof _unlockSound==='function')_unlockSound();
  const box=btn.parentElement;if(!box)return;
- if(kind==='douyin'){box.innerHTML='<iframe src="https://open.douyin.com/player/video?vid='+encodeURIComponent(id)+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>';}
+ if(kind==='douyin'){box.innerHTML='<iframe src="'+douyinSrc(id)+'" title="Douyin" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="unsafe-url"></iframe>';}
  else if(kind==='tiktok'){box.innerHTML='<iframe src="https://www.tiktok.com/player/v1/'+encodeURIComponent(id)+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0" title="TikTok" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}
  else if(kind==='x'){box.innerHTML='<blockquote class="twitter-tweet" data-dnt="true"><a href="'+_escA(id)+'"></a></blockquote>';
   const sc=document.createElement('script');sc.src='https://platform.twitter.com/widgets.js';sc.async=true;document.body.appendChild(sc);}
@@ -2254,13 +2274,16 @@ function feedTapResume(item){
  if(!slide.dataset.kind)return;
  if(!slide.querySelector('iframe.social-frame'))mountFeedEmbed(slide);
  const kind=slide.dataset.kind;
- if(kind==='douyin'||kind==='bili'){
+ if(kind==='bili'){
   const fr=slide.querySelector('iframe.social-frame');
   if(typeof _soundEffective==='function'&&_soundEffective()
      &&fr&&/[?&]muted=1/.test(fr.src)){
    // Inside the tap gesture: swap muted-autoplay for the sound version.
    unmountFeedEmbed(slide);slide.dataset.forceSound='1';
    mountFeedEmbed(slide);return;}}
+ // Douyin: no autoplay/mute API and remounting only resets it to the
+ // paused poster, so a tap must fall through to the passthrough below
+ // (centre hole already lets the play button take the first tap).
  else{
   embedControl(slide,'play');
   [350,1000].forEach(ms=>setTimeout(()=>{embedControl(slide,'play');
@@ -2270,8 +2293,10 @@ function feedTapResume(item){
  // internally. Restores itself; swipes work again after the window.
  const layer=slide.querySelector('.feed-touch');
  if(layer){layer.style.pointerEvents='none';
+  layer.querySelectorAll('.ft-strip').forEach(el=>el.style.pointerEvents='none');
   clearTimeout(layer._passT);
-  layer._passT=setTimeout(()=>{layer.style.pointerEvents='';},3000);}}
+  layer._passT=setTimeout(()=>{layer.style.pointerEvents='';
+   layer.querySelectorAll('.ft-strip').forEach(el=>el.style.pointerEvents='');},4000);}}
 function feedBindPause(item,sc){
  let x0=0,y0=0,t0=0,moved=false,hold=false,suppress=false,timer=null;
  const interactive=e=>e.target.closest&&e.target.closest('button,a,.ph-tag');
@@ -2513,19 +2538,21 @@ addEventListener('message',e=>{
      _soundEffective()&&_isActiveFrame(fr)){
    setTimeout(()=>_frameSound(fr),350);}
   else _frameSound(fr);});});
-// Douyin/Bilibili bake mute into the URL: toggling remounts the
-// current feed one inside the gesture; detail ones reload in place.
+// Bilibili bakes mute into the URL: toggling remounts the current
+// feed one inside the gesture; detail ones reload in place. Douyin
+// is excluded: it ignores muted/autoplay, and remounting only resets
+// it to the paused poster (its sound is governed in-frame).
 function _remountCurrentForSound(){
  const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');
  if(item){const slide=item.querySelectorAll('.feed-photos>.feed-slide')[+item.dataset.photo||0];
-  if(slide&&(slide.dataset.kind==='douyin'||slide.dataset.kind==='bili')
+  if(slide&&slide.dataset.kind==='bili'
      &&slide.querySelector('iframe')){
    unmountFeedEmbed(slide);
    if(_soundEffective())slide.dataset.forceSound='1';
    mountFeedEmbed(slide);return;}}
  document.querySelectorAll('iframe').forEach(fr=>{
   const kind=_frameKind(fr);
-  if((kind==='douyin'||kind==='bili')&&fr===_activeFrame&&fr.src){
+  if(kind==='bili'&&fr===_activeFrame&&fr.src){
    const u=new URL(fr.src);
    u.searchParams.set('muted',_soundEffective()?'0':'1');
    fr.src=u.toString();}});}
@@ -2594,7 +2621,7 @@ function feedSyncVideo(){
     if(mounted){embedControl(slide,'play');if(typeof embedSound==='function')embedSound(slide);
      [400,1200,2600].forEach(ms=>setTimeout(()=>{embedControl(slide,'play');
       if(typeof embedSound==='function')embedSound(slide);},ms));
-     if(kind==='douyin')fitDouyin(slide);}
+}
     else mountFeedEmbed(slide);
    }else if(mounted&&dist<=5&&viewMode==='feed'
       &&!document.body.classList.contains('feed-results')
@@ -3086,7 +3113,7 @@ function mdVideoEmbed(url){
    if(b&&b.bvid===m[1]){aid=b.aid||'';cid=b.cid||'';break;}}
   return {src:'https://player.bilibili.com/player.html?isOutside=true'+(aid?'&aid='+aid:'')+'&bvid='+m[1]+(cid?'&cid='+cid:'')+'&p=1&autoplay=1&danmaku=0&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1),vert:false};}
  m=u.match(/douyin\.com\/(?:video\/|.*[?&]vid=)(\d{6,})/)||u.match(/open\.douyin\.com\/player\/video\?vid=(\d{6,})/);
- if(m)return {src:'https://open.douyin.com/player/video?vid='+m[1]+'&autoplay=1&muted='+((typeof _soundEffective==='function'&&_soundEffective())?0:1),vert:true};
+ if(m)return {src:douyinSrc(m[1]),vert:true};
  m=u.match(/tiktok\.com\/@[^/]+\/video\/(\d{6,})/)||u.match(/tiktok\.com\/embed\/v2\/(\d{6,})/);
  if(m)return {src:'https://www.tiktok.com/player/v1/'+m[1]+'?autoplay=1&loop=1&force_muted=0&music_info=0&description=0&rel=0',vert:true};
  if(/\.(mp4|webm)(\?|$)/i.test(u))return {file:u,vert:false};
@@ -3106,6 +3133,8 @@ function renderMd(el,text){
   if(!MD_IFRAME_OK.test(f.getAttribute('src')||'')){f.remove();return;}
   f.setAttribute('loading','lazy');f.setAttribute('allowfullscreen','');
   f.setAttribute('allow','accelerometer; autoplay; encrypted-media; picture-in-picture');
+  if(/open\.douyin\.com/.test(f.getAttribute('src')||''))
+   f.setAttribute('referrerpolicy','unsafe-url');
   if(!f.parentElement.classList.contains('md-video')){
    const w=document.createElement('div');w.className='md-video';
    f.replaceWith(w);w.appendChild(f);}});
