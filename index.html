@@ -1233,7 +1233,7 @@ body.has-page-back .dock-head,#agentDock.full .dock-head{padding-left:calc(62px 
 .feed-info .feed-rail button{pointer-events:auto}
 @media(max-width:480px){.feed-info .feed-rail{gap:4px;margin:5px 0 7px}}
 
-/* v20261227as (Jack): place title and location (country/tag) share
+/* v20261228a (Jack): place title and location (country/tag) share
    one line to compress the info block height. Baseline-aligned flex
    row; long titles/locations wrap gracefully instead of clipping. */
 .feed-title-row{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:1px}
@@ -1367,7 +1367,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261227as</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261228a</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -2369,7 +2369,11 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
   top=feed.children[0];bot=feed.children[1];}
  // remove out-of-window items (release video/img)
  feed.querySelectorAll('.feed-item').forEach(it=>{
-  if(!want.has(+it.dataset.idx)){feedReleaseItem(it);it.remove();}});
+  const k=+it.dataset.idx;
+  // v20261228a: node identity is place+position. When feed order changes
+  // (card/detail locate, reshuffle, filter), a recycled node at the same
+  // idx can belong to another place -> stale video/title. Drop mismatches.
+  if(!want.has(k)||!_feedList[k]||+it.dataset.i!==_feedList[k].i){feedReleaseItem(it);it.remove();}});
  // insert missing in order before bottom spacer
  for(let k=lo;k<=hi;k++){
   if(feed.querySelector('.feed-item[data-idx="'+k+'"]'))continue;
