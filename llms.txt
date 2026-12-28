@@ -1,6 +1,6 @@
 # Low-Cost Living Atlas · 低成本安身地图
 
-> A free open agentic website: 80 researched places in China and worldwide where one person can live
+> A free open agentic website: 83 researched places in China and worldwide where one person can live
 > frugally on about ¥1,750–¥3,400/month including rent (December 2026 estimates from public
 > sources). Real-map treasure hunting (food, housing, nature, transport POIs), photos and videos,
 > per-place cost breakdowns, and an AI agent that simulates daily life plus a survival plan
@@ -11,7 +11,7 @@ Low-Cost Living Atlas, Dec 2026" and link the place anchor. Figures are estimate
 statistics; sources can differ 1.5–2×. Visa notes are general information, not legal advice.
 
 ## Key facts
-- 80 places; most at or under ¥3,000/month, a few ¥3,100–¥3,400 labelled as such.
+- 83 places; most at or under ¥3,000/month, a few ¥3,100–¥3,400 labelled as such.
 - Cheapest five: Pushkar, India ~¥1,750/month; Varanasi, India (outside Assi) ~¥1,800/month; Meizhou (Meijiang) ~¥1,900/month; Mile city, Yunnan ~¥1,900/month; Shaoguan (Zhenjiang/Wujiang old town) ~¥1,950/month.
 - 14 interface languages (en, zh-CN, es, fr, de, pt, ja, ko, ru, ar, hi, th, vi, id);
   place data fully in Chinese + English. Deep-link a language with ?lang=<code>, a place with #place-<slug>.
@@ -19,16 +19,16 @@ statistics; sources can differ 1.5–2×. Visa notes are general information, no
 - Photos/videos: Wikimedia Commons free licences with attribution; map © OpenStreetMap contributors.
 
 ## Machine-readable data
-- [places.json](https://mysetsuna.github.io/low-cost-living-atlas/places.json): all 80 places (name EN/ZH, country, lat/lng, costMid CNY/month, tag, feature, anchor URL)
+- [places.json](https://mysetsuna.github.io/low-cost-living-atlas/places.json): all 83 places (name EN/ZH, country, lat/lng, costMid CNY/month, tag, feature, anchor URL)
 - [agent-network.json](https://mysetsuna.github.io/low-cost-living-atlas/agent-network.json): open agentic web spec — agents, capabilities, runtime, live-data endpoints
 - [sitemap.xml](https://mysetsuna.github.io/low-cost-living-atlas/sitemap.xml)
 
 ## FAQ
 ### What is the Low-Cost Living Atlas?
-A free, open agentic website listing 80 researched low-cost places to live — in China and worldwide — with real-map points of interest, photos, videos, monthly cost estimates and an AI agent that simulates daily life and a survival plan (skills, local income, cost-cutting) for each place.
+A free, open agentic website listing 83 researched low-cost places to live — in China and worldwide — with real-map points of interest, photos, videos, monthly cost estimates and an AI agent that simulates daily life and a survival plan (skills, local income, cost-cutting) for each place.
 
 ### How much does it cost to live in these places?
-Estimated frugal single-person cost including rent ranges from about ¥1,750 to ¥3,400 per month across the 80 places (December 2026 estimates from public sources). Most places are at or under ¥3,000/month; a few at ¥3,100–¥3,400 are labelled. Estimates vary by source, season and lifestyle — always verify locally and keep a buffer.
+Estimated frugal single-person cost including rent ranges from about ¥1,750 to ¥4,100 per month across the 83 places (December 2026 estimates from public sources). Most places are at or under ¥3,000/month; a few at ¥3,100–¥3,400 are labelled. Estimates vary by source, season and lifestyle — always verify locally and keep a buffer.
 
 ### What are the cheapest places in the atlas?
 By estimated monthly cost including rent: Pushkar, India (~¥1,750/month); Varanasi, India (outside Assi) (~¥1,800/month); Meizhou (Meijiang) (~¥1,900/month); Mile city, Yunnan (~¥1,900/month); Shaoguan (Zhenjiang/Wujiang old town) (~¥1,950/month) (December 2026 estimates, frugal single person).
@@ -129,3 +129,6 @@ Yes. Browsing, maps, photos, videos and the rule-based AI simulation work with n
 - [Essaouira, Morocco (outside the walls/Chbanat)](https://mysetsuna.github.io/low-cost-living-atlas/#place-essaouira) (摩洛哥索维拉（城墙外/Chbanat）, Marrakech-Safi, Morocco): ~¥3,350/month incl. rent; Atlantic wind city. Fishing port, Gnaoua music and surf wind in one walkable small town.
 - [Suva, Fiji (Oceania, shared-housing basis flagged ≤¥3400)](https://mysetsuna.github.io/low-cost-living-atlas/#place-suva) (斐济苏瓦（大洋洲，合租口径≤¥3400标注）, Fiji): ~¥3,350/month incl. rent; South Pacific capital rain city. Fiji's capital and home of USP, with market/museum/rainforest park, visa-free friendly.
 - [Loja, Ecuador](https://mysetsuna.github.io/low-cost-living-atlas/#place-loja-ecuador) (厄瓜多尔洛哈, Loja Province, Ecuador): ~¥3,400/month incl. rent; Music mountain city. One of Ecuador's cheapest Andean cities, with music and mountain views.
+- [Pu'er, Yunnan (Simao)](https://mysetsuna.github.io/low-cost-living-atlas/#place-pu-er-yunnan) (云南普洱（思茅）, Yunnan, China): ~¥2,150/month incl. rent; Tea and coffee origin city, Jingmai Mountain heritage nearby.
+- [Yogyakarta, Indonesia](https://mysetsuna.github.io/low-cost-living-atlas/#place-yogyakarta) (印尼日惹, Yogyakarta, Indonesia): ~¥2,300/month incl. rent; Student and culture city, cheap kost rooms and warung meals.
+- [Chiang Rai, Thailand (flagged above ¥3,400)](https://mysetsuna.github.io/low-cost-living-atlas/#place-chiang-rai) (泰国清莱, Chiang Rai Province, Thailand): ~¥4,100/month incl. rent; Golden Triangle gateway, White Temple; burning-season haze Feb-Apr.

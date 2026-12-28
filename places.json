@@ -1,9 +1,9 @@
 {
  "name": "Low-Cost Living Atlas places",
  "url": "https://mysetsuna.github.io/low-cost-living-atlas/",
- "updated": "2026-12-26",
+ "updated": "2026-12-28",
  "costBasis": "Frugal single person, long-term rent included, CNY/month, compiled from public sources Dec 2026. Estimates, not official statistics; verify locally.",
- "count": 80,
+ "count": 83,
  "places": [
   {
    "slug": "pushkar",
@@ -201,6 +201,21 @@
    "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-lumbini"
   },
   {
+   "slug": "pu-er-yunnan",
+   "nameEn": "Pu'er (Simao), Yunnan",
+   "nameZh": "云南普洱（思茅）",
+   "countryEn": "Yunnan, China",
+   "countryZh": "中国云南省",
+   "lat": 22.78,
+   "lng": 100.97,
+   "costMidCNYPerMonth": 2150,
+   "tagEn": "Tea and coffee origin city",
+   "tagZh": "茶咖双产地",
+   "featureEn": "Home of Pu'er tea and a main Yunnan coffee region in one city: a slow 1,300 m highland town ringed by tea mountains and coffee estates.",
+   "featureZh": "普洱茶原产地与云南咖啡主产区同城，1300米高原冬暖，茶山咖啡庄园环绕的慢城。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/14"
+  },
+  {
    "slug": "qionghai",
    "nameEn": "Qionghai (Jiaji)",
    "nameZh": "琼海（嘉积）",
@@ -319,6 +334,21 @@
    "featureEn": "A low-cost small city beside Wanfenglin, with a real one-month ledger totalling ¥2,195.",
    "featureZh": "万峰林边的低物价小城，有整月2195元实测账本。",
    "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-xingyi-guizhou"
+  },
+  {
+   "slug": "yogyakarta",
+   "nameEn": "Yogyakarta, Indonesia",
+   "nameZh": "印尼日惹",
+   "countryEn": "Special Region of Yogyakarta, Indonesia",
+   "countryZh": "印度尼西亚日惹特区",
+   "lat": -7.7956,
+   "lng": 110.3695,
+   "costMidCNYPerMonth": 2300,
+   "tagEn": "Javanese cultural capital",
+   "tagZh": "爪哇文化之都",
+   "featureEn": "The cultural heart of Java and a university city, flanked by Borobudur and Prambanan, where angkringan night stalls feed you for pocket change.",
+   "featureZh": "爪哇文化心脏与大学城，婆罗浮屠普兰巴南双世遗在侧，angkringan 夜摊几块钱吃饱。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/23"
   },
   {
    "slug": "shanwei",
@@ -1204,6 +1234,21 @@
    "featureEn": "One of Ecuador's cheapest Andean cities, with music and mountain views.",
    "featureZh": "厄瓜多尔最便宜的安第斯城市之一，音乐与山景。",
    "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-loja-ecuador"
+  },
+  {
+   "slug": "chiang-rai",
+   "nameEn": "Chiang Rai, Thailand",
+   "nameZh": "泰国清莱",
+   "countryEn": "Chiang Rai Province, Thailand",
+   "countryZh": "泰国清莱府",
+   "lat": 19.9105,
+   "lng": 99.8406,
+   "costMidCNYPerMonth": 4100,
+   "tagEn": "Slow Lanna border city",
+   "tagZh": "兰纳边境慢城",
+   "featureEn": "Thailand's northernmost Lanna town: White, Blue and Black art temples, night bazaar walking streets, and a tea-hill Golden Triangle day circuit.",
+   "featureZh": "泰国最北兰纳小城，白庙蓝庙黑屋艺术三件套，夜市步行街与茶山金三角一日圈。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/83"
   }
  ]
 }

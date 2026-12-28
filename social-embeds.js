@@ -1,7 +1,5 @@
-// Curated public social posts (official embed/share only), refreshed 2026-12-27.
+// Curated public social posts (official embed/share only), refreshed 2026-12-27, rotation refresh 2026-12-28.
 // TikTok player/v1, Douyin open.douyin.com/player, X widgets, Telegram widget.
-// Fit pass 2026-12-27: scenery/aerial/street/market/shopfront/humanities;
-// hotel/rental/restaurant-interior/personal-promo videos replaced or removed.
 // Newest first. Never fabricate; places without verified video keep search entry.
 window.AtlasSocialEmbeds={
  "Meizhou": {
@@ -758,6 +756,48 @@ window.AtlasSocialEmbeds={
     "url": "https://www.tiktok.com/@turista_cuencano/video/7676643996349025543",
     "title": "✨️ Llegada de la Virgen del Cisne a Loja Ecuador 🇪🇨 #ecuador🇪🇨 #virgendelcisne🥰💖🇪🇨 #loja #tradiciones #turismo",
     "date": "2026-08-22"
+   }
+  ]
+ },
+ "Dharamshala": {
+  "tiktok": [
+   {
+    "date": "2026-04-10",
+    "id": "7627172911597636886",
+    "title": "Hiking inspiration from Triund, McLeod Ganj, Dharamsala (@borghildboe)",
+    "url": "https://www.tiktok.com/@borghildboe/video/7627172911597636886"
+   }
+  ]
+ },
+ "Pai": {
+  "tiktok": [
+   {
+    "date": "2025-11-21",
+    "id": "7575173593936563474",
+    "title": "ตามล่าทะเลหมอกหยุนไหล ที่อำเภอปาย จังหวัดแม่ฮ่องสอน (@jibjib.pannipa)",
+    "url": "https://www.tiktok.com/@jibjib.pannipa/video/7575173593936563474"
+   },
+   {
+    "date": "2026-03-14",
+    "id": "7617007857635953940",
+    "title": "แคนยอนเมืองไทย ที่ \"กองแลน\" (Pai Canyon) อำเภอปาย จังหวัดแม่ฮ่องสอน (@vibooalyd6n)",
+    "url": "https://www.tiktok.com/@vibooalyd6n/video/7617007857635953940"
+   }
+  ]
+ },
+ "Varanasi": {
+  "tiktok": [
+   {
+    "date": "2026-03-05",
+    "id": "7613583729444785439",
+    "title": "Hands folded in devotion on the sacred banks of the Ganga, Varanasi (@tropic.vibe.queen)",
+    "url": "https://www.tiktok.com/@tropic.vibe.queen/video/7613583729444785439"
+   },
+   {
+    "date": "2026-03-12",
+    "id": "7616212328610041106",
+    "title": "Har har Mahadev 🙏🏻🔱 #ghatsofvaranasi #gangaaarti #varanasi #banaras (@badal_rajput0)",
+    "url": "https://www.tiktok.com/@badal_rajput0/video/7616212328610041106"
    }
   ]
  }

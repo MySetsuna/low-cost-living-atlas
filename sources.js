@@ -1,6 +1,15 @@
-// Low-Cost Atlas deep-dive sources. Local-language first-hand sources (2026-12-26, per-country platforms) listed first per place; older reference/search entrances follow. Each: {type,label,url,note,date,lang,platform}. Inaccessible/login-wall platforms noted in note; nothing fabricated.
+// Low-Cost Atlas deep-dive sources. Local-language first-hand sources first per place; rotation refresh 2026-12-28 prepended. Each: {type,label,url,note,date,lang,platform}. Inaccessible/login-wall platforms noted in note; nothing fabricated.
 window.AtlasSources={
  "Pushkar": [
+  {
+   "type": "local",
+   "label": "Pushkar Camel Fair 2026-11-17至24",
+   "url": "https://eratours.in/pushkar-camel-fair",
+   "note": "印度旅游部Incredible India列2026骆驼集市11月17-24日，Kartik Purnima 11月24日；2027满月约11月14日",
+   "date": "2026-12-06",
+   "lang": "en",
+   "platform": "EraTours/Incredible India"
+  },
   {
    "type": "local",
    "label": "OLX印度·本地英语：PG or Room on rent Deo Nagar Pushkar",
@@ -98,6 +107,24 @@ window.AtlasSources={
   }
  ],
  "Varanasi": [
+  {
+   "type": "local",
+   "label": "Varanasi 1BHK listings 99acres",
+   "url": "http://99acres.com/1-bhk-flats-for-rent-in-saket-nagar-colony-varanasi-ffid",
+   "note": "Lanka/Saket Nagar一居₹4,000-8,000多套，Assi无家具₹10,000/月",
+   "date": "2026-11-30",
+   "lang": "en",
+   "platform": "99acres"
+  },
+  {
+   "type": "local",
+   "label": "Dev Deepawali 2026-11-24与2027-11-13",
+   "url": "https://varanasiitinerary.com/dev-deepawali-varanasi-guide",
+   "note": "2026 Dev Deepawali 11月24日已办；2027为11月13日，节期Lanka/BHU预算房₹1500-3000/晚",
+   "date": "2026-12-07",
+   "lang": "en",
+   "platform": "VaranasiItinerary"
+  },
   {
    "type": "local",
    "label": "Magicbricks·印地语：शिवपुर वाराणसी 1BHK ₹5,500",
@@ -696,6 +723,15 @@ window.AtlasSources={
  "Danzhou": [
   {
    "type": "local",
+   "label": "海花岛2026-11-27安居客挂牌汇总",
+   "url": "https://xunbaolu.net/live-work/long-stay/haihua-island/",
+   "note": "开间900元、一室1000-1600、两室1700-2000元/月；入住率低、春节游客多，物业水电未核",
+   "date": "2026-11-27",
+   "lang": "en",
+   "platform": "Xunbaolu/安居客挂牌"
+  },
+  {
+   "type": "local",
    "label": "58同城·中文：儋州合租房价格信息",
    "url": "https://danzhou.58.com/hezu/",
    "note": "那大城区单间挂牌：松涛小区300元/月、绿园小区400元、新鑫住宅450元、站南/凯源小区550元，多为12月发布；58同城，2026-12-26检索（抓取约1天前）",
@@ -791,6 +827,15 @@ window.AtlasSources={
   }
  ],
  "Tunchang County": [
+  {
+   "type": "local",
+   "label": "冬交会屯昌馆黑猪肉涮粉2026-12-03",
+   "url": "https://www.hinews.cn/page?n=2850269&m=1&s=1044",
+   "note": "南海网报道第29届冬交会屯昌馆黑猪肉涮粉现场切肉烫粉排长队；未查到2026新房租挂牌实质变化",
+   "date": "2026-12-03",
+   "lang": "zh",
+   "platform": "南海网"
+  },
   {
    "type": "local",
    "label": "58同城·中文：屯昌整租房价格信息",
@@ -1715,6 +1760,15 @@ window.AtlasSources={
  "Xianfeng County, Enshi": [
   {
    "type": "local",
+   "label": "唐崖土司城+坪坝营2026费用美食",
+   "url": "https://www.hi04.com/zixun/art-1796926091728/",
+   "note": "2026唐崖门票80元、坪坝营90元、索道往返100元；唐崖镇农家乐人均40-60元，县城油茶汤/炕土豆/合渣",
+   "date": "2026-12-28",
+   "lang": "zh",
+   "platform": "嗨游啦"
+  },
+  {
+   "type": "local",
    "label": "58同城·中文：咸丰租房信息",
    "url": "https://es.zf.58.com/xianfengxian/",
    "note": "整租挂牌：2室600-780元/月、3室710-800元、喜乐居1100元等；58同城，2026-12-26检索验证",
@@ -2318,6 +2372,15 @@ window.AtlasSources={
  "Dongfang, Hainan": [
   {
    "type": "local",
+   "label": "东方过冬租房八所老城vs高铁站万达2026-12-24",
+   "url": "https://www.huiwailive.com/zh/leisure/165",
+   "note": "八所老城第一市场/三角公园/粉店熟食密集、低价单间步梯房较多但需查防潮隔音；高铁站万达商场餐饮影院集中、旺季溢价。未给出可核月租数字，故rent不更新",
+   "date": "2026-12-24",
+   "lang": "zh",
+   "platform": "会外Live"
+  },
+  {
+   "type": "local",
    "label": "明日故乡·中文：东方市",
    "url": "https://www.guxiang.app/docs/%E6%B5%B7%E5%8D%97%E7%9C%81/%E4%B8%9C%E6%96%B9%E5%B8%82/",
    "note": "综合视频博主：夏季海景大开间约500元/月、冬季海景折合2200-3000元、市中心一居折合1000-1200元、自建房单间500-600元，物价全岛低但工业/海风；明日故乡，约2025年更新",
@@ -2510,6 +2573,24 @@ window.AtlasSources={
   }
  ],
  "Baise, Guangxi": [
+  {
+   "type": "local",
+   "label": "百色市区租房价格2026-12-01",
+   "url": "https://www.pyotm.cn/news/bai-se-shi-qu-zu-fang-gong-lve-re-men-di-duan-jia-ge-jie-mi-jiao-ni-qing-song-zhao-dao-xin-yi-hao-fa.html",
+   "note": "市中心一室1500-2500、沙塘600-1200元/月",
+   "date": "2026-12-01",
+   "lang": "zh",
+   "platform": "租客说"
+  },
+  {
+   "type": "local",
+   "label": "百色万景城夜市与街头美食",
+   "url": "https://chinawondersguide.com/zh-Hant/guangxi-street-food-baise-wanjingcheng/",
+   "note": "夜市20:00-23:00最旺，烤猪眼、隆林黑粽、烧鸭粉、酸嘢、糖油粑粑；价格未系统标注",
+   "date": "2025-12-10",
+   "lang": "zh",
+   "platform": "ChinaWondersGuide"
+  },
   {
    "type": "local",
    "label": "58同城·中文：百色租房信息",
@@ -2706,6 +2787,24 @@ window.AtlasSources={
  "Wanning": [
   {
    "type": "local",
+   "label": "万宁日月湾神州半岛兴隆租金2026-12-07",
+   "url": "https://www.pyotm.cn/news/zhun-bei-qu-hai-nan-wan-ning-guo-dong-huo-zhang-zhu-de-peng-you-kan-guo-lai-zu-fang-fang-yuan-qu-na.html",
+   "note": "淡季兴隆一房1200-2000元、日月湾1500-2500、神州半岛2000-3000，旺季上浮20%-50%",
+   "date": "2026-12-07",
+   "lang": "zh",
+   "platform": "租客说"
+  },
+  {
+   "type": "local",
+   "label": "万宁2026兴隆南洋风味与万城夜市",
+   "url": "https://www.zhinanlvyou.com/article.php?id=29177",
+   "note": "兴隆南洋风味馆人均约60-80元；万城夜市烤生蚝清补凉；兴隆植物园门票50元",
+   "date": "2026-12-28",
+   "lang": "zh",
+   "platform": "指南旅游"
+  },
+  {
+   "type": "local",
    "label": "58同城·中文：万宁整租房",
    "url": "https://wanning.58.com/zufang/",
    "note": "石梅山庄一房1300-1800元/月、两房2000-3200元、市中心680元、华侨农场自建房580元等挂牌；58同城，2026-12-26检索",
@@ -2808,6 +2907,33 @@ window.AtlasSources={
   }
  ],
  "Kandy": [
+  {
+   "type": "local",
+   "label": "Kandy rent checked 2026-11-12 ikman listings",
+   "url": "https://www.workfromanywhere.co/cities/kandy/",
+   "note": "一居LKR100,000、两居LKR70,000-76,000/月",
+   "date": "2026-11-12",
+   "lang": "en",
+   "platform": "WorkFromAnywhere/ikman.lk"
+  },
+  {
+   "type": "local",
+   "label": "Sri Lanka free ETA 40 countries incl China 2026-05-25",
+   "url": "https://stockholm.embassy.gov.lk/free-tourist-visas-for-nationals-of-40-selected-countries/",
+   "note": "中国公民30天免费旅游ETA，仍须行前办ETA",
+   "date": "2026-05-25",
+   "lang": "en",
+   "platform": "Sri Lanka Embassy official"
+  },
+  {
+   "type": "local",
+   "label": "Kandy Esala Perahera 2026-08-18至28",
+   "url": "https://srilankasteps.com/kandy-esala-perahera",
+   "note": "2026佛牙节8月18-28日，末夜官方座LKR17,500-28,500，街边免费",
+   "date": "2026-12-13",
+   "lang": "en",
+   "platform": "SriLankaSteps"
+  },
   {
    "type": "local",
    "label": "ikman.lk·僧伽罗语：Rooms for Rent Hanthana Road Kandy LKR8,000",
@@ -5023,6 +5149,15 @@ window.AtlasSources={
  "Jinja": [
   {
    "type": "local",
+   "label": "Jinja apartments listed 2026-11-30",
+   "url": "https://rentberry.com/ug/apartments/s/jinja-uganda",
+   "note": "2026-11-30挂牌一居UGX840,000起，多套UGX1.51M-1.83M",
+   "date": "2026-11-30",
+   "lang": "en",
+   "platform": "Rentberry"
+  },
+  {
+   "type": "local",
    "label": "Jiji.ug·英语：Property in Jinja for rent",
    "url": "https://jiji.ug/jinja/houses-apartments-for-rent?price_max=300000",
    "note": "乌干达本地分类Jiji金贾页（2026年11月价格页）：两居公寓多50-65万先令/月、中心两居60万、三居70万；链接带price_max参数为搜索返回原样。搜索片段验证（抓取38天前），打开遇429未重试。英语（乌干达官方语言）平台Jiji.ug。",
@@ -5118,6 +5253,24 @@ window.AtlasSources={
   }
  ],
  "Pai": [
+  {
+   "type": "local",
+   "label": "Living in Pai checked Dec 2026",
+   "url": "https://justlandedinthailand.com/living-in-pai-complete-city-guide-for-expats-and-long-stay-visitors/",
+   "note": "平房月租฿5000-10000，谨慎月成本฿32500",
+   "date": "2026-12-23",
+   "lang": "en",
+   "platform": "JustLandedInThailand"
+  },
+  {
+   "type": "local",
+   "label": "泰国TDAC与中国免签2026-12核对",
+   "url": "https://sw-sw.com/news/9053.html",
+   "note": "中泰互免30天/180天90天不变，TDAC免费，450泰铢入境费未开收",
+   "date": "2026-12-23",
+   "lang": "zh",
+   "platform": "东盟华讯"
+  },
   {
    "type": "local",
    "label": "Facebook公开组·泰语：ปายคณะ บ้านเช่ารายเดือน 3,500บาท",
@@ -6359,6 +6512,15 @@ window.AtlasSources={
   }
  ],
  "Dharamshala": [
+  {
+   "type": "local",
+   "label": "Dharamshala guide checked 2026-12-02",
+   "url": "https://www.workfromanywhere.co/cities/dharamshala/",
+   "note": "中心一居约₹10,000/月，街头momos约₹80",
+   "date": "2026-12-02",
+   "lang": "en",
+   "platform": "WorkFromAnywhere"
+  },
   {
    "type": "local",
    "label": "Magicbricks·印地语：धर्मशाला में किराए पर घर",
@@ -8117,6 +8279,201 @@ window.AtlasSources={
    "url": "https://www.jarniascyril.com/expatriation/complete-guide-installation-ecuador-expat/cost-of-living-ecuador-expats-retirees-budget/",
    "note": "data.js 原有来源链接，深挖时回溯核对价格/说法出处",
    "date": "2026-12-26"
+  }
+ ],
+ "Pu'er, Yunnan": [
+  {
+   "type": "local",
+   "label": "普洱租房行情（思茅区）",
+   "url": "https://www.pyotm.cn/news/zpezgyzmxcbckljsqzjxqkfsjcnxxjqhtqwqyjsdhtzgzbglpegzhyldpyszwl.html",
+   "note": "一居¥700-1,300/月等租金区间与季节波动",
+   "date": "2026-12-15",
+   "lang": "zh",
+   "platform": "pyotm.cn"
+  },
+  {
+   "type": "local",
+   "label": "普洱住一个月成本",
+   "url": "https://nextstop.im/next-month",
+   "note": "节俭口径¥1,850/月，住宿¥980-1,680",
+   "date": "2026-12-23",
+   "lang": "zh",
+   "platform": "nextstop.im"
+  },
+  {
+   "type": "local",
+   "label": "普洱景点门票核查",
+   "url": "https://fieldguidetochina.com/places/puer/",
+   "note": "茶博苑¥45起、太阳河¥100、茶马古道大门免费、景迈山预约",
+   "date": "2026-09-01",
+   "lang": "en",
+   "platform": "fieldguidetochina.com"
+  },
+  {
+   "type": "local",
+   "label": "普洱节庆与最佳季节",
+   "url": "https://www.swearbytravel.com/travel/pu-er",
+   "note": "泼水节4月中旬、咖啡收获季11-3月",
+   "date": "2026-10-01",
+   "lang": "en",
+   "platform": "swearbytravel.com"
+  },
+  {
+   "type": "local",
+   "label": "普洱市人民医院",
+   "url": "https://medicaltourismchina.org/hospitals/puer/puer-people-s-hospital",
+   "note": "三级甲等，思茅区振兴大道44号",
+   "date": "2026-12-28",
+   "lang": "en",
+   "platform": "medicaltourismchina.org"
+  },
+  {
+   "type": "local",
+   "label": "炬点咖啡培训",
+   "url": "https://www.torchcoffee.asia/en/book",
+   "note": "普洱原产地 SCA 咖啡课程",
+   "date": "2026-12-28",
+   "lang": "en",
+   "platform": "torchcoffee.asia"
+  },
+  {
+   "type": "local",
+   "label": "思茅老街",
+   "url": "https://chinafootprints.com/puer/puer-simao-old-street",
+   "note": "戴家巷、老街茶馆咖啡与米线小吃",
+   "date": "2026-12-28",
+   "lang": "en",
+   "platform": "chinafootprints.com"
+  }
+ ],
+ "Yogyakarta": [
+  {
+   "type": "local",
+   "label": "Biaya hidup di Jogja (Bank Mega)",
+   "url": "https://blog.bankmega.com/biaya-hidup-di-jogja/",
+   "note": "kos Rp50万-150万、公寓Rp200万-500万、warung Rp1万-2.5万",
+   "date": "2026-11-13",
+   "lang": "id",
+   "platform": "blog.bankmega.com"
+  },
+  {
+   "type": "local",
+   "label": "Rincian biaya hidup Jogja + simulasi",
+   "url": "https://herlita.co.id/mau-melamar-kerja-di-jogja-ini-rincian-biaya-hidup-di-jogja-per-bulan-simulasinya/",
+   "note": "本地单人简约模拟总计Rp245万/月",
+   "date": "2026-09-01",
+   "lang": "id",
+   "platform": "herlita.co.id"
+  },
+  {
+   "type": "local",
+   "label": "Yogyakarta nomad cost of living",
+   "url": "https://nomadsinasia.com/blog/cost-of-living-yogyakarta/",
+   "note": "预算档$246-455/月，kost 与餐饮分项",
+   "date": "2026-04-01",
+   "lang": "en",
+   "platform": "nomadsinasia.com"
+  },
+  {
+   "type": "official",
+   "label": "Kantor Imigrasi Yogyakarta VOA extension",
+   "url": "https://jogja.imigrasi.go.id/extending-indonesia-visa-on-arrival-101/",
+   "note": "落地签30天可延期30天，延期Rp50万",
+   "date": "2025-11-01",
+   "lang": "en",
+   "platform": "jogja.imigrasi.go.id"
+  },
+  {
+   "type": "local",
+   "label": "Yogyakarta 3 days budget guide",
+   "url": "https://celakan.com/posts/yogyakarta-3-days-itinerary-budget-food-guide/",
+   "note": "婆罗浮屠登塔Rp45.5万、普兰巴南Rp40万、gudeg 菜单价",
+   "date": "2026-12-15",
+   "lang": "en",
+   "platform": "celakan.com"
+  },
+  {
+   "type": "local",
+   "label": "RSUP Dr. Sardjito hospital",
+   "url": "https://pacificair.com/hospitals/indonesia/yogyakarta/dr-sardjito-general-hospital/",
+   "note": "A级转诊教学医院，24小时急诊",
+   "date": "2026-11-01",
+   "lang": "en",
+   "platform": "pacificair.com"
+  },
+  {
+   "type": "local",
+   "label": "Expat living in Yogyakarta",
+   "url": "https://expat.or.id/neighborhood/expat-living-in-yogyakarta/",
+   "note": "Prawirotaman 社交中心、Alam Bahasa 语言学校",
+   "date": "2026-08-01",
+   "lang": "en",
+   "platform": "expat.or.id"
+  }
+ ],
+ "Chiang Rai": [
+  {
+   "type": "local",
+   "label": "Chiang Rai cost of living 2025",
+   "url": "https://expatsthai.com/cities/chiang-rai/cost-of-living",
+   "note": "预算档฿15,000-20,000/月，studio ฿4,000-7,000",
+   "date": "2025-01-01",
+   "lang": "en",
+   "platform": "expatsthai.com"
+  },
+  {
+   "type": "local",
+   "label": "Chiang Rai rent by area 2026",
+   "url": "http://baanlyy.com/thailand/chiang-rai/cost-of-living",
+   "note": "市中心 studio ฿3,500-9,000，2026年11月复核挂牌",
+   "date": "2026-11-14",
+   "lang": "en",
+   "platform": "baanlyy.com"
+  },
+  {
+   "type": "local",
+   "label": "Thailand visa for Chinese citizens",
+   "url": "https://www.visit-thailand.org/plan-your-trip/thailand-visa-for-chinese-citizens",
+   "note": "中泰互免30天/次、180天累计90天、TDAC",
+   "date": "2026-10-01",
+   "lang": "en",
+   "platform": "visit-thailand.org"
+  },
+  {
+   "type": "local",
+   "label": "Things to do in Chiang Rai",
+   "url": "https://songkran.com/en/chiang-rai-things-to-do/",
+   "note": "白庙฿200、蓝庙免费、节庆日期",
+   "date": "2026-11-01",
+   "lang": "en",
+   "platform": "songkran.com"
+  },
+  {
+   "type": "local",
+   "label": "Chiang Rai travel guide food",
+   "url": "https://www.thethailandguides.com/city/chiang-rai/",
+   "note": "夜市฿40-80/份",
+   "date": "2026-10-01",
+   "lang": "en",
+   "platform": "thethailandguides.com"
+  },
+  {
+   "type": "local",
+   "label": "Muay Thai in Chiang Rai",
+   "url": "https://baanlyy.com/thailand/chiang-rai/muay-thai",
+   "note": "单次฿150-250，月不限次฿2,000-3,500",
+   "date": "2026-11-01",
+   "lang": "en",
+   "platform": "baanlyy.com"
+  },
+  {
+   "type": "local",
+   "label": "Chiang Rai hospitals / nomad notes",
+   "url": "https://wheredex.com/city/chiang-rai/",
+   "note": "Overbrook 与 Bangkok Hospital Chiang Rai",
+   "date": "2026-12-01",
+   "lang": "en",
+   "platform": "wheredex.com"
   }
  ]
 };

@@ -1,4 +1,4 @@
-// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia. Expanded 2026-12-27: Commons geosearch (10km) + title search, up to 18 per place, themed/relevant only. Key = PLACES[].nameEn. Each: {url(960px thumb),page(file page),title,license,artist}. UI ranks real life/nature/street first, maps/diagrams/logos last (mediaRank).
+// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia. Expanded 2026-12-27, rotation refresh 2026-12-28 (gap places topped to 18 where Commons stock exists; Xianfeng/Tunchang exhausted). Key = PLACES[].nameEn. Each: {url(960px thumb),page(file page),title,license,artist}. UI ranks real life/nature/street first, maps/diagrams/logos last (mediaRank).
 window.AtlasPhotos={
  "Pushkar": [
   {
@@ -994,6 +994,34 @@ window.AtlasPhotos={
    "title": "巡道工出品 photo by Xundaogong - panoramio (8)",
    "license": "CC BY-SA 3.0",
    "artist": "xue siyang (df45086)"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Night_market_at_Yangpu%2C_Danzhou_%2820230327202419%29.jpg/960px-Night_market_at_Yangpu%2C_Danzhou_%2820230327202419%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Night_market_at_Yangpu,_Danzhou_(20230327202419).jpg",
+   "title": "Night market at Yangpu, Danzhou (20230327202419)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Danzhou_Yangpu_Bridge_%2820230327181151%29.jpg/960px-Danzhou_Yangpu_Bridge_%2820230327181151%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Danzhou_Yangpu_Bridge_(20230327181151).jpg",
+   "title": "Danzhou Yangpu Bridge (20230327181151)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Yangpu_Ancient_Salt_Field_-_Hainan_-_01.jpg/960px-Yangpu_Ancient_Salt_Field_-_Hainan_-_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yangpu_Ancient_Salt_Field_-_Hainan_-_01.jpg",
+   "title": "Yangpu Ancient Salt Field - Hainan - 01",
+   "license": "Public domain",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E6%B5%B7%E5%8D%97%E5%84%8B%E5%B7%9E%E7%99%BD%E9%B9%AD%E5%A4%A9%E5%A0%82%E6%99%AF%E8%A7%82%EF%BC%88%E8%A5%BF%E5%8D%97%E5%90%91%EF%BC%89_-_panoramio.jpg/960px-%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E6%B5%B7%E5%8D%97%E5%84%8B%E5%B7%9E%E7%99%BD%E9%B9%AD%E5%A4%A9%E5%A0%82%E6%99%AF%E8%A7%82%EF%BC%88%E8%A5%BF%E5%8D%97%E5%90%91%EF%BC%89_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E6%B5%B7%E5%8D%97%E5%84%8B%E5%B7%9E%E7%99%BD%E9%B9%AD%E5%A4%A9%E5%A0%82%E6%99%AF%E8%A7%82%EF%BC%88%E8%A5%BF%E5%8D%97%E5%90%91%EF%BC%89_-_panoramio.jpg",
+   "title": "海南国际旅游岛——海南儋州白鹭天堂景观（西南向） - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "川号子"
   }
  ],
  "Tunchang County": [
@@ -1066,6 +1094,13 @@ window.AtlasPhotos={
    "title": "Tunchang Cultural Centre",
    "license": "CC BY-SA 4.0",
    "artist": "STW932"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E5%BB%BA%E8%AE%BE%E4%B8%AD%E7%9A%84%E6%96%B0%E5%8C%BA%EF%BC%88%E5%AE%BD%E5%B9%85%EF%BC%89%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg/960px-%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E5%BB%BA%E8%AE%BE%E4%B8%AD%E7%9A%84%E6%96%B0%E5%8C%BA%EF%BC%88%E5%AE%BD%E5%B9%85%EF%BC%89%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E5%9B%BD%E9%99%85%E6%97%85%E6%B8%B8%E5%B2%9B%E2%80%94%E2%80%94%E5%B1%AF%E6%98%8C%E5%BB%BA%E8%AE%BE%E4%B8%AD%E7%9A%84%E6%96%B0%E5%8C%BA%EF%BC%88%E5%AE%BD%E5%B9%85%EF%BC%89%EF%BC%88%E4%B8%9C%E5%90%91%EF%BC%89_-_panoramio.jpg",
+   "title": "海南国际旅游岛——屯昌建设中的新区（宽幅）（东向） - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "川号子"
   }
  ],
  "Maoming": [
@@ -2818,6 +2853,55 @@ window.AtlasPhotos={
    "title": "华能东方电厂 - panoramio (2)",
    "license": "CC BY 3.0",
    "artist": "liuzusai刘祖赛"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E4%B9%A1%E6%9D%91%E8%A1%97%E8%BE%B9%E5%B0%8F%E6%91%8A.jpg/960px-%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E4%B9%A1%E6%9D%91%E8%A1%97%E8%BE%B9%E5%B0%8F%E6%91%8A.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E4%B9%A1%E6%9D%91%E8%A1%97%E8%BE%B9%E5%B0%8F%E6%91%8A.jpg",
+   "title": "海南东方乡村街边小摊",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kitabc12345"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Basuo_Port_-_02.jpg/960px-Basuo_Port_-_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Basuo_Port_-_02.jpg",
+   "title": "Basuo Port - 02",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Dongfang%28Hainan%29_Railway_Station.jpg/960px-Dongfang%28Hainan%29_Railway_Station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dongfang(Hainan)_Railway_Station.jpg",
+   "title": "Dongfang(Hainan) Railway Station",
+   "license": "CC BY-SA 4.0",
+   "artist": "Himuka tachibana"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Ghosttown_at_Front_of_Dongfang%28Hainan%29_Railway_Station.jpg/960px-Ghosttown_at_Front_of_Dongfang%28Hainan%29_Railway_Station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ghosttown_at_Front_of_Dongfang(Hainan)_Railway_Station.jpg",
+   "title": "Ghosttown at Front of Dongfang(Hainan) Railway Station",
+   "license": "CC BY-SA 4.0",
+   "artist": "Himuka tachibana"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E6%96%B0%E9%BE%99%E9%BE%99%E5%8D%A7%E6%94%BE%E7%89%9B.jpg/960px-%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E6%96%B0%E9%BE%99%E9%BE%99%E5%8D%A7%E6%94%BE%E7%89%9B.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E4%B8%9C%E6%96%B9%E6%96%B0%E9%BE%99%E9%BE%99%E5%8D%A7%E6%94%BE%E7%89%9B.jpg",
+   "title": "海南东方新龙龙卧放牛",
+   "license": "CC0",
+   "artist": "Kitabc12345"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/%E9%BE%99%E5%8D%A7%E6%9D%91%E6%B1%A0%E5%A1%981.jpg/960px-%E9%BE%99%E5%8D%A7%E6%9D%91%E6%B1%A0%E5%A1%981.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%BE%99%E5%8D%A7%E6%9D%91%E6%B1%A0%E5%A1%981.jpg",
+   "title": "龙卧村池塘1",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kitabc12345"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%E5%85%AB%E6%89%80%E5%85%AB%E6%89%80%E9%95%87%E6%94%BF%E5%BA%9C%E5%A4%A7%E6%A5%BC.jpg/960px-%E5%85%AB%E6%89%80%E5%85%AB%E6%89%80%E9%95%87%E6%94%BF%E5%BA%9C%E5%A4%A7%E6%A5%BC.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E6%89%80%E5%85%AB%E6%89%80%E9%95%87%E6%94%BF%E5%BA%9C%E5%A4%A7%E6%A5%BC.jpg",
+   "title": "八所八所镇政府大楼",
+   "license": "CC BY-SA 4.0",
+   "artist": "Lhzss8"
   }
  ],
  "Anshun, Guizhou": [
@@ -3046,6 +3130,34 @@ window.AtlasPhotos={
    "title": "Exhibition of Outstanding Deeds of Huang Wenxiu at Baise Poverty Alleviation Exhibition Hall (20240216143527)",
    "license": "CC BY-SA 4.0",
    "artist": "N509FZ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Youjiang%2C_Baise%2C_Guangxi%2C_China_-_panoramio.jpg/960px-Youjiang%2C_Baise%2C_Guangxi%2C_China_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Youjiang,_Baise,_Guangxi,_China_-_panoramio.jpg",
+   "title": "Youjiang, Baise, Guangxi, China - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "lcy5460"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Former_site_of_the_Headquarters_of_the_7th_Army_of_Chinese_Workers%27_and_Peasants%27_Red_Army_%2820230403090249%29.jpg/960px-Former_site_of_the_Headquarters_of_the_7th_Army_of_Chinese_Workers%27_and_Peasants%27_Red_Army_%2820230403090249%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Former_site_of_the_Headquarters_of_the_7th_Army_of_Chinese_Workers%27_and_Peasants%27_Red_Army_(20230403090249).jpg",
+   "title": "Former site of the Headquarters of the 7th Army of Chinese Workers' and Peasants' Red Army (20230403090249)",
+   "license": "CC BY-SA 4.0",
+   "artist": "N509FZ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/%E7%99%BE%E8%89%B2%E7%81%AB%E8%BD%A6%E7%AB%99%E5%89%8D%E9%9B%95%E5%A1%91.jpg/960px-%E7%99%BE%E8%89%B2%E7%81%AB%E8%BD%A6%E7%AB%99%E5%89%8D%E9%9B%95%E5%A1%91.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%99%BE%E8%89%B2%E7%81%AB%E8%BD%A6%E7%AB%99%E5%89%8D%E9%9B%95%E5%A1%91.jpg",
+   "title": "百色火车站前雕塑",
+   "license": "CC BY 4.0",
+   "artist": "MspreilsCN"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/CRH2G-2422_in_Baise_Railway_Station.jpg/960px-CRH2G-2422_in_Baise_Railway_Station.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CRH2G-2422_in_Baise_Railway_Station.jpg",
+   "title": "CRH2G-2422 in Baise Railway Station",
+   "license": "CC0",
+   "artist": "MspreilsCN"
   }
  ],
  "Galle": [
@@ -3239,6 +3351,69 @@ window.AtlasPhotos={
    "title": "海南.东山嶺 - panoramio",
    "license": "CC BY 3.0",
    "artist": "zhiyin586@163.com"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/%E6%B5%B7%E5%8D%97%E7%9C%81%E4%B8%87%E5%AE%81%E5%B8%82%E5%85%B4%E9%9A%86%E5%8D%8E%E4%BE%A8%E5%86%9C%E5%9C%BA%E7%9A%84%E8%A1%97%E9%81%93_Neighborhoods_in_Xinglong_Overseas_Chinese_Farm%2C_Wanning%2C_Hainan.jpg/960px-%E6%B5%B7%E5%8D%97%E7%9C%81%E4%B8%87%E5%AE%81%E5%B8%82%E5%85%B4%E9%9A%86%E5%8D%8E%E4%BE%A8%E5%86%9C%E5%9C%BA%E7%9A%84%E8%A1%97%E9%81%93_Neighborhoods_in_Xinglong_Overseas_Chinese_Farm%2C_Wanning%2C_Hainan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8D%97%E7%9C%81%E4%B8%87%E5%AE%81%E5%B8%82%E5%85%B4%E9%9A%86%E5%8D%8E%E4%BE%A8%E5%86%9C%E5%9C%BA%E7%9A%84%E8%A1%97%E9%81%93_Neighborhoods_in_Xinglong_Overseas_Chinese_Farm,_Wanning,_Hainan.jpg",
+   "title": "海南省万宁市兴隆华侨农场的街道 Neighborhoods in Xinglong Overseas Chinese Farm, Wanning, Hainan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Lankaicheng"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Xinglong%2Chainan.jpg/960px-Xinglong%2Chainan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xinglong,hainan.jpg",
+   "title": "Xinglong,hainan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Lankaicheng"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Hele%2C_Hainan_-_01.JPG/960px-Hele%2C_Hainan_-_01.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Hele,_Hainan_-_01.JPG",
+   "title": "Hele, Hainan - 01",
+   "license": "CC0",
+   "artist": "Anna Frodesiak"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Wanning%2C_Hainan%2C_China_-_panoramio.jpg/960px-Wanning%2C_Hainan%2C_China_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wanning,_Hainan,_China_-_panoramio.jpg",
+   "title": "Wanning, Hainan, China - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "liyuhanrenll"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Jiajing_Island_in_Wanning.jpg/960px-Jiajing_Island_in_Wanning.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jiajing_Island_in_Wanning.jpg",
+   "title": "Jiajing Island in Wanning",
+   "license": "CC BY-SA 3.0",
+   "artist": "Zhangmoon618"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Ganzhe_Island%2C_Wanning.jpg/960px-Ganzhe_Island%2C_Wanning.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ganzhe_Island,_Wanning.jpg",
+   "title": "Ganzhe Island, Wanning",
+   "license": "CC BY-SA 3.0",
+   "artist": "Zhangmoon618"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/%E4%B8%87%E5%AE%81%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E9%A3%8E%E5%85%89_-_panoramio.jpg/960px-%E4%B8%87%E5%AE%81%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E9%A3%8E%E5%85%89_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%87%E5%AE%81%E7%83%AD%E5%B8%A6%E6%A4%8D%E7%89%A9%E5%9B%AD%E9%A3%8E%E5%85%89_-_panoramio.jpg",
+   "title": "万宁热带植物园风光 - panoramio",
+   "license": "CC BY 3.0",
+   "artist": "江上清风1961"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%E6%B5%B7%E5%8F%A3-%E4%B8%87%E5%AE%81%E5%B8%82-%E6%97%A5%E6%9C%88%E6%B9%BE_-_panoramio.jpg/960px-%E6%B5%B7%E5%8F%A3-%E4%B8%87%E5%AE%81%E5%B8%82-%E6%97%A5%E6%9C%88%E6%B9%BE_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%8F%A3-%E4%B8%87%E5%AE%81%E5%B8%82-%E6%97%A5%E6%9C%88%E6%B9%BE_-_panoramio.jpg",
+   "title": "海口-万宁市-日月湾 - panoramio",
+   "license": "CC BY-SA 3.0",
+   "artist": "Nyx Ning"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/20120313%E4%B8%87%E5%AE%81%E4%B9%8C%E5%9C%BA%E6%B8%94%E6%B8%AF_-_panoramio.jpg/960px-20120313%E4%B8%87%E5%AE%81%E4%B9%8C%E5%9C%BA%E6%B8%94%E6%B8%AF_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:20120313%E4%B8%87%E5%AE%81%E4%B9%8C%E5%9C%BA%E6%B8%94%E6%B8%AF_-_panoramio.jpg",
+   "title": "20120313万宁乌场渔港 - panoramio",
+   "license": "CC BY-SA 3.0",
+   "artist": "fish4fish"
   }
  ],
  "Kandy": [
@@ -6162,6 +6337,27 @@ window.AtlasPhotos={
    "title": "PeaceCorpsUganda-RiverNile",
    "license": "CC BY-SA 4.0",
    "artist": "Virginia Wanjiru"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Uganda_Jinja_Streetview.JPG/960px-Uganda_Jinja_Streetview.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Uganda_Jinja_Streetview.JPG",
+   "title": "Uganda Jinja Streetview",
+   "license": "CC BY-SA 3.0",
+   "artist": "Ilona1001"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Tourism_in_jinja.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tourism_in_jinja.jpg",
+   "title": "Tourism in jinja",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bassangwa Maria"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/River_Nile_rafting_in_Jinja%2C_Uganda_1.jpg/960px-River_Nile_rafting_in_Jinja%2C_Uganda_1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:River_Nile_rafting_in_Jinja,_Uganda_1.jpg",
+   "title": "River Nile rafting in Jinja, Uganda 1",
+   "license": "CC BY 4.0",
+   "artist": "Owobusingye"
   }
  ],
  "Pai": [
@@ -9874,6 +10070,348 @@ window.AtlasPhotos={
    "title": "Roscos de Loja - P1550599",
    "license": "CC BY-SA 4.0",
    "artist": "El Pantera"
+  }
+ ],
+ "Pu'er, Yunnan": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_01.jpg/960px-%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_01.jpg",
+   "title": "世纪广场 - 2024-10-06 01",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_02.jpg/960px-%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%BA%AA%E5%B9%BF%E5%9C%BA_-_2024-10-06_02.jpg",
+   "title": "世纪广场 - 2024-10-06 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_04.jpg/960px-%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_04.jpg",
+   "title": "倒生根公园 - 2024-10-06 04",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_05.jpg/960px-%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E5%80%92%E7%94%9F%E6%A0%B9%E5%85%AC%E5%9B%AD_-_2024-10-06_05.jpg",
+   "title": "倒生根公园 - 2024-10-06 05",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E6%80%9D%E8%8C%85%E5%8C%BA_15.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_15.jpg",
+   "title": "思茅区 15",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/%E6%80%9D%E8%8C%85%E5%8C%BA_16.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_16.jpg",
+   "title": "思茅区 16",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/%E6%80%9D%E8%8C%85%E5%8C%BA_21.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_21.jpg",
+   "title": "思茅区 21",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/%E6%80%9D%E8%8C%85%E5%8C%BA_22.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_22.jpg",
+   "title": "思茅区 22",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_01.jpg/960px-%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_01.jpg",
+   "title": "红旗广场 - 2024-10-07 01",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_02.jpg/960px-%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_2024-10-07_02.jpg",
+   "title": "红旗广场 - 2024-10-07 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E6%A6%95%E6%A0%91_-_2024-10-07.jpg/960px-%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E6%A6%95%E6%A0%91_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E6%A6%95%E6%A0%91_-_2024-10-07.jpg",
+   "title": "红旗广场 - 榕树 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E9%9B%95%E5%A1%91_-_2024-10-07.jpg/960px-%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E9%9B%95%E5%A1%91_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E6%97%97%E5%B9%BF%E5%9C%BA_-_%E9%9B%95%E5%A1%91_-_2024-10-07.jpg",
+   "title": "红旗广场 - 雕塑 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_2024-10-07.jpg/960px-%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_2024-10-07.jpg",
+   "title": "中国茶文化名人园 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%8F%BD%E8%83%9C%E4%BA%AD_-_2024-10-07.jpg/960px-%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%8F%BD%E8%83%9C%E4%BA%AD_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%8F%BD%E8%83%9C%E4%BA%AD_-_2024-10-07.jpg",
+   "title": "中国茶文化名人园 - 揽胜亭 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%96%87%E6%88%90%E5%85%AC%E4%B8%BB_-_2024-10-07.jpg/960px-%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%96%87%E6%88%90%E5%85%AC%E4%B8%BB_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E6%96%87%E6%88%90%E5%85%AC%E4%B8%BB_-_2024-10-07.jpg",
+   "title": "中国茶文化名人园 - 文成公主 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E9%99%86%E7%BE%BD_-_2024-10-07.jpg/960px-%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E9%99%86%E7%BE%BD_-_2024-10-07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9B%BD%E8%8C%B6%E6%96%87%E5%8C%96%E5%90%8D%E4%BA%BA%E5%9B%AD_-_%E9%99%86%E7%BE%BD_-_2024-10-07.jpg",
+   "title": "中国茶文化名人园 - 陆羽 - 2024-10-07",
+   "license": "CC BY-SA 4.0",
+   "artist": "瑞丽江的河水"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%E6%80%9D%E8%8C%85%E5%8C%BA_18.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_18.jpg",
+   "title": "思茅区 18",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%E6%80%9D%E8%8C%85%E5%8C%BA_19.jpg/960px-%E6%80%9D%E8%8C%85%E5%8C%BA_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E6%80%9D%E8%8C%85%E5%8C%BA_19.jpg",
+   "title": "思茅区 19",
+   "license": "CC BY-SA 4.0",
+   "artist": "維基小霸王"
+  }
+ ],
+ "Yogyakarta": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Yogyakarta_Kali_Code_%2852297308382%29.jpg/960px-Yogyakarta_Kali_Code_%2852297308382%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_Kali_Code_(52297308382).jpg",
+   "title": "Yogyakarta Kali Code (52297308382)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Anggur_laut_di_Jogja.jpg/960px-Anggur_laut_di_Jogja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Anggur_laut_di_Jogja.jpg",
+   "title": "Anggur laut di Jogja",
+   "license": "CC BY 4.0",
+   "artist": "Pinerineks"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Buddha_Borobudur.jpg/960px-Buddha_Borobudur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Buddha_Borobudur.jpg",
+   "title": "Buddha Borobudur",
+   "license": "CC BY 2.0",
+   "artist": "Maks Karochkin"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Juadah_pasar_utawa_lenjongan.jpg/960px-Juadah_pasar_utawa_lenjongan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Juadah_pasar_utawa_lenjongan.jpg",
+   "title": "Juadah pasar utawa lenjongan",
+   "license": "CC BY 4.0",
+   "artist": "Pinerineks"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Ngayogyakarta.jpg/960px-Ngayogyakarta.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Ngayogyakarta.jpg",
+   "title": "Ngayogyakarta",
+   "license": "CC BY-SA 4.0",
+   "artist": "Anisa Nur Fatima"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Teras_Belakang_%28Timur%29_Pasar_Tradisional_Beringharjo_%28difoto_29_September_2024%29.jpg/960px-Teras_Belakang_%28Timur%29_Pasar_Tradisional_Beringharjo_%28difoto_29_September_2024%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Teras_Belakang_(Timur)_Pasar_Tradisional_Beringharjo_(difoto_29_September_2024).jpg",
+   "title": "Teras Belakang (Timur) Pasar Tradisional Beringharjo (difoto 29 September 2024)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Dani Safa Adi Nugraha"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Yogyakarta_%2849792902628%29.jpg/960px-Yogyakarta_%2849792902628%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(49792902628).jpg",
+   "title": "Yogyakarta (49792902628)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Yogyakarta_%2849796190508%29.jpg/960px-Yogyakarta_%2849796190508%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(49796190508).jpg",
+   "title": "Yogyakarta (49796190508)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Yogyakarta_%2850778913448%29.jpg/960px-Yogyakarta_%2850778913448%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(50778913448).jpg",
+   "title": "Yogyakarta (50778913448)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Yogyakarta_-_50779680741.jpg/960px-Yogyakarta_-_50779680741.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_-_50779680741.jpg",
+   "title": "Yogyakarta - 50779680741",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Yogyakarta_%2851919938340%29.jpg/960px-Yogyakarta_%2851919938340%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(51919938340).jpg",
+   "title": "Yogyakarta (51919938340)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Sawut_yang_mantap.jpg/960px-Sawut_yang_mantap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Sawut_yang_mantap.jpg",
+   "title": "Sawut yang mantap",
+   "license": "CC BY 4.0",
+   "artist": "Pinerineks"
+  }
+ ],
+ "Chiang Rai": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_01.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_01.jpg",
+   "title": "หอนาฬิกาเก่า เชียงราย Old Chiang Rai Clock Tower 01",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_02.jpg/960px-%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%AB%E0%B8%AD%E0%B8%99%E0%B8%B2%E0%B8%AC%E0%B8%B4%E0%B8%81%E0%B8%B2%E0%B9%80%E0%B8%81%E0%B9%88%E0%B8%B2_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Old_Chiang_Rai_Clock_Tower_02.jpg",
+   "title": "หอนาฬิกาเก่า เชียงราย Old Chiang Rai Clock Tower 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_ubosot_%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96.jpg/960px-Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_ubosot_%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_ubosot_%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96.jpg",
+   "title": "Chiang Rai Wat Phra Singha วัดพระสิงห์ เชียงราย - ubosot อุโบสถ",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_vihara_kaew.jpg/960px-Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_vihara_kaew.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Wat_Phra_Singha_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_-_vihara_kaew.jpg",
+   "title": "Chiang Rai Wat Phra Singha วัดพระสิงห์ เชียงราย - vihara kaew",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A7%E0%B8%B5%E0%B8%A2%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Wat_Klang_Wiang_%28October_2021%29_-_img_03.jpg/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A7%E0%B8%B5%E0%B8%A2%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Wat_Klang_Wiang_%28October_2021%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B9%80%E0%B8%A7%E0%B8%B5%E0%B8%A2%E0%B8%87_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_Chiang_Rai_Wat_Klang_Wiang_(October_2021)_-_img_03.jpg",
+   "title": "วัดกลางเวียง เชียงราย Chiang Rai Wat Klang Wiang (October 2021) - img 03",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_%28October_2021%29_-_img_04.jpg/960px-Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_%28October_2021%29_-_img_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_(October_2021)_-_img_04.jpg",
+   "title": "Chaing Rai Wat Phra Singh วัดพระสิงห์ เชียงราย (October 2021) - img 04",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Chiang_Rai_-_Wat_Mung_Mueang_-_0001.jpg/960px-Chiang_Rai_-_Wat_Mung_Mueang_-_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Mung_Mueang_-_0001.jpg",
+   "title": "Chiang Rai - Wat Mung Mueang - 0001",
+   "license": "CC BY-SA 3.0",
+   "artist": "Stefan Fussan"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Chiang_Rai_-_Wat_Mung_Mueang_-_0002.jpg/960px-Chiang_Rai_-_Wat_Mung_Mueang_-_0002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_-_Wat_Mung_Mueang_-_0002.jpg",
+   "title": "Chiang Rai - Wat Mung Mueang - 0002",
+   "license": "CC BY-SA 3.0",
+   "artist": "Stefan Fussan"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_%28October_2021%29_-_img_01.jpg/960px-Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_%28October_2021%29_-_img_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:Chaing_Rai_Wat_Phra_Singh_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C_%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2_(October_2021)_-_img_01.jpg",
+   "title": "Chaing Rai Wat Phra Singh วัดพระสิงห์ เชียงราย (October 2021) - img 01",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chainwit."
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/%40%40%40_Wat_Phra_Kaeo.jpg/960px-%40%40%40_Wat_Phra_Kaeo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:@@@_Wat_Phra_Kaeo.jpg",
+   "title": "@@@ Wat Phra Kaeo",
+   "license": "CC BY-SA 4.0",
+   "artist": "Chaiyathat"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%A2%E0%B9%87%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A2%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%A2%E0%B9%87%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C.jpg",
+   "title": "ยามเย็นวัดพระสิงห์",
+   "license": "CC BY-SA 3.0",
+   "artist": "ปวีณ"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%281%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C(1).JPG",
+   "title": "วัดพระสิงห์(1)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%282%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C(2).JPG",
+   "title": "วัดพระสิงห์(2)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%283%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C(3).JPG",
+   "title": "วัดพระสิงห์(3)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%AA%E0%B8%B4%E0%B8%87%E0%B8%AB%E0%B9%8C.JPG",
+   "title": "วัดพระสิงห์",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%28%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%29%281%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%28%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%29%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7(%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2)(1).JPG",
+   "title": "วัดพระแก้ว(เชียงราย)(1)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%28%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%29%282%29.JPG/960px-%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7%28%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%29%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B8%A7(%E0%B9%80%E0%B8%8A%E0%B8%B5%E0%B8%A2%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2)(2).JPG",
+   "title": "วัดพระแก้ว(เชียงราย)(2)",
+   "license": "CC BY-SA 3.0",
+   "artist": "Sarawut VRW"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/WhatCat_Cafe%2C_Tanalai_Rd.%2C_Chiang_Rai%2C_Thailand.jpg/960px-WhatCat_Cafe%2C_Tanalai_Rd.%2C_Chiang_Rai%2C_Thailand.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "page": "https://commons.wikimedia.org/wiki/File:WhatCat_Cafe,_Tanalai_Rd.,_Chiang_Rai,_Thailand.jpg",
+   "title": "WhatCat Cafe, Tanalai Rd., Chiang Rai, Thailand",
+   "license": "CC0",
+   "artist": "Tree Lightbulb"
   }
  ]
 };
