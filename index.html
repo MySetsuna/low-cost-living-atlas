@@ -446,6 +446,15 @@ body.view-feed main{height:100%}
 #feed{height:100vh;height:100dvh;height:var(--app-h,100dvh)}
 .feed-photos{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 .feed-photos::-webkit-scrollbar{display:none}
+/* v20261228d desktop drag: mouse drag-scroll horizontal slides */
+.feed-photos,.card-photos{cursor:grab}
+.feed-photos.dragging,.card-photos.dragging{cursor:grabbing;scroll-snap-type:none!important;user-select:none;-webkit-user-select:none}
+.feed-photos img,.card-photos img{-webkit-user-drag:none;user-select:none}
+.ft-strip{cursor:grab}
+/* v20261228d search/filter result-count badge on icon button */
+#feedSearchBtn{position:relative}
+#searchCountBadge{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#e8a33d;color:#231a02;font-size:11px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 1px 5px rgba(0,0,0,.45);pointer-events:none}
+#searchCountBadge[hidden]{display:none}
 .feed-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative}
 .feed-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .feed-dots{position:absolute;top:calc(112px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:4;background:rgba(0,0,0,.32);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -1263,7 +1272,7 @@ body.has-page-back .dock-head,#agentDock.full .dock-head{padding-left:calc(62px 
 <button id="installBtn" type="button" hidden style="min-height:44px;border:0;border-radius:999px;padding:10px 16px;background:var(--brand);color:var(--brand-ink);font-weight:800;cursor:pointer">Install app</button><span class="rate-note" id="rateNote"></span><span id="hint" class="meta"></span>
 </div></header>
 <div class="toolbar"><button class="feed-top-btn" id="feedSettingsBtn" aria-label="Settings" aria-expanded="false" onclick="toggleFeedSettings(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><div class="viewtoggle" role="group" aria-label="View"><button id="vtFeed" onclick="setView('feed')" aria-label="信息流" title="信息流"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.4 9.1v5.8l4.9-2.9z" fill="currentColor" stroke="none"/></svg></button><button id="vtList" class="on" onclick="setView('list')" aria-label="卡片" title="卡片"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button><button id="vtMap" onclick="setView('map')" aria-label="地图" title="地图"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></button></div><label class="searchwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input type="search" id="searchBox" data-i18n-ph="searchPlaces" placeholder="搜索地点 / 国家 / 标签" aria-label="Search"></label>
-<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="soundBtn" aria-label="Video sound" title="Video sound" aria-pressed="true" onclick="toggleFeedSound(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"/><path class="snd-slash" d="m15 9.5 5 5m0-5-5 5"/></svg></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M7.5 4.5v2.2M5 11c.7-1.7 1.6-2.9 2.5-3.8.9.9 1.8 2.1 2.5 3.8M7.5 7.2V14"/><path d="M12.5 20l3.7-8.5L19.9 20M14.2 16.6h3.9"/></svg><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
+<label class="sortwrap"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v13M4 14l3 3 3-3"/><path d="M17 20V7M14 10l3-3 3 3"/></svg><select id="sortSel" aria-label="Sort"><option value="cost" data-i18n="sortCost">按月成本</option><option value="freedom" data-i18n="freedom">按自由时长</option><option value="name">A–Z</option></select></label><button class="feed-top-btn" id="soundBtn" aria-label="Video sound" title="Video sound" aria-pressed="true" onclick="toggleFeedSound(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="snd-waves" d="M15 9.5a4 4 0 0 1 0 5M17.5 7a7.5 7.5 0 0 1 0 10"/><path class="snd-slash" d="m15 9.5 5 5m0-5-5 5"/></svg></button><button id="langBtn" aria-label="Language" title="Language" aria-haspopup="listbox" aria-expanded="false" onclick="toggleLangPop(event)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 4.5h8M7.5 4.5v2.2M5 11c.7-1.7 1.6-2.9 2.5-3.8.9.9 1.8 2.1 2.5 3.8M7.5 7.2V14"/><path d="M12.5 20l3.7-8.5L19.9 20M14.2 16.6h3.9"/></svg><span class="lc" id="langBtnCode">EN</span></button><button class="feed-top-btn" id="feedSearchBtn" aria-label="Search" aria-expanded="false" onclick="toggleFeedSearch(event)"><span id="searchCountBadge" hidden aria-hidden="true"></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button></div>
 <div id="langPop" role="listbox" aria-label="Language"></div><main id="main" tabindex="-1"><div id="worldMap" role="application" aria-label="Map"><div class="map-ph" id="mapPh">地图按需加载…</div></div><section id="tagPanel" aria-label="Tags"><div class="tag-head"><span class="th-title"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"/></svg><span id="tagTitle">筛选</span></span><span class="spacer"></span><button class="tag-toggle" id="tagToggle" aria-expanded="false" onclick="toggleTags()"></button></div><div id="tagBody"><div class="tag-row" aria-hidden="true"><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span><span class="tag" style="opacity:.45">······</span></div></div></section><section id="feed" aria-label="Feed"><div class="feed-empty" aria-hidden="true"></div></section><section id="feedResults" hidden aria-label="Search results"><div class="fr-head"><span class="fr-count" id="frCount"></span><span class="spacer"></span><button class="tag" onclick="resetFilters()" id="frReset"></button></div><div class="grid fr-grid" id="frGrid"></div></section><section class="grid" id="grid" aria-live="off" aria-busy="true"><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article><article class="skel" aria-hidden="true"><div class="ph"></div><div class="ln"></div><div class="ln s"></div></article></section>
 <!-- NOSCRIPT:START generated by build-seo.py 2026-12-26 -->
 <noscript><section aria-label="About the Low-Cost Living Atlas">
@@ -1367,7 +1376,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261228c</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><div id="verBadge" aria-hidden="true">v20261228d</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1869,6 +1878,85 @@ addEventListener('message',e=>{
   if(fr.contentWindow===e.source){
    const slide=fr.closest('.feed-slide');
    if(slide&&typeof v.currentTime==='number')slide.dataset.t=v.currentTime;}});});
+
+// v20261228d (Jack): desktop wheel = ONE place per scroll gesture.
+// Lock after a step until the wheel goes quiet (trackpad inertia /
+// mouse notch bursts must not skip several places).
+let _wheelLock=false,_wheelAcc=0,_wheelAccX=0,_wheelQuiet=null,_wheelLockAt=0;
+function _wheelStep(e){
+ if(viewMode!=='feed'||(typeof _feedCovered==='function'&&_feedCovered()))return false;
+ e.preventDefault();
+ if(typeof _unlockSound==='function')_unlockSound();
+ const now=Date.now();
+ if(_wheelLock){
+  // extend lock while inertia keeps arriving, but cap at 900ms
+  clearTimeout(_wheelQuiet);
+  _wheelQuiet=setTimeout(()=>{_wheelLock=false;_wheelAcc=0;_wheelAccX=0;},
+   Math.max(60,Math.min(240,900-(now-_wheelLockAt))));
+  return true;}
+ const norm=v=>e.deltaMode===1?v*33:e.deltaMode===2?v*innerHeight:v;
+ const dy=norm(e.deltaY||0),dx=norm(e.deltaX||0);
+ if(Math.abs(dx)>Math.abs(dy)*1.4){_wheelAccX+=dx;_wheelAcc=0;}
+ else{_wheelAcc+=dy;_wheelAccX=0;}
+ const fire=(dir,horiz)=>{
+  _wheelLock=true;_wheelLockAt=Date.now();_wheelAcc=0;_wheelAccX=0;
+  clearTimeout(_wheelQuiet);
+  _wheelQuiet=setTimeout(()=>{_wheelLock=false;},520);
+  if(horiz){if(_feedList.length)feedPhoto(_feedList[_feedIdx],dir);}
+  else if(typeof feedGo==='function')feedGo(dir);};
+ if(Math.abs(_wheelAcc)>42)fire(_wheelAcc>0?1:-1,false);
+ else if(Math.abs(_wheelAccX)>42)fire(_wheelAccX>0?1:-1,true);
+ return true;}
+// v20261228d: mouse drag-scroll (desktop has no touch swipe). Axis
+// locks: horizontal drags slides, vertical drags the feed (feed only).
+function bindDragScroll(sc,opts){
+ if(!sc||sc._dragBound)return;sc._dragBound=true;
+ let down=false,x0=0,y0=0,sl0=0,st0=0,axis=null,moved=false,pid=null;
+ const feedEl=()=>document.getElementById('feed');
+ sc.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  if(e.target.closest('button,a,input,select,textarea'))return;
+  down=true;moved=false;axis=null;pid=e.pointerId;
+  x0=e.clientX;y0=e.clientY;sl0=sc.scrollLeft;
+  const f=feedEl();st0=f?f.scrollTop:0;
+ },{passive:true});
+ sc.addEventListener('pointermove',e=>{
+  if(!down||e.pointerId!==pid)return;
+  const dx=e.clientX-x0,dy=e.clientY-y0;
+  if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>7)
+   axis=(opts&&opts.vertical&&Math.abs(dy)>Math.abs(dx)*1.25)?'y':'x';
+  if(!axis)return;
+  moved=true;sc.classList.add('dragging');
+  try{sc.setPointerCapture(pid);}catch(err){}
+  e.preventDefault();
+  if(axis==='x')sc.scrollLeft=sl0-dx;
+  else{const f=feedEl();if(f)f.scrollTop=st0-dy;}
+ },{passive:false});
+ const end=e=>{
+  if(!down||(e.pointerId!==undefined&&e.pointerId!==pid))return;
+  down=false;sc.classList.remove('dragging');
+  if(!moved){axis=null;return;}
+  sc._suppressClickUntil=Date.now()+350;
+  if(axis==='x'&&sc.clientWidth){
+   let cur=Math.round(sc.scrollLeft/sc.clientWidth);
+   const was=+(sc.dataset.photo||((sc.closest('.feed-item')||{}).dataset||{}).photo||0);
+   const dx=e.clientX-x0;
+   if(cur===was&&Math.abs(dx)>56)cur+=dx<0?1:-1;
+   cur=Math.max(0,Math.min(sc.children.length-1,cur));
+   sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
+  }else if(axis==='y'){
+   const f=feedEl();if(f){const H=feedH(),dy=e.clientY-y0;
+    let idx=Math.round(f.scrollTop/H);
+    if(idx===_feedIdx&&Math.abs(dy)>56)idx+=dy<0?1:-1;
+    idx=Math.max(0,Math.min(_feedList.length-1,idx));
+    f.scrollTo({top:idx*H,behavior:_reduceMotion()?'auto':'smooth'});}}
+  axis=null;};
+ sc.addEventListener('pointerup',end,{passive:true});
+ sc.addEventListener('pointercancel',end,{passive:true});
+ sc.addEventListener('click',e=>{
+  if(sc._suppressClickUntil&&Date.now()<sc._suppressClickUntil){
+   e.preventDefault();e.stopPropagation();}},true);
+ sc.addEventListener('dragstart',e=>e.preventDefault());}
 function bindFeedTouch(slide,layer){
  let x0=0,y0=0,t0=0,axis=null,st0=0,sl0=0,wheelAcc=0,wheelAt=0,movedDist=0,downAt=0;
  const feed=()=>document.getElementById('feed');
@@ -1914,7 +2002,31 @@ function bindFeedTouch(slide,layer){
    sc.scrollTo({left:cur*sc.clientWidth,behavior:_reduceMotion()?'auto':'smooth'});
   }
   axis=null;};
- on('pointerdown',()=>{downAt=Date.now();},{passive:true});
+ on('pointerdown',e=>{downAt=Date.now();
+  if(e.pointerType==='mouse'&&e.button===0){
+   x0=e.clientX;y0=e.clientY;axis=null;movedDist=0;
+   const f=feed(),sc=photos();st0=f?f.scrollTop:0;sl0=sc?sc.scrollLeft:0;
+   e.currentTarget._mouseDrag=true;
+   try{e.currentTarget.setPointerCapture(e.pointerId);}catch(err){}}},{passive:true});
+ on('pointermove',e=>{
+  if(e.pointerType!=='mouse'||!e.currentTarget._mouseDrag)return;
+  const dx=e.clientX-x0,dy=e.clientY-y0;
+  movedDist=Math.max(movedDist,Math.abs(dx),Math.abs(dy));
+  if(!axis&&Math.max(Math.abs(dx),Math.abs(dy))>7)
+   axis=Math.abs(dy)>=Math.abs(dx)?'y':'x';
+  if(!axis)return;
+  e.preventDefault();
+  if(axis==='y'){const f=feed();if(f)f.scrollTop=st0-dy;}
+  else{const sc=photos();if(sc){sc.classList.add('dragging');sc.scrollLeft=sl0-dx;}}
+ },{passive:false});
+ const mouseEnd=e=>{
+  if(e.pointerType!=='mouse'||!e.currentTarget._mouseDrag)return;
+  e.currentTarget._mouseDrag=false;
+  const sc=photos();if(sc)sc.classList.remove('dragging');
+  if(movedDist>7)end({changedTouches:[{clientX:e.clientX,clientY:e.clientY}]});
+  axis=null;};
+ on('pointerup',mouseEnd,{passive:true});
+ on('pointercancel',mouseEnd,{passive:true});
  // v20261227ai: an edge-strip tap does nothing (no site pause, no
  // forwarded play/pause). Centre taps never reach here: they land in
  // the platform iframe and the platform handles them.
@@ -1922,14 +2034,7 @@ function bindFeedTouch(slide,layer){
  on('touchend',end,{passive:true});
  on('touchcancel',end,{passive:true});
  // Desktop: wheel over an iframe never reaches the feed either.
- on('wheel',e=>{
-  e.preventDefault();
-  if(typeof _unlockSound==='function')_unlockSound();
-  const now=Date.now();if(now-wheelAt>700)wheelAcc=0;wheelAt=now;
-  wheelAcc+=e.deltaY;
-  if(Math.abs(wheelAcc)>42){const dir=wheelAcc>0?1:-1;wheelAcc=0;
-   if(typeof feedGo==='function')feedGo(dir);}
- },{passive:false});}
+ on('wheel',e=>{_wheelStep(e);},{passive:false});}
 
 // v20261227ai: ttFeedTap/ttDetailTap removed. Platform clicks are the
 // platform's; the site only forwards swipes from the edge strips.
@@ -2174,6 +2279,7 @@ function bindCardCarousels(root){
     if(+sc.dataset.photo!==cur){sc.dataset.photo=cur;
      media.querySelectorAll('.card-dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));}
     cardLoadSlides(sc,cur);});},{passive:true});
+  bindDragScroll(sc,{});
   sc.addEventListener('pointerdown',e=>{x0=e.clientX;dragged=false;},{passive:true});
   sc.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>8)dragged=true;},{passive:true});
   media.addEventListener('click',e=>{
@@ -2299,13 +2405,17 @@ function feedItemHtml({p,i},idx,active){
  ((p.subTags&&p.subTags.length)?'<div class="feed-tags">'+p.subTags.slice(0,4).map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+
  '</div><span class="feed-hint" aria-hidden="true">'+dt('swipeHint')+'</span></article>';}
 // Horizontal photo swipe: load current +-1 slide, release the rest.
-function feedLoadSlides(item,cur){
+function feedLoadSlides(item,cur,radius){
+ // v20261228d (Jack): within +-5 places loaded state is RETAINED --
+ // never release an already-loaded image there; only beyond +-5.
  const sc=item.querySelector('.feed-photos');if(!sc)return;
+ const dist=Math.abs((+item.dataset.idx||0)-_feedIdx);
+ const r=radius===undefined?1:radius;
  [...sc.children].forEach((slide,j)=>{
   const img=slide.querySelector('img');if(!img)return;
-  if(Math.abs(j-cur)<=1){
+  if(Math.abs(j-cur)<=r){
    if(img.dataset.src){img.src=img.dataset.src;img.removeAttribute('data-src');}
-  }else if(img.src&&!/^data:/.test(img.src)){
+  }else if(dist>5&&img.src&&!/^data:/.test(img.src)){
    img.dataset.src=img.src;img.removeAttribute('src');img.classList.remove('ld');}});}
 function feedSyncPhoto(item){
  const sc=item.querySelector('.feed-photos');if(!sc||!sc.clientWidth)return;
@@ -2342,10 +2452,12 @@ function feedPauseIconSync(item){
 function feedBindItem(item){
  // Neighbours beyond +-1 stay lightweight (no image loads) but remain in
  // DOM so mounted players keep state within the +-5 retention window.
- if(Math.abs(+item.dataset.idx-_feedIdx)<=1){
-  feedLoadSlides(item,+(item.dataset.photo||0));
+ const _d0=Math.abs(+item.dataset.idx-_feedIdx);
+ if(_d0<=5){
+  feedLoadSlides(item,+(item.dataset.photo||0),_d0===0?2:_d0<=2?1:0);
   item.querySelectorAll('img[data-wiki]').forEach(img=>loadCover(img));}
  const sc=item.querySelector('.feed-photos');
+ if(sc)bindDragScroll(sc,{vertical:true});
  if(sc&&!sc._bound){sc._bound=true;
   if(sc.children.length>1){let tick=false;
    sc.addEventListener('scroll',()=>{if(!tick){tick=true;
@@ -2381,13 +2493,15 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
   const after=[...feed.querySelectorAll('.feed-item')].find(it=>+it.dataset.idx>k);
   feed.insertBefore(item,after||bot);}
  feed.querySelectorAll('.feed-item').forEach(it=>{
-  if(Math.abs(+it.dataset.idx-_feedIdx)<=1)feedLoadSlides(it,+(it.dataset.photo||0));});
+  const d=Math.abs(+it.dataset.idx-_feedIdx);
+  if(d<=5)feedLoadSlides(it,+(it.dataset.photo||0),d===0?2:d<=2?1:0);});
  top.style.height=(lo*H)+'px';
  bot.style.height=((_feedList.length-1-hi)*H)+'px';
  const target=_feedIdx*H;
  if(Math.abs(feed.scrollTop-target)>2&&!feed._settling)feed.scrollTop=target;
  feedSyncVideo();
  if(!_feedScrollBound){_feedScrollBound=true;let tick=false;
+  feed.addEventListener('wheel',e=>{_wheelStep(e);},{passive:false});
   feed.addEventListener('scroll',()=>{if(tick||viewMode!=='feed')return;tick=true;
    requestAnimationFrame(()=>{tick=false;
     const H2=feedH(),pos=feed.scrollTop/H2,idx=Math.round(pos);
@@ -2409,7 +2523,7 @@ function _feedForceRefresh(){const f=$('#feed');if(!f)return;
  // Rebuild neighbours always; rebuild current only if media data arrived
  // after it was built (cover priority) and user is still on slide 0.
  f.querySelectorAll('.feed-item').forEach(it=>{
-  if(it.querySelector('iframe.social-frame')||it.querySelector('video[src]')){it.dataset.mediaSig=feedMediaSig();return;}
+  if(it.querySelector('iframe.social-frame')||it.querySelector('video[src]')||it.querySelector('img[src]')){it.dataset.mediaSig=feedMediaSig();return;} // v20261228d retain loaded within +-5
   const cur=+it.dataset.idx===_feedIdx;
   if(!cur||(+it.dataset.mediaSig!==feedMediaSig()&&+(it.dataset.photo||0)===0)){
    feedReleaseItem(it);it.remove();}});
@@ -2627,7 +2741,10 @@ function _frameSound(fr){
    // (feedSyncVideo), so it never occupies the sound channel.
    const wantMuted=on?'0':'1';
    if(_isActiveFrame(fr)){
-    if(fr.dataset.biliMuted!==wantMuted
+    if(fr.closest('.feed-slide')&&fr.dataset.biliStarted==='1'){
+     // v20261228d retain loaded Bili; volume via best-effort messages
+     try{fr.contentWindow.postMessage({cmd:'callPlayer',args:[wantMuted==='0'?'unmute':'mute'],id:Date.now()},'https://player.bilibili.com');}catch(e){}}
+    else if(fr.dataset.biliMuted!==wantMuted
        &&Date.now()-(+fr.dataset.biliReloadAt||0)>3000){
      const slide=fr.closest('.feed-slide');
      fr.dataset.biliReloadAt=Date.now();fr.dataset.biliMuted=wantMuted;
@@ -2646,12 +2763,18 @@ function _frameSound(fr){
    // No API: a non-visible / non-owner Douyin can only release the
    // sound channel by unmounting. A just-mounted one in the preload
    // margin (partially approaching, no other owner) may stay.
-   if(!_isActiveFrame(fr)&&(_visRatio(fr)===0||document.hidden
+   const _fi=fr.closest('.feed-item');
+   const _inKeep=_fi&&Math.abs(+_fi.dataset.idx-_feedIdx)<=5&&viewMode==='feed'
+    &&!document.hidden&&!_commentsOpen()&&!_dockOpen()&&!_detailOpen();
+   if(!_isActiveFrame(fr)&&!_inKeep&&(_visRatio(fr)===0||document.hidden
        ||_commentsOpen()||(_dockOpen()&&!fr.closest('#agentDock'))
        ||(!_detailOpen()&&!!fr.closest('#sheet'))
        ||!!_activeFrame||!!_activeVideo
        ||!!_currentFeedFrame()))
-    _hardSilenceFrame(fr);}
+    _hardSilenceFrame(fr);
+   else if(!_isActiveFrame(fr)&&_inKeep){
+    try{fr.contentWindow.postMessage({type:'pause'},'https://open.douyin.com');
+     fr.contentWindow.postMessage({type:'mute'},'https://open.douyin.com');}catch(e){}}}
  }catch(e){}}
 function embedSound(slide){
  const fr=slide.querySelector('iframe.social-frame');if(fr)_frameSound(fr);}
@@ -2794,27 +2917,10 @@ function feedSyncVideo(){
     if(mounted){const _fr=slide.querySelector('iframe.social-frame');
      if(kind==='tiktok'&&_fr){
       _fr.dataset.ttResetAt=Date.now();_fr.dataset.ttResumeN=0;}
-     if(kind==='bili'&&_fr&&_fr.dataset.biliStarted!=='1'){
-      const _t0=Math.floor(+_fr.dataset.biliAccum||0);
-      _fr.dataset.biliStarted='1';_fr.dataset.biliWasCur='0';
-      _fr.dataset.biliCurAt=Date.now();
-      try{_fr.dataset.biliMuted=_soundEffective()?'0':'1';_fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)
-        +(_t0>3?'&t='+_t0:'');}catch(e){}}
-     else if(kind==='bili'&&_fr&&_fr.dataset.biliWasCur==='1'
-        &&Date.now()-(+_fr.dataset.biliAwayAt||0)>1500){
-      // v20261227ak: Bilibili has NO postMessage control API at all
-      // (verified in player core/wplayer JS: no callPlayer, no
-      // message listener) and its mobile player pauses off-screen,
-      // so returning never resumed (Jack). Only resume route is a
-      // soft reload of the same iframe with autoplay=true&muted=true
-      // + t=<estimated position> + fjw memory. Other platforms keep
-      // the retained no-reload behaviour.
-      const _t=Math.floor(+_fr.dataset.biliAccum||0);
-      _fr.dataset.biliWasCur='0';_fr.dataset.biliStarted='1';_fr.dataset.biliCurAt=Date.now();
-      try{_fr.dataset.biliMuted=_soundEffective()?'0':'1';_fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)
-        +(_t>3?'&t='+_t:'');}catch(e){}}
-     else if(kind==='bili'&&_fr&&!_fr.dataset.biliCurAt)
-      _fr.dataset.biliCurAt=Date.now();
+     // v20261228d (Jack): Bili iframe retained within +-5, no reload
+     // on leave/return; best-effort play/pause messages only.
+     if(kind==='bili'&&_fr){_fr.dataset.biliStarted='1';
+      _fr.dataset.biliWasCur='0';_fr.dataset.biliCurAt=Date.now();}
      // v20261227ak: play is retried, not sent once -- a player that
      // was preloaded/paused off-screen may miss the first command.
      // Platform-side user pause is cleared on swipe-away (below), so
@@ -2839,7 +2945,7 @@ function feedSyncVideo(){
     // v20261227an (Jack): Douyin has no pause/mute API, so a
     // non-current (invisible) Douyin must unmount to release the
     // sound channel; returning remounts it. Never preload it.
-    if(kind==='douyin'){if(mounted)unmountFeedEmbed(slide);return;}
+    if(kind==='douyin'){if(mounted){embedControl(slide,'pause');embedSound(slide);}return;} // v20261228d retain mounted within +-5, never preload
     if(!mounted&&_near)mountFeedEmbed(slide);
     if(mounted||_near){
      const _fr=slide.querySelector('iframe.social-frame');
@@ -2850,13 +2956,7 @@ function feedSyncVideo(){
         +(Date.now()-(+_fr.dataset.biliCurAt))/1000;
        _fr.dataset.biliCurAt='';_fr.dataset.biliWasCur='1';
        _fr.dataset.biliStarted='0';
-       _fr.dataset.biliAwayAt=Date.now();
-       // No pause API: reload paused at estimated position so the
-       // non-current Bili truly stops; return reloads autoplay.
-       try{const _tp=Math.floor(+_fr.dataset.biliAccum||0);
-        _fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)
-         .replace('autoplay=true','autoplay=false')
-         +(_tp>3?'&t='+_tp:'');}catch(e){}}}
+       _fr.dataset.biliAwayAt=Date.now();}}
      embedControl(slide,'pause');embedSound(slide);
      // Pause retries: a just-mounted neighbour may miss the first
      // pause; re-pause only while it is still non-current.
@@ -2906,6 +3006,7 @@ async function renderGrid(){
  if(seq!==_computeSeq)return; // stale result, newer render in flight
  const list=raw.map(x=>({p:PLACES[x.i],i:x.i}));
  $('#hint').textContent=t('placesCount',{n:list.length});
+ window._resultCount=list.length;if(typeof syncFilterDot==='function')syncFilterDot();
  _gridList=list;_feedList=feedOrdered(list);
  if(_pendingFeedSlug){const k=_feedList.findIndex(x=>placeSlug(x.p)===_pendingFeedSlug);
   if(k>=0)_feedIdx=k;_pendingFeedSlug=null;}
@@ -3293,6 +3394,7 @@ document.addEventListener('keydown',e=>{
  if(viewMode!=='feed'||$('#overlay').style.display==='block'||$('#commentOverlay').style.display==='block')return;
  const tag=(e.target&&e.target.tagName)||'';
  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+ if(e.repeat&&(e.key.startsWith('Arrow')||e.key.startsWith('Page'))){e.preventDefault();return;}
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault();if(_feedList.length)feedPhoto(_feedList[_feedIdx],e.key==='ArrowRight'?1:-1);return;}
  if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='PageDown'||e.key==='PageUp'){
@@ -3986,7 +4088,14 @@ document.addEventListener('click',e=>{const pop=document.getElementById('langPop
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const pop=document.getElementById('langPop');
  if(pop)pop.classList.remove('open');}});
 window.syncFilterDot=function(){const d=document.getElementById('filterDot');
- if(d)d.hidden=!(activeFacet!=='all'||query);};
+ const active=!!(activeFacet!=='all'||query);
+ if(d)d.hidden=!active;
+ const b=document.getElementById('searchCountBadge');
+ if(b){const n=window._resultCount;
+  b.hidden=!(active&&typeof n==='number');
+  if(!b.hidden)b.textContent=n>99?'99+':String(n);
+  const btn=document.getElementById('feedSearchBtn');
+  if(btn)btn.setAttribute('aria-label',active&&typeof n==='number'?('Search, '+n+' results'):'Search');}};
 window.toggleFilter=function(focusSearch,ev){if(ev)ev.stopPropagation();const b=document.body.classList.toggle('filter-open');
  document.body.classList.remove('feed-settings-open');
  const el=$('#filterBtn');if(el)el.setAttribute('aria-expanded',b);
