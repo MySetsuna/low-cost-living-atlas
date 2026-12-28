@@ -1381,7 +1381,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><button id="suggestFab" onclick="openSuggest(event)" aria-label="Suggest a place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><path d="M12 7v6M9 10h6"/></svg><span id="suggestFabTx">Suggest a place</span></button><div id="verBadge" aria-hidden="true">v20261228f</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><button id="suggestFab" onclick="openSuggest(event)" aria-label="Suggest a place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><path d="M12 7v6M9 10h6"/></svg><span id="suggestFabTx">Suggest a place</span></button><div id="verBadge" aria-hidden="true">v20261228g</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -1871,10 +1871,39 @@ function embedControl(slide,action){
    harmless best-effort only, resume uses soft reload in feedSync. */
    fr.contentWindow.postMessage({cmd:'callPlayer',args:[action],id:Date.now()},'https://player.bilibili.com');
    fr.contentWindow.postMessage({eventName:action},'https://player.bilibili.com');}
-  // Douyin: no documented control API at all; the retained iframe
-  // itself preserves the loaded state (v20261227aj: never unmount
-  // within +-5, so returning never reloads).
+  else if(kind==='douyin'){/* no documented API; best-effort only,
+   guaranteed pause is suspendFeedEmbed below (v20261228g). */
+   fr.contentWindow.postMessage({type:action},'https://open.douyin.com');
+   fr.contentWindow.postMessage({eventName:action},'https://open.douyin.com');}
  }catch(e){}}
+// v20261228g (Jack): retain +-5 loaded state BUT a video swiped away
+// must PAUSE, and the current one must play. YouTube/TikTok/native
+// have real pause APIs. Douyin/Bilibili have NO documented pause/mute
+// API, so a started player kept sounding off-screen when retained.
+// Guaranteed pause for those two: keep the iframe element, wrapper
+// and touch layer mounted in place (never unmount within +-5), but
+// suspend its src to about:blank; on return restore the player src
+// (Bilibili resumes at the tracked position via &t=, Douyin restarts
+// its short clip). Pause/silence wins over live-state retention.
+function suspendFeedEmbed(slide){
+ const fr=slide&&slide.querySelector('iframe.social-frame');
+ if(!fr||fr.dataset.suspended==='1')return;
+ fr.dataset.liveSrc=fr.src;fr.dataset.suspended='1';
+ try{fr.src='about:blank';}catch(e){}}
+function resumeFeedEmbed(slide){
+ const fr=slide&&slide.querySelector('iframe.social-frame');
+ if(!fr||fr.dataset.suspended!=='1')return false;
+ fr.dataset.suspended='0';
+ const kind=slide.dataset.kind,id=slide.dataset.id;let src='';
+ const snd=(typeof _soundEffective==='function'&&_soundEffective());
+ if(kind==='bili'){src=feedEmbedSrc('bili',id,slide);
+  const t=Math.floor(+fr.dataset.biliAccum||0);if(t>3)src+='&t='+t;
+  fr.dataset.biliStarted='1';fr.dataset.biliWasCur='0';
+  fr.dataset.biliCurAt=Date.now();fr.dataset.biliMuted=snd?'0':'1';}
+ else if(kind==='douyin')src=douyinSrc(id).replace('muted=1','muted='+(snd?'0':'1'));
+ else src=fr.dataset.liveSrc||'';
+ if(src)fr.src=src;
+ return true;}
 addEventListener('message',e=>{
  if(e.origin!=='https://www.tiktok.com'||!e.data||!e.data['x-tiktok-player'])return;
  if(e.data.type!=='onCurrentTime')return;
@@ -2052,7 +2081,7 @@ function unmountFeedEmbed(slide){
 window.playFeedEmbed=function(btn,ev){if(ev)ev.stopPropagation();if(typeof _unlockSound==='function')_unlockSound();
  const slide=btn.closest('.feed-slide');if(!slide)return;
  const item=slide.closest('.feed-item');if(item)item.dataset.userPaused='0';
- mountFeedEmbed(slide);};
+ if(!resumeFeedEmbed(slide))mountFeedEmbed(slide);};
 function socialFrameSrc(kind,id){return kind==='douyin'
  ?douyinSrc(id)
  :tiktokSrc(id);}
@@ -2476,6 +2505,23 @@ function feedMakeItem(k){
 // No-flash: recycle existing item nodes; only edge items are created/removed.
 // Current item node (and its decoded image) is never re-created on settle,
 // scrollTop is not reset when it already matches.
+let _feedSettleT=null;
+// v20261228g: pause the leaving item as soon as the swipe/wheel/drag
+// is clearly leaving it, not only after snap settle -- otherwise the
+// old video keeps playing over the new current one during transition.
+function _pauseLeavingFeed(){
+ const item=document.querySelector('.feed-item[data-idx="'+_feedIdx+'"]');
+ if(!item)return;
+ item.querySelectorAll('.feed-photos>.feed-slide').forEach(slide=>{
+  const fr=slide.querySelector('iframe.social-frame');if(!fr)return;
+  fr.dataset.sitePaused='1';embedControl(slide,'pause');
+  if(slide.dataset.kind==='douyin')suspendFeedEmbed(slide);
+  if(slide.dataset.kind==='bili'&&fr.dataset.biliCurAt){
+   fr.dataset.biliAccum=(+fr.dataset.biliAccum||0)
+    +(Date.now()-(+fr.dataset.biliCurAt))/1000;
+   fr.dataset.biliCurAt='';fr.dataset.biliWasCur='1';
+   fr.dataset.biliStarted='0';suspendFeedEmbed(slide);}});
+ item.querySelectorAll('video').forEach(v=>{try{v.pause();v.muted=true;}catch(e){}});}
 function renderFeed(){const feed=$('#feed');if(!feed)return;
  if(!_feedList.length){feed.innerHTML='<div class="feed-empty">'+t('noResults')+'<br><button class="tag" onclick="resetFilters()">'+t('resetFilters')+'</button></div>';return;}
  _feedIdx=Math.max(0,Math.min(_feedList.length-1,_feedIdx));
@@ -2510,6 +2556,9 @@ function renderFeed(){const feed=$('#feed');if(!feed)return;
   feed.addEventListener('scroll',()=>{if(tick||viewMode!=='feed')return;tick=true;
    requestAnimationFrame(()=>{tick=false;
     const H2=feedH(),pos=feed.scrollTop/H2,idx=Math.round(pos);
+    if(Math.abs(pos-_feedIdx)>0.35)_pauseLeavingFeed();
+    clearTimeout(_feedSettleT);
+    _feedSettleT=setTimeout(()=>{if(viewMode==='feed')feedSyncVideo();},220);
     if(idx!==_feedIdx&&Math.abs(pos-idx)<0.06&&idx>=0&&idx<_feedList.length){
      _feedIdx=idx;feed._settling=true;renderFeed();feed._settling=false;_routeActive=true;syncRoute(false);}});},{passive:true});
   let rzT=null;
@@ -2759,6 +2808,15 @@ function _frameSound(fr){
       try{fr.src=feedEmbedSrc('bili',slide.dataset.id,slide)+(_t>3?'&t='+_t:'');}catch(e){}}
      else{try{fr.src=fr.src.replace(/muted=(true|false)/,'muted='+(wantMuted==='0'?'false':'true'))
        .replace('autoplay=false','autoplay=true');}catch(e){}}}}
+   else if(fr.closest('.feed-slide')
+       &&(fr.dataset.biliWasCur==='1'||document.hidden||_feedCovered())){
+    // v20261228g: started Bili swiped away / covered / hidden must
+    // actually stop, not keep playing retained. Suspend in place.
+    if(fr.dataset.biliCurAt){fr.dataset.biliAccum=(+fr.dataset.biliAccum||0)
+      +(Date.now()-(+fr.dataset.biliCurAt))/1000;fr.dataset.biliCurAt='';
+     fr.dataset.biliWasCur='1';fr.dataset.biliStarted='0';}
+    if(typeof suspendFeedEmbed==='function')
+     suspendFeedEmbed(fr.closest('.feed-slide'));}
    else if(!fr.closest('.feed-slide')
        &&(fr.dataset.biliMuted==='0'||_visRatio(fr)===0||document.hidden
           ||_commentsOpen()||(_dockOpen()&&!fr.closest('#agentDock'))
@@ -2771,15 +2829,17 @@ function _frameSound(fr){
    const _fi=fr.closest('.feed-item');
    const _inKeep=_fi&&Math.abs(+_fi.dataset.idx-_feedIdx)<=5&&viewMode==='feed'
     &&!document.hidden&&!_commentsOpen()&&!_dockOpen()&&!_detailOpen();
-   if(!_isActiveFrame(fr)&&!_inKeep&&(_visRatio(fr)===0||document.hidden
+   if(!_isActiveFrame(fr)&&fr.closest('.feed-slide')){
+    // v20261228g: no pause API -- suspend src in place (iframe kept)
+    // so it truly stops; resumeFeedEmbed restores it on return.
+    if(typeof suspendFeedEmbed==='function')
+     suspendFeedEmbed(fr.closest('.feed-slide'));}
+   else if(!_isActiveFrame(fr)&&!_inKeep&&(_visRatio(fr)===0||document.hidden
        ||_commentsOpen()||(_dockOpen()&&!fr.closest('#agentDock'))
        ||(!_detailOpen()&&!!fr.closest('#sheet'))
        ||!!_activeFrame||!!_activeVideo
        ||!!_currentFeedFrame()))
-    _hardSilenceFrame(fr);
-   else if(!_isActiveFrame(fr)&&_inKeep){
-    try{fr.contentWindow.postMessage({type:'pause'},'https://open.douyin.com');
-     fr.contentWindow.postMessage({type:'mute'},'https://open.douyin.com');}catch(e){}}}
+    _hardSilenceFrame(fr);}
  }catch(e){}}
 function embedSound(slide){
  const fr=slide.querySelector('iframe.social-frame');if(fr)_frameSound(fr);}
@@ -2920,6 +2980,15 @@ function feedSyncVideo(){
       &&it.dataset.userPaused!=='1'){
     // Swipe-to-play; returning to a retained player resumes in place.
     if(mounted){const _fr=slide.querySelector('iframe.social-frame');
+     resumeFeedEmbed(slide); // v20261228g: restore suspended Douyin/Bili
+     if(kind==='bili'&&_fr&&_fr.dataset.biliStarted!=='1'
+        &&_fr.dataset.suspended!=='1'){
+      // Preloaded paused (autoplay=false) and never started: callPlayer
+      // play is not guaranteed, so first activation loads autoplay src.
+      _fr.dataset.biliStarted='1';_fr.dataset.biliWasCur='0';
+      _fr.dataset.biliCurAt=Date.now();
+      _fr.dataset.biliMuted=_soundEffective()?'0':'1';
+      try{_fr.src=feedEmbedSrc('bili',slide.dataset.id,slide);}catch(e){}}
      if(kind==='tiktok'&&_fr){
       _fr.dataset.ttResetAt=Date.now();_fr.dataset.ttResumeN=0;}
      // v20261228d (Jack): Bili iframe retained within +-5, no reload
@@ -2950,7 +3019,7 @@ function feedSyncVideo(){
     // v20261227an (Jack): Douyin has no pause/mute API, so a
     // non-current (invisible) Douyin must unmount to release the
     // sound channel; returning remounts it. Never preload it.
-    if(kind==='douyin'){if(mounted){embedControl(slide,'pause');embedSound(slide);}return;} // v20261228d retain mounted within +-5, never preload
+    if(kind==='douyin'){if(mounted){embedControl(slide,'pause');suspendFeedEmbed(slide);}return;} // v20261228g retain iframe within +-5 but suspend src so it pauses; never preload
     if(!mounted&&_near)mountFeedEmbed(slide);
     if(mounted||_near){
      const _fr=slide.querySelector('iframe.social-frame');
@@ -2963,6 +3032,8 @@ function feedSyncVideo(){
        _fr.dataset.biliStarted='0';
        _fr.dataset.biliAwayAt=Date.now();}}
      embedControl(slide,'pause');embedSound(slide);
+     if(kind==='bili'&&_fr&&_fr.dataset.biliWasCur==='1')
+      suspendFeedEmbed(slide); // v20261228g guarantee pause
      // Pause retries: a just-mounted neighbour may miss the first
      // pause; re-pause only while it is still non-current.
      [400,1200].forEach(ms=>setTimeout(()=>{
