@@ -387,6 +387,11 @@ body.chips-hidden #feed{height:calc(100dvh - var(--tbh,60px) - 82px)}
 .comment-head button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-width:42px;min-height:42px;cursor:pointer;font-size:15px}
 .giscus-note{font-size:12.5px;color:var(--muted);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
 .giscus-note a{color:var(--brand);font-weight:700}
+/* v20261228e (Jack): suggest-a-place FAB, cards+map only, never feed */
+#suggestFab{display:none;position:fixed;right:14px;bottom:calc(var(--dock-h) + 14px + env(safe-area-inset-bottom));z-index:2400;align-items:center;gap:7px;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:var(--brand,#2f7a4d);color:#fff;font:inherit;font-weight:800;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.32);cursor:pointer}
+#suggestFab .ic{width:22px;height:22px}
+body.view-list #suggestFab,body.view-map #suggestFab{display:inline-flex}
+body.view-feed #suggestFab{display:none!important}
 @media(min-width:760px){#feed{height:calc(100dvh - var(--tbh,64px) - 132px);border-radius:18px;margin-top:6px}body.chips-hidden #feed{height:calc(100dvh - var(--tbh,64px) - 88px)}.feed-info h3{font-size:36px}}
 
 /* ===== Round: fullscreen immersive feed, transparent top/bottom ===== */
@@ -1376,7 +1381,7 @@ not legal advice. Machine-readable data: <a href="places.json">places.json</a> �
 <h3>Which languages does the atlas support?</h3><p>14 interface languages: English, Simplified Chinese, Spanish, French, German, Portuguese, Japanese, Korean, Russian, Arabic, Hindi, Thai, Vietnamese and Indonesian. Place data is fully written in Chinese and English; other languages show the English data with a localized interface.</p>
 </section></noscript>
 <!-- NOSCRIPT:END -->
-</main><div id="verBadge" aria-hidden="true">v20261228d</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
+</main><button id="suggestFab" onclick="openSuggest(event)" aria-label="Suggest a place"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><path d="M12 7v6M9 10h6"/></svg><span id="suggestFabTx">Suggest a place</span></button><div id="verBadge" aria-hidden="true">v20261228e</div><footer><span data-i18n="footer">地图 © OpenStreetMap contributors（Leaflet 加载 OSM 瓦片）。封面图来自 Wikipedia/Wikimedia Commons 缩略图，许可见原图页；加载失败时用本地示意图。成本为公开资料估算区间，非官方统计，签证信息须核官方。</span></footer>
 <div id="agentDock" class="collapsed">
 <div id="dockPanel"><div class="dock-head"><button class="dock-icon" id="dockFull" aria-label="Fullscreen" onclick="toggleFull()"></button></div>
 <section class="hero-agent"><div class="hero-card">
@@ -3344,12 +3349,16 @@ const GISCUS={repo:'MySetsuna/low-cost-living-atlas',repoId:'R_kgDOWiOl_g',
  category:'General',categoryId:'DIC_kwDOWiOl_s4DOZj9'};
 let _commentTimer=null;
 function openComments(i,ev){if(ev)ev.stopPropagation();if(!booted)return;const p=PLACES[i];if(!p)return;
- const name=D.displayName(p,S.state.lang);
- const term=ckTerm(p);
+ openGiscus(dt('comments')+' · '+D.displayName(p,S.state.lang),dt('commentsNote'),ckTerm(p));}
+// v20261228e (Jack): user-suggested places, one shared giscus thread;
+// suggestions are researched/verified, added only if they fit the site criteria.
+function openSuggest(ev){if(ev)ev.stopPropagation();if(!booted)return;
+ openGiscus(dt('recommendPlace'),dt('recommendNote'),'suggest-a-place');}
+function openGiscus(title,note,term){
  const gLang=['zh-CN','en','es','fr','de','pt','ja','ko','ru','ar','hi','th','vi','id'].includes(S.state.lang)?S.state.lang:'en';
- $('#commentSheet').innerHTML='<div class="comment-head"><h3>'+dt('comments')+' · '+name+'</h3>'+
+ $('#commentSheet').innerHTML='<div class="comment-head"><h3>'+title+'</h3>'+
   '<button onclick="closeComments()" aria-label="'+dt('closeTx')+'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>'+
-  '<p class="giscus-note">'+dt('commentsNote')+'<br><span id="giscusStatus"></span>'+
+  '<p class="giscus-note">'+note+'<br><span id="giscusStatus"></span>'+
   '<a href="https://github.com/'+GISCUS.repo+'/discussions" target="_blank" rel="noopener">GitHub Discussions</a></p>'+
   '<div id="giscusZone"></div>';
  $('#commentOverlay').style.display='block';updatePageBack();
@@ -3976,6 +3985,7 @@ function applyI18n(){const lang=S.state.lang;
  syncLlmUI();$('#keyNote').textContent=at('keyNote');
  refreshDock();
  [['#vtFeed','feedView'],['#vtList','listView'],['#vtMap','mapView']].forEach(([sel,k])=>{const b=$(sel);if(b){b.setAttribute('aria-label',dt(k));b.title=dt(k);}});
+ const _sf=$('#suggestFab');if(_sf){_sf.setAttribute('aria-label',dt('recommendPlace'));$('#suggestFabTx').textContent=dt('recommendPlace');}
  setDock(dockState);}
 function syncSettingsUI(){$('#savings').value=Math.round(S.savingsIn()*100)/100;
  $('#currencySel').value=S.state.currency;syncLangBtn();
