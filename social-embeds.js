@@ -1,4 +1,4 @@
-// Curated public social posts (official embed/share only), refreshed 2026-12-27, rotation refresh 2026-12-28.
+// Curated public social posts (official embed/share only), refreshed 2026-12-27, rotation refresh 2026-12-28, 2026-12-31.
 // TikTok player/v1, Douyin open.douyin.com/player, X widgets, Telegram widget.
 // Newest first. Never fabricate; places without verified video keep search entry.
 window.AtlasSocialEmbeds={
@@ -798,6 +798,33 @@ window.AtlasSocialEmbeds={
     "id": "7616212328610041106",
     "title": "Har har Mahadev 🙏🏻🔱 #ghatsofvaranasi #gangaaarti #varanasi #banaras (@badal_rajput0)",
     "url": "https://www.tiktok.com/@badal_rajput0/video/7616212328610041106"
+   }
+  ]
+ },
+ "Chiang Rai": {
+  "tiktok": [
+   {
+    "date": "",
+    "title": "10 Magical Places in Chiang Mai and Chiang Rai (Blue Temple, White Temple, Wat Huay Pla Kang...)",
+    "url": "https://www.tiktok.com/@twotravelingsmiles/video/7581810768757165320"
+   }
+  ]
+ },
+ "Pushkar": {
+  "tiktok": [
+   {
+    "date": "",
+    "title": "Rajasthan route incl. Pushkar the rose garden (Bre | Travel Nurse)",
+    "url": "https://www.tiktok.com/@breterlop/video/7548171192885071117"
+   }
+  ]
+ },
+ "Yogyakarta": {
+  "tiktok": [
+   {
+    "date": "",
+    "title": "Ngamen bareng mas Nuwi (Fourtwnty) & Ariel (Noah) di Malioboro, Yogyakarta",
+    "url": "https://www.tiktok.com/@aloente/video/7596210265478221077"
    }
   ]
  }

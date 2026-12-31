@@ -1,4 +1,4 @@
-// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia. Expanded 2026-12-27, rotation refresh 2026-12-28 (gap places topped to 18 where Commons stock exists; Xianfeng/Tunchang exhausted). Key = PLACES[].nameEn. Each: {url(960px thumb),page(file page),title,license,artist}. UI ranks real life/nature/street first, maps/diagrams/logos last (mediaRank).
+// Low-Cost Atlas multi-photos, Wikimedia Commons/Wikipedia. Expanded 2026-12-27, rotation refresh 2026-12-28, 2026-12-31 (Yogyakarta topped to 18; Tunchang/Xianfeng Commons stock exhausted, rechecked). Key = PLACES[].nameEn. Each: {url(960px thumb),page(file page),title,license,artist}. UI ranks real life/nature/street first, maps/diagrams/logos last (mediaRank).
 window.AtlasPhotos={
  "Pushkar": [
   {
@@ -10284,6 +10284,48 @@ window.AtlasPhotos={
    "title": "Sawut yang mantap",
    "license": "CC BY 4.0",
    "artist": "Pinerineks"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Yogyakarta%2C_Indonesia_%28Unsplash%29.jpg/960px-Yogyakarta%2C_Indonesia_%28Unsplash%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta,_Indonesia_(Unsplash).jpg",
+   "title": "Yogyakarta, Indonesia (Unsplash)",
+   "license": "CC0",
+   "artist": "Andy Al Mesura gamminopantsu"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Jogja_Percussion.jpg/960px-Jogja_Percussion.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jogja_Percussion.jpg",
+   "title": "Jogja Percussion",
+   "license": "CC BY-SA 4.0",
+   "artist": "Fitria Nur Fajriyah Octaviana"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Yogyakarta_%2850779792122%29.jpg/960px-Yogyakarta_%2850779792122%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(50779792122).jpg",
+   "title": "Yogyakarta (50779792122)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Yogyakarta_%2850778930828%29.jpg/960px-Yogyakarta_%2850778930828%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(50778930828).jpg",
+   "title": "Yogyakarta (50778930828)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Yogyakarta_%2850184065836%29.jpg/960px-Yogyakarta_%2850184065836%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(50184065836).jpg",
+   "title": "Yogyakarta (50184065836)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Yogyakarta_%2850184065996%29.jpg/960px-Yogyakarta_%2850184065996%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yogyakarta_(50184065996).jpg",
+   "title": "Yogyakarta (50184065996)",
+   "license": "CC BY 2.0",
+   "artist": "Jorge Franganillo"
   }
  ],
  "Chiang Rai": [
@@ -10412,6 +10454,390 @@ window.AtlasPhotos={
    "title": "WhatCat Cafe, Tanalai Rd., Chiang Rai, Thailand",
    "license": "CC0",
    "artist": "Tree Lightbulb"
+  }
+ ],
+ "Malang": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Malang%2C_Malang_City%2C_East_Java%2C_Indonesia_-_panoramio_%282%29.jpg/960px-Malang%2C_Malang_City%2C_East_Java%2C_Indonesia_-_panoramio_%282%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang,_Malang_City,_East_Java,_Indonesia_-_panoramio_(2).jpg",
+   "title": "Malang, Malang City, East Java, Indonesia - panoramio (2)",
+   "license": "CC BY-SA 3.0",
+   "artist": "sugeng widodo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sarinah%2CMalang_-_panoramio.jpg/960px-Sarinah%2CMalang_-_panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sarinah,Malang_-_panoramio.jpg",
+   "title": "Sarinah,Malang - panoramio",
+   "license": "CC BY-SA 3.0",
+   "artist": "sugeng widodo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Malang%2C_Malang_City%2C_East_Java%2C_Indonesia_-_panoramio_%285%29.jpg/960px-Malang%2C_Malang_City%2C_East_Java%2C_Indonesia_-_panoramio_%285%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang,_Malang_City,_East_Java,_Indonesia_-_panoramio_(5).jpg",
+   "title": "Malang, Malang City, East Java, Indonesia - panoramio (5)",
+   "license": "CC BY-SA 3.0",
+   "artist": "sugeng widodo"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Malang_bird_market_04.jpg/960px-Malang_bird_market_04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_04.jpg",
+   "title": "Malang bird market 04",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Malang_bird_market_06.jpg/960px-Malang_bird_market_06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_06.jpg",
+   "title": "Malang bird market 06",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Malang_bird_market_05.jpg/960px-Malang_bird_market_05.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_05.jpg",
+   "title": "Malang bird market 05",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Malang_bird_market_10.jpg/960px-Malang_bird_market_10.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_10.jpg",
+   "title": "Malang bird market 10",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Malang_bird_market_11.jpg/960px-Malang_bird_market_11.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_11.jpg",
+   "title": "Malang bird market 11",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Malang_bird_market_12.jpg/960px-Malang_bird_market_12.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_12.jpg",
+   "title": "Malang bird market 12",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Malang_bird_market_13.jpg/960px-Malang_bird_market_13.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_13.jpg",
+   "title": "Malang bird market 13",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Malang_bird_market_14.jpg/960px-Malang_bird_market_14.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_14.jpg",
+   "title": "Malang bird market 14",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Malang_bird_market_18.jpg/960px-Malang_bird_market_18.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Malang_bird_market_18.jpg",
+   "title": "Malang bird market 18",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/River_in_Malang.jpg/960px-River_in_Malang.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:River_in_Malang.jpg",
+   "title": "River in Malang",
+   "license": "CC BY-SA 4.0",
+   "artist": "Christophe95"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/02_gang_kampung_Kayutangan_malam_hari.jpg/960px-02_gang_kampung_Kayutangan_malam_hari.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:02_gang_kampung_Kayutangan_malam_hari.jpg",
+   "title": "02 gang kampung Kayutangan malam hari",
+   "license": "CC BY 4.0",
+   "artist": "Annidafattiya"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Kedai_Namsun_di_Kayutangan_pada_malam_hari.jpg/960px-Kedai_Namsun_di_Kayutangan_pada_malam_hari.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kedai_Namsun_di_Kayutangan_pada_malam_hari.jpg",
+   "title": "Kedai Namsun di Kayutangan pada malam hari",
+   "license": "CC BY 4.0",
+   "artist": "Annidafattiya"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Deklik_di_Kayutangan.jpg/960px-Deklik_di_Kayutangan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Deklik_di_Kayutangan.jpg",
+   "title": "Deklik di Kayutangan",
+   "license": "CC BY 4.0",
+   "artist": "Annidafattiya"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Toko_Oen_Kayutangan%2C_Kota_Malang.jpg/960px-Toko_Oen_Kayutangan%2C_Kota_Malang.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toko_Oen_Kayutangan,_Kota_Malang.jpg",
+   "title": "Toko Oen Kayutangan, Kota Malang",
+   "license": "CC BY 4.0",
+   "artist": "Annidafattiya"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Wikimuda_Malang_Goes_To_Kayutangan_Heritadge_01.jpg/960px-Wikimuda_Malang_Goes_To_Kayutangan_Heritadge_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikimuda_Malang_Goes_To_Kayutangan_Heritadge_01.jpg",
+   "title": "Wikimuda Malang Goes To Kayutangan Heritadge 01",
+   "license": "CC BY 4.0",
+   "artist": "Rafliyan18"
+  }
+ ],
+ "Dharan": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Pindesori_2.jpg/960px-Pindesori_2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pindesori_2.jpg",
+   "title": "Pindesori 2",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kaji4creation"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Pindeshori.jpg/960px-Pindeshori.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pindeshori.jpg",
+   "title": "Pindeshori",
+   "license": "CC BY-SA 4.0",
+   "artist": "Kaji4creation"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/The_Litchi_Garden.jpg/960px-The_Litchi_Garden.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Litchi_Garden.jpg",
+   "title": "The Litchi Garden",
+   "license": "CC BY-SA 4.0",
+   "artist": "Prasanna 199651"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Maingate_Of_Pindeswari_Temple_Of_Dharan.jpg/960px-Maingate_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maingate_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "title": "Maingate Of Pindeswari Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Side_View_Of_Pindeswari_Temple_Of_Dharan.jpg/960px-Side_View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Side_View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "title": "Side View Of Pindeswari Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Panorama_View_Of_Pindeswari_Temple_Of_Dharan.jpg/960px-Panorama_View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panorama_View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "title": "Panorama View Of Pindeswari Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/View_Of_Pindeswari_Temple_Area_Of_Dharan.jpg/960px-View_Of_Pindeswari_Temple_Area_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:View_Of_Pindeswari_Temple_Area_Of_Dharan.jpg",
+   "title": "View Of Pindeswari Temple Area Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/View_Of_Pindeswari_Temple_Of_Dharan.jpg/960px-View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:View_Of_Pindeswari_Temple_Of_Dharan.jpg",
+   "title": "View Of Pindeswari Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Dantakali_Temple_As_Seen_Through_The_Main_Gate.jpg/960px-Dantakali_Temple_As_Seen_Through_The_Main_Gate.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_As_Seen_Through_The_Main_Gate.jpg",
+   "title": "Dantakali Temple As Seen Through The Main Gate",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Front_View_Of_Dantakali_Temple_Of_Dharan.jpg/960px-Front_View_Of_Dantakali_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Front_View_Of_Dantakali_Temple_Of_Dharan.jpg",
+   "title": "Front View Of Dantakali Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Side_View_Of_Dantakali_Temple_Of_Dharan.jpg/960px-Side_View_Of_Dantakali_Temple_Of_Dharan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Side_View_Of_Dantakali_Temple_Of_Dharan.jpg",
+   "title": "Side View Of Dantakali Temple Of Dharan",
+   "license": "CC BY-SA 4.0",
+   "artist": "Shalgina.dangi"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Pindeshwor_Temple-Dharan_07.jpg/960px-Pindeshwor_Temple-Dharan_07.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pindeshwor_Temple-Dharan_07.jpg",
+   "title": "Pindeshwor Temple-Dharan 07",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Pindeshwor_Temple-Dharan_32.jpg/960px-Pindeshwor_Temple-Dharan_32.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pindeshwor_Temple-Dharan_32.jpg",
+   "title": "Pindeshwor Temple-Dharan 32",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Dantakali_Temple_02.jpg/960px-Dantakali_Temple_02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_02.jpg",
+   "title": "Dantakali Temple 02",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Dantakali_Temple_01.jpg/960px-Dantakali_Temple_01.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_01.jpg",
+   "title": "Dantakali Temple 01",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Dantakali_Temple_03.jpg/960px-Dantakali_Temple_03.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_03.jpg",
+   "title": "Dantakali Temple 03",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Dantakali_Temple_04.jpg/960px-Dantakali_Temple_04.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_04.jpg",
+   "title": "Dantakali Temple 04",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dantakali_Temple_06.jpg/960px-Dantakali_Temple_06.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dantakali_Temple_06.jpg",
+   "title": "Dantakali Temple 06",
+   "license": "CC BY-SA 4.0",
+   "artist": "Bijay Shah"
+  }
+ ],
+ "Pleiku": [
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Pleiku.jpg/960px-Pleiku.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku.jpg",
+   "title": "Pleiku",
+   "license": "CC BY-SA 3.0",
+   "artist": "Jensre"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pleiku2.JPG/960px-Pleiku2.JPG",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku2.JPG",
+   "title": "Pleiku2",
+   "license": "CC BY-SA 3.0",
+   "artist": "[Tycho]"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Pleiku%2C_Vietnam_%28Unsplash_G-SCNTzpDEE%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_G-SCNTzpDEE%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_G-SCNTzpDEE).jpg",
+   "title": "Pleiku, Vietnam (Unsplash G-SCNTzpDEE)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Pleiku%2C_Vietnam_%28Unsplash_5em1lVBmvw8%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_5em1lVBmvw8%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_5em1lVBmvw8).jpg",
+   "title": "Pleiku, Vietnam (Unsplash 5em1lVBmvw8)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pleiku%2C_Vietnam_%28Unsplash_vxh9xLL8fIg%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_vxh9xLL8fIg%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_vxh9xLL8fIg).jpg",
+   "title": "Pleiku, Vietnam (Unsplash vxh9xLL8fIg)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Pleiku%2C_Vietnam_%28Unsplash_8yKRZzXh6kE%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_8yKRZzXh6kE%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_8yKRZzXh6kE).jpg",
+   "title": "Pleiku, Vietnam (Unsplash 8yKRZzXh6kE)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Pleiku%2C_Vietnam_%28Unsplash_mRib2jR4hzA%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_mRib2jR4hzA%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_mRib2jR4hzA).jpg",
+   "title": "Pleiku, Vietnam (Unsplash mRib2jR4hzA)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pleiku%2C_Vietnam_%28Unsplash_-A6-ifDOagI%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_-A6-ifDOagI%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_-A6-ifDOagI).jpg",
+   "title": "Pleiku, Vietnam (Unsplash -A6-ifDOagI)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tp._Pleiku%2C_Vietnam_%28Unsplash%29.jpg/960px-Tp._Pleiku%2C_Vietnam_%28Unsplash%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tp._Pleiku,_Vietnam_(Unsplash).jpg",
+   "title": "Tp. Pleiku, Vietnam (Unsplash)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Pleiku%2C_Vietnam_%28Unsplash_fRlfn1xDt2U%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_fRlfn1xDt2U%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_fRlfn1xDt2U).jpg",
+   "title": "Pleiku, Vietnam (Unsplash fRlfn1xDt2U)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pleiku%2C_Vietnam_%28Unsplash_2nPFjsFOuZ4%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_2nPFjsFOuZ4%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_2nPFjsFOuZ4).jpg",
+   "title": "Pleiku, Vietnam (Unsplash 2nPFjsFOuZ4)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Pleiku%2C_Vietnam_%28Unsplash_9EEaNlPFxkU%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_9EEaNlPFxkU%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_9EEaNlPFxkU).jpg",
+   "title": "Pleiku, Vietnam (Unsplash 9EEaNlPFxkU)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Pleiku%2C_Vietnam_%28Unsplash_CB8tGaFoW38%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_CB8tGaFoW38%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_CB8tGaFoW38).jpg",
+   "title": "Pleiku, Vietnam (Unsplash CB8tGaFoW38)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pleiku%2C_Vietnam_meditation_%28Unsplash%29.jpg/960px-Pleiku%2C_Vietnam_meditation_%28Unsplash%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_meditation_(Unsplash).jpg",
+   "title": "Pleiku, Vietnam meditation (Unsplash)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Tp._Pleiku%2C_Vietnam_%28Unsplash_R1Ku62Z7zqE%29.jpg/960px-Tp._Pleiku%2C_Vietnam_%28Unsplash_R1Ku62Z7zqE%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tp._Pleiku,_Vietnam_(Unsplash_R1Ku62Z7zqE).jpg",
+   "title": "Tp. Pleiku, Vietnam (Unsplash R1Ku62Z7zqE)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tp._Pleiku%2C_Vietnam_%28Unsplash_nsNLGLKiWm0%29.jpg/960px-Tp._Pleiku%2C_Vietnam_%28Unsplash_nsNLGLKiWm0%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tp._Pleiku,_Vietnam_(Unsplash_nsNLGLKiWm0).jpg",
+   "title": "Tp. Pleiku, Vietnam (Unsplash nsNLGLKiWm0)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pleiku%2C_Vietnam_%28Unsplash_nPWgj4NJ_Tg%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_nPWgj4NJ_Tg%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_nPWgj4NJ_Tg).jpg",
+   "title": "Pleiku, Vietnam (Unsplash nPWgj4NJ Tg)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pleiku%2C_Vietnam_%28Unsplash_kdXKXWt3-wY%29.jpg/960px-Pleiku%2C_Vietnam_%28Unsplash_kdXKXWt3-wY%29.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pleiku,_Vietnam_(Unsplash_kdXKXWt3-wY).jpg",
+   "title": "Pleiku, Vietnam (Unsplash kdXKXWt3-wY)",
+   "license": "CC0",
+   "artist": "Larm Rmah larm"
   }
  ]
 };

@@ -1,10 +1,25 @@
 {
  "name": "Low-Cost Living Atlas places",
  "url": "https://mysetsuna.github.io/low-cost-living-atlas/",
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "costBasis": "Frugal single person, long-term rent included, CNY/month, compiled from public sources Dec 2026. Estimates, not official statistics; verify locally.",
- "count": 83,
+ "count": 86,
  "places": [
+  {
+   "slug": "dharan",
+   "nameEn": "Dharan, Nepal",
+   "nameZh": "尼泊尔达兰",
+   "countryEn": "Koshi Province, Nepal",
+   "countryZh": "尼泊尔科西省",
+   "lat": 26.81,
+   "lng": 87.28,
+   "costMidCNYPerMonth": 1700,
+   "tagEn": "Gurkha foothill city",
+   "tagZh": "廓尔喀山麓城",
+   "featureEn": "A tidy grid city where the plains meet the Himalayan foothills, Gurkha recruiting heartland, home of grilled pork and tongba millet beer.",
+   "featureZh": "平原与喜马拉雅山麓交界的整洁网格城，廓尔喀兵源地，烤猪肉与tongba小米酒之乡。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/1"
+  },
   {
    "slug": "pushkar",
    "nameEn": "Pushkar, India",
@@ -18,7 +33,7 @@
    "tagZh": "圣湖小镇",
    "featureEn": "A vegetarian, alcohol-free town by a sacred lake, with yoga, cafes and dunes.",
    "featureZh": "圣湖边全素无酒小镇，瑜伽咖啡与沙丘。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-pushkar"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/2"
   },
   {
    "slug": "varanasi",
@@ -33,7 +48,7 @@
    "tagZh": "恒河圣城",
    "featureEn": "One of the world's cheapest big cities, where the ghats at dawn and dusk are daily life.",
    "featureZh": "全球最便宜的大城市之一，河坛晨昏即日常。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-varanasi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/3"
   },
   {
    "slug": "meizhou",
@@ -48,7 +63,7 @@
    "tagZh": "客家山城",
    "featureEn": "Everyday life in a Hakka old town plus single rooms for a few hundred yuan: a low-cost base in eastern Guangdong.",
    "featureZh": "客家老城生活气+几百元单间，是广东东部低成本安身点。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-meizhou"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/4"
   },
   {
    "slug": "mile-yunnan",
@@ -63,7 +78,7 @@
    "tagZh": "温泉暖冬",
    "featureEn": "A hot-spring and fruit city half an hour from Kunming by high-speed rail, with a real itemized economy-tier budget.",
    "featureZh": "昆明半小时高铁的温泉水果城，经济型账本有实测拆解。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-mile-yunnan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/5"
   },
   {
    "slug": "shaoguan",
@@ -78,7 +93,7 @@
    "tagZh": "粤北老工业城低租",
    "featureEn": "One of Guangdong's rent floors: old-town single rooms for a few hundred yuan, with convenient high-speed rail to Guangzhou and Changsha.",
    "featureZh": "广东租金地板之一，老城单间几百元，高铁去广州/长沙都方便。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-shaoguan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/6"
   },
   {
    "slug": "heyuan",
@@ -93,7 +108,7 @@
    "tagZh": "东江边客家城",
    "featureEn": "Between the Dongjiang River and Wanlu Lake, not far from Shenzhen/Huizhou yet keeping county-level rents.",
    "featureZh": "东江与万绿湖之间，离深圳/惠州不远却保持县级租金。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-heyuan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/7"
   },
   {
    "slug": "panzhihua-sichuan",
@@ -108,7 +123,7 @@
    "tagZh": "阳光暖冬",
    "featureEn": "A rare combination nationwide: warm winters for under ¥1,000 plus Grade III-A hospitals, with extremely low rents in older housing areas.",
    "featureZh": "全国少有的千元内暖冬+三甲配置，老房区房租极低。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-panzhihua-sichuan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/8"
   },
   {
    "slug": "danzhou",
@@ -123,7 +138,7 @@
    "tagZh": "海南西线低租",
    "featureEn": "Hainan's rent valley: Nada is real county-town living, while Ocean Flower Island studio flats are extremely cheap off-season but poorly served - choose one, do not mix them up.",
    "featureZh": "海南租金洼地：那大是真实县城生活，海花岛淡季开间极便宜但配套弱，二选一别混。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-danzhou"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/9"
   },
   {
    "slug": "tunchang-county",
@@ -138,7 +153,7 @@
    "tagZh": "中线山地县城",
    "featureEn": "True county-town prices on Hainan's central route: give up sea views for the lowest monthly cost and quiet.",
    "featureZh": "海南中线真县城价，放弃海景换最低月成本与安静。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-tunchang-county"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/10"
   },
   {
    "slug": "maoming",
@@ -153,7 +168,7 @@
    "tagZh": "粤西海边地级市",
    "featureEn": "Full prefecture-level-city amenities in western Guangdong with rents still in the few-hundred-yuan range, and the coast reachable in Dianbai.",
    "featureZh": "粤西地级市配套齐、租金仍在几百元档，海边在电白可达。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-maoming"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/11"
   },
   {
    "slug": "yunfu",
@@ -168,7 +183,7 @@
    "tagZh": "粤西山城石材城",
    "featureEn": "One of Guangdong's quietest prefecture-level cities, a mountain town on the Xi River with rents at the low end.",
    "featureZh": "广东最安静的地级市之一，西江边山城，租金低位。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-yunfu"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/12"
   },
   {
    "slug": "rishikesh",
@@ -183,7 +198,7 @@
    "tagZh": "瑜伽修行",
    "featureEn": "The yoga capital on the Ganges; its frugal tier is among the lowest in this set.",
    "featureZh": "恒河瑜伽之都，节俭档是全组最低之一。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-rishikesh"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/13"
   },
   {
    "slug": "lumbini",
@@ -198,7 +213,22 @@
    "tagZh": "佛陀诞生地",
    "featureEn": "An international monastery complex on the plain; meditation long-stays cost very little.",
    "featureZh": "平原上的国际寺院群，冥想长住成本极低。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-lumbini"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/14"
+  },
+  {
+   "slug": "malang",
+   "nameEn": "Malang, Indonesia",
+   "nameZh": "印度尼西亚玛琅",
+   "countryEn": "East Java, Indonesia",
+   "countryZh": "印度尼西亚东爪哇省",
+   "lat": -7.98,
+   "lng": 112.63,
+   "costMidCNYPerMonth": 2100,
+   "tagEn": "Cool university city",
+   "tagZh": "凉爽大学城",
+   "featureEn": "A rare cool university city in Java: rainbow kampungs, Dutch-era streets and bakso everywhere, gateway to Bromo and Batu.",
+   "featureZh": "爪哇少有的凉爽大学城，彩虹村、荷兰老街与满街bakso，Bromo与Batu的门户。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/15"
   },
   {
    "slug": "pu-er-yunnan",
@@ -213,7 +243,7 @@
    "tagZh": "茶咖双产地",
    "featureEn": "Home of Pu'er tea and a main Yunnan coffee region in one city: a slow 1,300 m highland town ringed by tea mountains and coffee estates.",
    "featureZh": "普洱茶原产地与云南咖啡主产区同城，1300米高原冬暖，茶山咖啡庄园环绕的慢城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/14"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/16"
   },
   {
    "slug": "qionghai",
@@ -228,7 +258,7 @@
    "tagZh": "万泉河畔县城",
    "featureEn": "Live in Jiaji, not Boao: everyday life on the Wanquan River plus trips to Boao for the sea, with rents clearly below the bay areas.",
    "featureZh": "住嘉积不住宅博鳌，万泉河日常+去博鳌看海，租金明显低于湾区。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-qionghai"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/17"
   },
   {
    "slug": "jieyang",
@@ -243,7 +273,7 @@
    "tagZh": "潮汕县城价",
    "featureEn": "Everyday Chaoshan eating on an urban-village rent, close to both Shantou and Chaozhou.",
    "featureZh": "用城中村租金吃潮汕日常，离汕头潮州都近。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-jieyang"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/18"
   },
   {
    "slug": "yangjiang",
@@ -258,7 +288,7 @@
    "tagZh": "粤西海边小城",
    "featureEn": "Elevator one-bedrooms commonly under ¥800: live in Jiangcheng, head to Hailing Island on weekends.",
    "featureZh": "电梯一房一厅普遍八百内，住江城、周末去海陵岛。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-yangjiang"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/19"
   },
   {
    "slug": "jingdezhen-jiangxi",
@@ -273,7 +303,7 @@
    "tagZh": "陶瓷手作",
    "featureEn": "Trade low rent for creative time; the Jingpiao community is unique in China.",
    "featureZh": "低房租换创作时间，景漂社区是国内独一份。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-jingdezhen-jiangxi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/20"
   },
   {
    "slug": "xianfeng-county-enshi",
@@ -288,7 +318,7 @@
    "tagZh": "山地县城",
    "featureEn": "Escape the summer heat at Enshi prefecture county-town prices, with Tujia-Miao market life.",
    "featureZh": "恩施州县城价避暑，土家苗乡集市生活。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-xianfeng-county-enshi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/21"
   },
   {
    "slug": "wenchang",
@@ -303,7 +333,7 @@
    "tagZh": "椰林海边小城",
    "featureEn": "Skip the sea-view bays and live in old Wencheng: coconut groves and laobacha daily life, with rents at the low end for Hainan's east coast.",
    "featureZh": "不追海景湾区、住文城老城，椰林与老爸茶日常，房租在海南东线属低位。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-wenchang"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/22"
   },
   {
    "slug": "ding-an-county",
@@ -318,7 +348,7 @@
    "tagZh": "海口后花园县城",
    "featureEn": "Close to Haikou yet at county-town prices; errands and healthcare can borrow Haikou, good for a trial stay in Hainan.",
    "featureZh": "离海口近却按县城价住，办事就医可借海口，适合试住海南。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-ding-an-county"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/23"
   },
   {
    "slug": "xingyi-guizhou",
@@ -333,7 +363,7 @@
    "tagZh": "峰林小城",
    "featureEn": "A low-cost small city beside Wanfenglin, with a real one-month ledger totalling ¥2,195.",
    "featureZh": "万峰林边的低物价小城，有整月2195元实测账本。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-xingyi-guizhou"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/24"
   },
   {
    "slug": "yogyakarta",
@@ -348,7 +378,22 @@
    "tagZh": "爪哇文化之都",
    "featureEn": "The cultural heart of Java and a university city, flanked by Borobudur and Prambanan, where angkringan night stalls feed you for pocket change.",
    "featureZh": "爪哇文化心脏与大学城，婆罗浮屠普兰巴南双世遗在侧，angkringan 夜摊几块钱吃饱。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/23"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/25"
+  },
+  {
+   "slug": "pleiku",
+   "nameEn": "Pleiku, Vietnam",
+   "nameZh": "越南波来古",
+   "countryEn": "Gia Lai Province, Vietnam",
+   "countryZh": "越南嘉莱省",
+   "lat": 13.98,
+   "lng": 108,
+   "costMidCNYPerMonth": 2300,
+   "tagEn": "Highland coffee city",
+   "tagZh": "高原咖啡城",
+   "featureEn": "Central Highlands coffee and tea city: Bien Ho crater lake, century-old pine road and Jrai gongs, with very few tourists.",
+   "featureZh": "中部高原的咖啡与茶山之城，火山湖Biển Hồ、百年松林与嘉莱族锣声，游客稀少。",
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/26"
   },
   {
    "slug": "shanwei",
@@ -363,7 +408,7 @@
    "tagZh": "粤东海边小城",
    "featureEn": "A seaside small city a high-speed rail ride from Shenzhen; living in the old urban streets costs half of Jin Ting Bay.",
    "featureZh": "高铁近深圳的海边小城，住城区老街比住金町湾便宜一半。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-shanwei"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/27"
   },
   {
    "slug": "chengmai-county",
@@ -378,7 +423,7 @@
    "tagZh": "海口西邻低租",
    "featureEn": "County-town prices right next to Haikou: Laocheng has the software-park crowd and amenities, Jinjiang is cheaper and more county-town.",
    "featureZh": "贴着海口住县城价，老城有软件园人群与配套，金江更便宜更县城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-chengmai-county"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/28"
   },
   {
    "slug": "dongfang-hainan",
@@ -393,7 +438,7 @@
    "tagZh": "西线干爽避寒",
    "featureEn": "For Sanya-latitude winter sun without Sanya prices, living in old Basuo town is the pragmatic answer.",
    "featureZh": "想要三亚纬度冬阳又付不起三亚价，住八所老城是务实解。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-dongfang-hainan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/29"
   },
   {
    "slug": "anshun-guizhou",
@@ -408,7 +453,7 @@
    "tagZh": "避暑山城",
    "featureEn": "Summer-escape climate plus prefecture-city amenities, with rents still at county-town prices.",
    "featureZh": "避暑气候+地级市配套，房租仍是县城价。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-anshun-guizhou"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/30"
   },
   {
    "slug": "baise-guangxi",
@@ -423,7 +468,7 @@
    "tagZh": "暖冬边城",
    "featureEn": "Warm winters in the Youjiang valley plus mango season, with rents still under a thousand yuan.",
    "featureZh": "右江河谷暖冬+芒果季，房租仍在千元内。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-baise-guangxi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/31"
   },
   {
    "slug": "galle",
@@ -438,7 +483,7 @@
    "tagZh": "荷兰古堡海滨",
    "featureEn": "Pay local prices outside the fort, walk in for coffee, and swim at Unawatuna.",
    "featureZh": "住堡外本地价，步行进古堡喝咖啡、去乌纳瓦图纳游泳。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-galle"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/32"
   },
   {
    "slug": "wanning",
@@ -453,7 +498,7 @@
    "tagZh": "东线县城而非湾区",
    "featureEn": "Live in Wancheng and head to Riyue Bay at weekends, saving over a thousand yuan a month versus the bays.",
    "featureZh": "住万城、周末去日月湾，比住湾区每月省一千多。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-wanning"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/33"
   },
   {
    "slug": "kandy",
@@ -468,7 +513,7 @@
    "tagZh": "山地古都",
    "featureEn": "A hill-country ancient capital of tea hills and the Temple of the Tooth, where local prices are far below nomad prices.",
    "featureZh": "茶山与佛牙寺的山地古都，本地价远低于游民价。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-kandy"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/34"
   },
   {
    "slug": "dahab",
@@ -483,7 +528,7 @@
    "tagZh": "红海潜水",
    "featureEn": "A desert town on the Red Sea; an existing place retained and revised down to local rents.",
    "featureZh": "红海边沙漠小镇，保留现有地点并按本地租下修。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-dahab"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/35"
   },
   {
    "slug": "quy-nhon",
@@ -498,7 +543,7 @@
    "tagZh": "未爆海滨城",
    "featureEn": "Like Da Nang a decade ago: a real seaside city at local prices, not yet inflated by nomads.",
    "featureZh": "像十年前的岘港：真海滨城市价，还没被游民炒高。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-quy-nhon"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/36"
   },
   {
    "slug": "ninh-binh",
@@ -513,7 +558,7 @@
    "tagZh": "陆上下龙湾",
    "featureEn": "Live at everyday city prices and cycle into the karst landscape on weekends.",
    "featureZh": "住市区日常价，周末骑车进喀斯特山水。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-ninh-binh"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/37"
   },
   {
    "slug": "blantyre",
@@ -528,7 +573,7 @@
    "tagZh": "希雷高地商业城",
    "featureEn": "Malawi's commercial center and gateway to Mount Mulanje and the tea estates; English is widely spoken.",
    "featureZh": "马拉维商业中心，穆兰杰山与茶园门户，英语通用。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-blantyre"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/38"
   },
   {
    "slug": "bhaktapur",
@@ -543,7 +588,7 @@
    "tagZh": "中世纪古城",
    "featureEn": "A living medieval old town, quieter and cheaper than Kathmandu.",
    "featureZh": "比加德满都安静便宜的中世纪活古城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-bhaktapur"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/39"
   },
   {
    "slug": "ella",
@@ -558,7 +603,7 @@
    "tagZh": "高山茶园",
    "featureEn": "A tea-country ridge town where the train ride into the hills is itself the scenery.",
    "featureZh": "茶园山脊小镇，火车进山本身就是风景。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-ella"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/40"
   },
   {
    "slug": "savannakhet",
@@ -573,7 +618,7 @@
    "tagZh": "湄公河殖民老城",
    "featureEn": "A quiet old town with Thailand just across the river: low local rents and very few tourists.",
    "featureZh": "对岸就是泰国的安静老城，本地房价低、游客极少。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-savannakhet"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/41"
   },
   {
    "slug": "jianshui-county",
@@ -588,7 +633,7 @@
    "tagZh": "古城县城",
    "featureEn": "Old town, purple pottery and cheap new county-town housing combined: good for slow living with crafts.",
    "featureZh": "古城、紫陶与县城廉价新房叠加，适合做手作慢住。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-jianshui-county"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/42"
   },
   {
    "slug": "cochabamba",
@@ -603,7 +648,7 @@
    "tagZh": "永春之城",
    "featureEn": "Bolivia's food capital with an eternal-spring climate, cheaper than La Paz.",
    "featureZh": "玻利维亚美食与永春气候，成本低于拉巴斯。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-cochabamba"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/43"
   },
   {
    "slug": "tarija",
@@ -618,7 +663,7 @@
    "tagZh": "葡萄酒山谷城",
    "featureEn": "Bolivia's wine capital, with a mild climate and a slow pace.",
    "featureZh": "玻利维亚葡萄酒之都，气候温和、节奏慢。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-tarija"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/44"
   },
   {
    "slug": "matagalpa",
@@ -633,7 +678,7 @@
    "tagZh": "咖啡云雾林山城",
    "featureEn": "Nicaragua's coffee capital, with the Selva Negra cloud forest nearby.",
    "featureZh": "尼加拉瓜咖啡之都，Selva Negra云雾林近郊。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-matagalpa"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/45"
   },
   {
    "slug": "pokhara",
@@ -648,7 +693,7 @@
    "tagZh": "湖边雪山",
    "featureEn": "Look up from Phewa Lake to the Annapurnas; kept, but live outside Lakeside only.",
    "featureZh": "费瓦湖抬头见安纳普尔纳，保留但只住湖边外。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-pokhara"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/46"
   },
   {
    "slug": "sucre",
@@ -663,7 +708,7 @@
    "tagZh": "白色古都",
    "featureEn": "Bolivia's constitutional capital, a white city; existing place kept and re-estimated on local rents.",
    "featureZh": "玻利维亚宪法首都白城，保留现有地点按本地租重估。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-sucre"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/47"
   },
   {
    "slug": "cajamarca",
@@ -678,7 +723,7 @@
    "tagZh": "奶酪温泉高原城",
    "featureEn": "Inca Ransom Room + hot springs + cheese markets, a low-cost highland city in northern Peru.",
    "featureZh": "印加赎金房+温泉+奶酪市场，秘鲁北部低价高原城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-cajamarca"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/48"
   },
   {
    "slug": "moshi",
@@ -693,7 +738,7 @@
    "tagZh": "乞力马扎罗山脚镇",
    "featureEn": "Kilimanjaro gateway town, coffee and waterfalls in daily life.",
    "featureZh": "乞力马扎罗门户小镇，咖啡与瀑布日常。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-moshi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/49"
   },
   {
    "slug": "liupanshui-guizhou",
@@ -708,7 +753,7 @@
    "tagZh": "避暑山城",
    "featureEn": "19°C summers with no air conditioning needed; existing place kept, but selected on a frugal basis only.",
    "featureZh": "19℃夏天不用空调，保留现有地点但只按节俭口径入选。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-liupanshui-guizhou"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/50"
   },
   {
    "slug": "luxor",
@@ -723,7 +768,7 @@
    "tagZh": "尼罗河古迹",
    "featureEn": "Live in a village across from the Valley of the Kings, with antiquities as the everyday backdrop.",
    "featureZh": "住在帝王谷对岸村庄，古迹是日常背景。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-luxor"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/51"
   },
   {
    "slug": "osh",
@@ -738,7 +783,7 @@
    "tagZh": "费尔干纳巴扎城",
    "featureEn": "A 3,000-year-old bazaar city + sacred mountain + Pamir starting point, one of Central Asia's cheapest large cities.",
    "featureZh": "三千年巴扎城+圣山+帕米尔出发点，中亚最便宜的大城市之一。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-osh"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/52"
   },
   {
    "slug": "leshan-sichuan",
@@ -753,7 +798,7 @@
    "tagZh": "美食小城",
    "featureEn": "A foodie small city within an hour of Chengdu, with stronger amenities than a county town.",
    "featureZh": "成都一小时圈的美食小城，配套强于县城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-leshan-sichuan"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/53"
   },
   {
    "slug": "pakse",
@@ -768,7 +813,7 @@
    "tagZh": "湄公河小城",
    "featureEn": "Southern Laos hub, near Thai medical care and the Bolaven coffee plateau.",
    "featureZh": "南老挝枢纽，近泰国医疗与波罗芬咖啡高原。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-pakse"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/54"
   },
   {
    "slug": "karakol",
@@ -783,7 +828,7 @@
    "tagZh": "湖边山地",
    "featureEn": "Small town at the foot of the mountains at the east end of Issyk-Kul; existing place kept with updated costs.",
    "featureZh": "伊塞克湖东端山脚小城，保留现有地点更新成本。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-karakol"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/55"
   },
   {
    "slug": "jinja",
@@ -798,7 +843,7 @@
    "tagZh": "尼罗河源头冒险镇",
    "featureEn": "Source of the Nile, with rafting, bungee jumping and slow lakeside living.",
    "featureZh": "尼罗河源头，漂流蹦极与湖畔慢生活。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-jinja"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/56"
   },
   {
    "slug": "pai",
@@ -813,7 +858,7 @@
    "tagZh": "山谷瑜伽小镇",
    "featureEn": "A yoga and café town in a valley northwest of Chiang Mai; the frugal tier just squeezes under ¥3,000.",
    "featureZh": "清迈西北山谷的瑜伽咖啡小镇，节俭档刚压进三千内。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-pai"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/57"
   },
   {
    "slug": "kep",
@@ -828,7 +873,7 @@
    "tagZh": "海边蟹市小镇",
    "featureEn": "Cambodia's smallest coastal province, with a crab market and jungle hills; extremely quiet.",
    "featureZh": "柬埔寨最小海滨省，蟹市与丛林山丘，极安静。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-kep"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/58"
   },
   {
    "slug": "battambang",
@@ -843,7 +888,7 @@
    "tagZh": "法式老城",
    "featureEn": "A French colonial old town with some of Cambodia's lowest rents.",
    "featureZh": "柬埔寨租金最低档的法式殖民老城。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-battambang"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/59"
   },
   {
    "slug": "telavi",
@@ -858,7 +903,7 @@
    "tagZh": "葡萄酒小镇",
    "featureEn": "A rare wine-valley town within Europe's gateway, selected for its low rent.",
    "featureZh": "欧洲门槛内罕见的葡萄酒谷地小镇，靠低租入选。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-telavi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/60"
   },
   {
    "slug": "samarkand",
@@ -873,7 +918,7 @@
    "tagZh": "丝路蓝瓷之城",
    "featureEn": "Daily life within walking distance of the Registan, at roughly half of Tashkent rents.",
    "featureZh": "列吉斯坦步行可达的日常，租金只有塔什干一半左右。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-samarkand"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/61"
   },
   {
    "slug": "arusha",
@@ -888,7 +933,7 @@
    "tagZh": "safari门户城",
    "featureEn": "Northern safari hub, with better healthcare and supplies than Moshi.",
    "featureZh": "北部safari集散地，医疗与补给优于莫希。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-arusha"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/62"
   },
   {
    "slug": "huaraz",
@@ -903,7 +948,7 @@
    "tagZh": "安第斯徒步大本营",
    "featureEn": "Gateway to the Cordillera Blanca, Laguna 69 and multi-day treks.",
    "featureZh": "布兰卡山脉门户，Laguna 69与多日徒步。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-huaraz"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/63"
   },
   {
    "slug": "hue",
@@ -918,7 +963,7 @@
    "tagZh": "古都慢城",
    "featureEn": "One of Vietnam's cheapest big cities, with the Imperial City and Perfume River in daily life.",
    "featureZh": "越南最便宜的大城市之一，皇城与香江日常。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-hue"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/64"
   },
   {
    "slug": "can-tho",
@@ -933,7 +978,7 @@
    "tagZh": "水上集市",
    "featureEn": "Floating markets and river-network daily life, with big-city delta amenities.",
    "featureZh": "水上集市与河网日常，三角洲大城市配套。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-can-tho"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/65"
   },
   {
    "slug": "kampot",
@@ -948,7 +993,7 @@
    "tagZh": "河畔渔村",
    "featureEn": "Riverside fishing boats and pepper farms; an existing place kept on a localized basis.",
    "featureZh": "河畔渔船胡椒园，保留现有地点按本地化口径。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-kampot"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/66"
   },
   {
    "slug": "shymkent",
@@ -963,7 +1008,7 @@
    "tagZh": "南哈巴扎大城",
    "featureEn": "Kazakhstan's third city, about 120km from Tashkent, with bazaars and parks for daily life and low rents.",
    "featureZh": "哈萨克斯坦第三城、离塔什干约120km，巴扎与公园日常且租金低。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-shymkent"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/67"
   },
   {
    "slug": "fes",
@@ -978,7 +1023,7 @@
    "tagZh": "千年古城",
    "featureEn": "One of the world's largest car-free medinas, with 90-day visa-free entry and low local rents.",
    "featureZh": "世界最大无车麦地那之一，免签90天且本地租低。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-fes"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/68"
   },
   {
    "slug": "dharamshala",
@@ -993,7 +1038,7 @@
    "tagZh": "藏文化山镇",
    "featureEn": "Snow peaks, pine forests and a Tibetan cultural community; the cheapest yoga destination in the budget tier of European sources.",
    "featureZh": "雪山松林与藏文化社区，预算档欧洲来源最低瑜伽地。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-dharamshala"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/69"
   },
   {
    "slug": "cusco",
@@ -1008,7 +1053,7 @@
    "tagZh": "印加古都",
    "featureEn": "Inca capital and gateway to the Sacred Valley, squeezed near the threshold by outskirts long-term rentals.",
    "featureZh": "印加古都与圣谷门户，靠外围长租压进接近门槛。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-cusco"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/70"
   },
   {
    "slug": "siem-reap",
@@ -1023,7 +1068,7 @@
    "tagZh": "吴哥门户",
    "featureEn": "An expat town beside Angkor, with the frugal tier barely squeezed under 3,400.",
    "featureZh": "吴哥在侧的外籍小城，节俭档勉强压进3400。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-siem-reap"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/71"
   },
   {
    "slug": "dushanbe",
@@ -1038,7 +1083,7 @@
    "tagZh": "雪山下绿都",
    "featureEn": "One of Central Asia's greenest capitals, with cheap bazaars, low museum ticket prices, and a starting point for the Pamirs.",
    "featureZh": "中亚最绿的首都之一，巴扎便宜、博物馆票价低，帕米尔出发点。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-dushanbe"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/72"
   },
   {
    "slug": "encarnacion",
@@ -1053,7 +1098,7 @@
    "tagZh": "巴拉那河沙滩狂欢城",
    "featureEn": "River-beach Costanera and a major South American carnival, on the Argentine border.",
    "featureZh": "河滩Costanera与南美大狂欢节，临阿根廷边境。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-encarnacion"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/73"
   },
   {
    "slug": "quetzaltenango",
@@ -1068,7 +1113,7 @@
    "tagZh": "西语学校高原城",
    "featureEn": "Xela is dense with Spanish schools, ringed by volcanoes and hot springs.",
    "featureZh": "Xela西语学校密集，火山温泉环绕。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-quetzaltenango"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/74"
   },
   {
    "slug": "chefchaouen",
@@ -1083,7 +1128,7 @@
    "tagZh": "里夫蓝城",
    "featureEn": "A blue-walled mountain town plus Akchour waterfall hikes; one of Morocco's quietest low-cost mountain towns.",
    "featureZh": "蓝墙山城+Akchour瀑布徒步，摩洛哥最安静的低成本山镇之一。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-chefchaouen"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/75"
   },
   {
    "slug": "da-lat",
@@ -1098,7 +1143,7 @@
    "tagZh": "高原凉爽",
    "featureEn": "A rare Southeast Asian highland city needing no air conditioning; kept in the list but flagged as close to the threshold.",
    "featureZh": "东南亚稀缺的免空调高原城，保留但标注接近门槛。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-da-lat"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/76"
   },
   {
    "slug": "armenia-quindio",
@@ -1113,7 +1158,7 @@
    "tagZh": "咖啡三角",
    "featureEn": "The cheapest departmental capital in the Coffee Triangle, near Salento and the Cocora Valley.",
    "featureZh": "咖啡三角最便宜的省会，近萨伦托与可可拉谷。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-armenia-quindio"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/77"
   },
   {
    "slug": "kutaisi",
@@ -1128,7 +1173,7 @@
    "tagZh": "西格鲁吉亚古都",
    "featureEn": "A cheaper western base than Tbilisi/Batumi, with caves, canyons and a low-cost airport close at hand.",
    "featureZh": "比第比利斯/巴统便宜的西部基地，洞穴峡谷与廉航机场都在手边。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-kutaisi"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/78"
   },
   {
    "slug": "berat",
@@ -1143,7 +1188,7 @@
    "tagZh": "千窗之城",
    "featureEn": "Thousand-window old town and a living castle community, one of Albania's cheapest UNESCO small towns.",
    "featureZh": "千窗老城与活城堡社区，阿尔巴尼亚最便宜的UNESCO小城之一。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-berat"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/79"
   },
   {
    "slug": "ohrid",
@@ -1158,7 +1203,7 @@
    "tagZh": "湖畔古城",
    "featureEn": "One of Europe's cheapest lakeside old towns, with swimming, hiking and a music festival.",
    "featureZh": "欧洲最便宜的湖畔古城之一，游泳徒步音乐节齐全。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-ohrid"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/80"
   },
   {
    "slug": "salento",
@@ -1173,7 +1218,7 @@
    "tagZh": "咖啡小镇蜡棕榈谷",
    "featureEn": "Colorful coffee town + Cocora wax palm valley.",
    "featureZh": "彩色咖啡小镇+Cocora蜡棕榈谷。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-salento"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/81"
   },
   {
    "slug": "gyumri",
@@ -1188,7 +1233,7 @@
    "tagZh": "文化古城",
    "featureEn": "Armenia's second city, stone-house old town plus tech center, at about half the cost of Yerevan.",
    "featureZh": "亚美尼亚第二城、石屋老城与科技中心叠加，成本约为埃里温一半。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-gyumri"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/82"
   },
   {
    "slug": "essaouira",
@@ -1203,7 +1248,7 @@
    "tagZh": "大西洋风城",
    "featureEn": "Fishing port, Gnaoua music and surf wind in one walkable small town.",
    "featureZh": "渔港、格纳瓦音乐与冲浪风同城，步行小镇生活。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-essaouira"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/83"
   },
   {
    "slug": "suva",
@@ -1218,7 +1263,7 @@
    "tagZh": "南太平洋首都雨城",
    "featureEn": "Fiji's capital and home of USP, with market/museum/rainforest park, visa-free friendly.",
    "featureZh": "斐济首都与USP所在地，市场/博物馆/雨林公园，免签友好。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-suva"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/84"
   },
   {
    "slug": "loja-ecuador",
@@ -1233,7 +1278,7 @@
    "tagZh": "音乐山城",
    "featureEn": "One of Ecuador's cheapest Andean cities, with music and mountain views.",
    "featureZh": "厄瓜多尔最便宜的安第斯城市之一，音乐与山景。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#place-loja-ecuador"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/85"
   },
   {
    "slug": "chiang-rai",
@@ -1248,7 +1293,7 @@
    "tagZh": "兰纳边境慢城",
    "featureEn": "Thailand's northernmost Lanna town: White, Blue and Black art temples, night bazaar walking streets, and a tea-hill Golden Triangle day circuit.",
    "featureZh": "泰国最北兰纳小城，白庙蓝庙黑屋艺术三件套，夜市步行街与茶山金三角一日圈。",
-   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/83"
+   "url": "https://mysetsuna.github.io/low-cost-living-atlas/#f/86"
   }
  ]
 }

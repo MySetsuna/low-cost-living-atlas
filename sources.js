@@ -1,4 +1,4 @@
-// Low-Cost Atlas deep-dive sources. Local-language first-hand sources first per place; rotation refresh 2026-12-28 prepended. Each: {type,label,url,note,date,lang,platform}. Inaccessible/login-wall platforms noted in note; nothing fabricated.
+// Low-Cost Atlas deep-dive sources. Local-language first-hand sources first per place; rotation refresh 2026-12-28, 2026-12-31 prepended. Each: {type,label,url,note,date,lang,platform}. Inaccessible/login-wall platforms noted in note; nothing fabricated.
 window.AtlasSources={
  "Pushkar": [
   {
@@ -231,6 +231,33 @@ window.AtlasSources={
  "Meizhou": [
   {
    "type": "local",
+   "label": "梅州文才公寓租金参考（单间/一房一厅/两房）",
+   "url": "https://www.pyotm.cn/news/mzwcgydzjdddsqwcgyfyxxkzlhxcxlccghzbptdzlhldszfmfdpyxsczk.html",
+   "note": "单间¥600-900、一房一厅¥800-1,200、两房¥1,000-1,600；挂牌不等于成交",
+   "date": "2026-12-26",
+   "lang": "zh",
+   "platform": "本地租房资讯"
+  },
+  {
+   "type": "local",
+   "label": "梅州夜宵榜单：腌面/盐焗鸡/砂锅粥",
+   "url": "https://www.rlut.cn/news/dmzlyccbybzdcsmhzfyxbdbbdrcqdymyjjsgzdkjwxddzlhlzzcbcl.html",
+   "note": "江南路/老街凌风东路/彬芳大道夜宵至凌晨，价格详见deep",
+   "date": "2026-12-27",
+   "lang": "zh",
+   "platform": "本地美食资讯"
+  },
+  {
+   "type": "local",
+   "label": "梅州美食三家老店（春香早餐/金苑酒家/围龙屋星园）",
+   "url": "https://www.bettas.com.cn/city/more/3575.html",
+   "note": "含门牌、营业时段与人均，信息核验于2026-12-10",
+   "date": "2026-12-10",
+   "lang": "zh",
+   "platform": "旅游美食资讯"
+  },
+  {
+   "type": "local",
    "label": "58同城·中文：梅州房东直租出租房信息",
    "url": "https://mz.58.com/zfjh/chuzu-278/pn2/",
    "note": "梅江1室多在300-601元/月（如梅江1室1厅480元、温馨花园601元、梅江单间300元），客天下1室1500元；58同城挂牌，2026-12-26检索（页面抓取约2天前，房源时效以页面为准）",
@@ -326,6 +353,33 @@ window.AtlasSources={
   }
  ],
  "Mile, Yunnan": [
+  {
+   "type": "local",
+   "label": "弥勒两天攻略：温泉/卤鸡/东风韵/可邑",
+   "url": "https://www.zsyxq.cn/news/mi-lei-zai-lu-shang-yun-nan-zhe-zuo-xiao-cheng-bi-da-li-an-jing-bi-li-jiang-you-xian-kun-ming-gao-ti.html",
+   "note": "卤鸡米线¥15-25、半只卤鸡人均¥30-50，东风韵门票约¥60",
+   "date": "2026-12-13",
+   "lang": "zh",
+   "platform": "本地旅游资讯"
+  },
+  {
+   "type": "local",
+   "label": "退休养老选城：弥勒房租¥700-1,300",
+   "url": "https://www.qubca.com/news/bmtxhxhgdfylbzdzwhcsqhsfkbfbcjfzdbytxjghdzjgdfcshadwn.html",
+   "note": "冬暖夏凉温泉多，城区二级以上综合医院",
+   "date": "2026-12-20",
+   "lang": "zh",
+   "platform": "中文资讯"
+  },
+  {
+   "type": "local",
+   "label": "弥勒节庆日历（阿细祭火节/葡萄节/火把节）",
+   "url": "https://www.yunnanexploration.com/destinations/honghe/mile/festivals-and-activities/",
+   "note": "农历日期逐年变，商业节庆以当年公告为准",
+   "date": "2026-12-31",
+   "lang": "en",
+   "platform": "云南旅游资讯"
+  },
   {
    "type": "local",
    "label": "58同城·中文：弥勒租房信息",
@@ -430,6 +484,33 @@ window.AtlasSources={
   }
  ],
  "Shaoguan": [
+  {
+   "type": "local",
+   "label": "韶关三区租房行情（武江/浈江/曲江）",
+   "url": "https://www.pyotm.cn/news/gdsggzxzfbzdqncfyybljwjzjqjdzjxqbdrcydcxqdhbkjydzlzzl.html",
+   "note": "单间一房浈江曲江¥600-1,100、武江¥800-1,400，旺季小幅上浮",
+   "date": "2026-12-11",
+   "lang": "zh",
+   "platform": "本地租房资讯"
+  },
+  {
+   "type": "local",
+   "label": "韶关学生美食：饺俚糍/铜勺饼/猪红汤肠粉/百年东街夜市",
+   "url": "https://www.sina.cn/gc/article/nkarxcw2903167.html",
+   "note": "猪红汤约¥3，百年东街夜市炒螺烧烤",
+   "date": "2026-12-01",
+   "lang": "zh",
+   "platform": "新浪新闻"
+  },
+  {
+   "type": "local",
+   "label": "Shaoguan Food Guide 2026（米粉/黄豆腐/酸笋鸭）",
+   "url": "https://www.chinatravelmanual.com/shaoguan-food-guide/",
+   "note": "风度南路早餐、曲江樟市黄豆腐、南雄酸笋焖鸭",
+   "date": "2026-12-31",
+   "lang": "en",
+   "platform": "英文旅行指南"
+  },
   {
    "type": "local",
    "label": "安居客·中文：韶关租房价格与租金走势",
@@ -1136,6 +1217,33 @@ window.AtlasSources={
  "Rishikesh": [
   {
    "type": "local",
+   "label": "Rishikesh一个月成本：房租/食物/瑜伽（2026年11月核价）",
+   "url": "https://rishikesh.info/en/cost-of-living/",
+   "note": "简单房₹12,000-20,000/月，dhaba thali₹150-200，咖啡馆主菜₹250-450",
+   "date": "2026-11-09",
+   "lang": "en",
+   "platform": "本地英文指南"
+  },
+  {
+   "type": "local",
+   "label": "印度e-Visa指南：中国公民常规签与2025恢复",
+   "url": "https://countrypilot.info/visas-immigration/india-evisa-guide-2026/",
+   "note": "中国不在e-Visa名单，2025-07-24恢复旅游签，e-Arrival Card自2025-10-01",
+   "date": "2026-11-16",
+   "lang": "en",
+   "platform": "签证资讯"
+  },
+  {
+   "type": "local",
+   "label": "International Yoga Festival 2027票价与日期",
+   "url": "https://www.tusktravel.com/blog/international-yoga-festival/",
+   "note": "2027-03-09至15日Parmarth Niketan，日票$75（来源口径）",
+   "date": "2026-12-24",
+   "lang": "en",
+   "platform": "旅行资讯"
+  },
+  {
+   "type": "local",
    "label": "Magicbricks·印地语：ऋषिकेश में किराए पर सिंगल कमरा",
    "url": "https://www.magicbricks.com/hi-in/single-room-for-rent-in-rishikesh-pppfr",
    "note": "搜索入口/列表页（补充）：19条，Geeta Nagar 1BHK ₹8,000、Tapovan ₹22,500、Shyampur ₹10,000-16,000、火车站路₹8,500，显示旅游区溢价明显。平台语言：印地语，2026-12检索",
@@ -1238,6 +1346,33 @@ window.AtlasSources={
   }
  ],
  "Lumbini": [
+  {
+   "type": "local",
+   "label": "Lumbini Guide：Tharu菜价格/冥想证/签证",
+   "url": "https://gokayu.com/nepal/lumbini",
+   "note": "2026年12月菜单价，冥想证12日NPR1,500，中国公民免签证费",
+   "date": "2026-12-31",
+   "lang": "en",
+   "platform": "旅行指南"
+  },
+  {
+   "type": "local",
+   "label": "Lumbini国际访客指南（2026年12月15日核价）",
+   "url": "https://www.punyapaths.com/guides/lumbini-international-visitors-guide/",
+   "note": "圣园NPR1,000/天口径，自行车约NPR100/天，博物馆关闭提示",
+   "date": "2026-12-15",
+   "lang": "en",
+   "platform": "旅行指南"
+  },
+  {
+   "type": "local",
+   "label": "尼泊尔对中国护照签证（2026年12月23日核查）",
+   "url": "https://www.skytravo.com/en/visa/nepal/china/",
+   "note": "免签证费至每年150天，延期$3/天最少15天",
+   "date": "2026-12-23",
+   "lang": "en",
+   "platform": "签证资讯"
+  },
   {
    "type": "local",
    "label": "Hotel Peaceland蓝毗尼·本地英语：Lumbini Travel Budget Guide",
@@ -2683,6 +2818,42 @@ window.AtlasSources={
  "Galle": [
   {
    "type": "local",
+   "label": "Galle数字游民指南2026（2026年11月25日核价）",
+   "url": "https://www.workfromanywhere.co/cities/galle/",
+   "note": "家具单间LKR75,000-90,000，rice and curry LKR500-1,000，免费ETA与游民签",
+   "date": "2026-11-25",
+   "lang": "en",
+   "platform": "英文游民指南"
+  },
+  {
+   "type": "local",
+   "label": "斯里兰卡驻外使馆：40国免费旅游ETA（含中国）",
+   "url": "https://www.emb-stockholm.gov.lk/en/posts/6a43a634d67983055d0413aa",
+   "note": "2026-05-25生效，30天免费ETA仍须行前申请，双次入境",
+   "date": "2026-05-25",
+   "lang": "en",
+   "platform": "官方使馆"
+  },
+  {
+   "type": "local",
+   "label": "Gourmet Galle Festival 2026",
+   "url": "https://www.experiencetravelgroup.com/blog/gourmet-galle-festival-sri-lanka",
+   "note": "1月中下旬南岸美食节，名厨晚宴与大师课，多在酒店举办",
+   "date": "2026-11-17",
+   "lang": "en",
+   "platform": "旅行资讯"
+  },
+  {
+   "type": "local",
+   "label": "斯里兰卡南岸生活成本：租金与签证（2026年12月6日更新）",
+   "url": "https://srilankasouthcoast.com/live/",
+   "note": "加勒一餐约LKR1,267，游民签$500/年+$2,000/月汇入，旅游延期至270天",
+   "date": "2026-12-06",
+   "lang": "en",
+   "platform": "本地生活资讯"
+  },
+  {
+   "type": "local",
    "label": "ikman.lk·僧伽罗语：ගාල්ල නගරය 1 කාමර කුලියට",
    "url": "https://ikman.lk/si/ads/s/09/galle-31/room-annex-rentals/1-bedroom",
    "note": "列表页（补充）：Hapugala房LKR9,000-10,000/月、Bope Cross Road女生房LKR7,000/月。平台语言：僧伽罗语，2026检索（抓取较旧需复核）",
@@ -3040,6 +3211,42 @@ window.AtlasSources={
  "Dahab": [
   {
    "type": "local",
+   "label": "Dahab101阿拉伯语吃喝指南",
+   "url": "https://dahab101.com/ar/eat-drink",
+   "note": "阿语本地餐馆清单，2026-08-26核查评分时段",
+   "date": "2026-08-26",
+   "lang": "ar",
+   "platform": "本地指南站"
+  },
+  {
+   "type": "local",
+   "label": "ARAB MLS دهب南西奈出游指南",
+   "url": "https://arabmls.org/ar/best-places-to-go-out-in-dahab/",
+   "note": "阿语：海滨餐馆、本地市场、贝都因文化与艺术音乐节",
+   "date": "2026-12-31查阅",
+   "lang": "ar",
+   "platform": "阿拉伯语站"
+  },
+  {
+   "type": "local",
+   "label": "AskDahab数字游民WiFi房租签证",
+   "url": "https://askdahab.com/dahab-with-digital-nomad/",
+   "note": "Numbeo 2026-10-02房租、WE宽带50-100Mbps、30天签延期",
+   "date": "2026-10",
+   "lang": "en",
+   "platform": "本地指南站"
+  },
+  {
+   "type": "local",
+   "label": "TravelDojo Dahab游民指南",
+   "url": "https://www.traveldojo.com/dahab/digital-nomads/",
+   "note": "2026-10复核：lean US$700/舒适US$1,100、家具一居US$300-700",
+   "date": "2026-10",
+   "lang": "en",
+   "platform": "指南站"
+  },
+  {
+   "type": "local",
    "label": "Dubizzle埃及（OLX）·阿拉伯语：شقق للإيجار في دهب",
    "url": "https://www.dubizzle.com.eg/properties/apartments-duplex-for-rent/dahab/q-%D8%B4%D9%82%D9%82-%D9%84%D9%84%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1/",
    "note": "达哈布公寓分类页；搜索片段显示结果混入赫尔格达等外地房源，达哈布本地长租供给稀疏。2026-12-26打开仅返回站内导航、未见房源正文，如实标注不可靠，需站内筛选复核。阿拉伯语平台Dubizzle埃及。",
@@ -3144,6 +3351,33 @@ window.AtlasSources={
   }
  ],
  "Quy Nhon": [
+  {
+   "type": "local",
+   "label": "Mira Quy Nhon越语夜市美食街",
+   "url": "https://miraquynhon.com/cho-dem-quy-nhon-va-pho-am-thuc/",
+   "note": "越语：夜市在阮必成广场旁，bánh xèo tôm nhảy₫22,000-34,000，12月雨季数据",
+   "date": "2026-12",
+   "lang": "vi",
+   "platform": "本地站"
+  },
+  {
+   "type": "local",
+   "label": "Gat.vn越语归仁吃什么",
+   "url": "https://gat.vn/an-gi-o-quy-nhon/",
+   "note": "越语2026-12参考价：跳虾饼₫30,000-60,000/份、Chợ Lớn大市场、栋多-西山节",
+   "date": "2026-12",
+   "lang": "vi",
+   "platform": "越南本地站"
+  },
+  {
+   "type": "local",
+   "label": "Lean Nomad归仁长住指南2026",
+   "url": "https://theleannomad.com/cities/quy-nhon/",
+   "note": "月租US$200-400、lean总US$480、宽带₫211k/月",
+   "date": "2026-08核查",
+   "lang": "en",
+   "platform": "指南站"
+  },
   {
    "type": "local",
    "label": "Batdongsan·越南语：Cho Thuê Phòng Trọ Thành phố Quy Nhơn",
@@ -3340,6 +3574,33 @@ window.AtlasSources={
  "Blantyre": [
   {
    "type": "local",
+   "label": "ClickMalawi马拉维生活成本",
+   "url": "https://answers.clickmalawi.com/q/cost-of-living-malawi/",
+   "note": "本地站：布兰太尔安全区租金MK、租金预扣税、停电1-2小时、平行汇率",
+   "date": "2026",
+   "lang": "en",
+   "platform": "马拉维本地站"
+  },
+  {
+   "type": "local",
+   "label": "CanIVisit中国赴马拉维签证",
+   "url": "https://canivisit.com/from/cn/to/mw/",
+   "note": "中国免签2026-01-03取消，eVisa约US$50-75/30天，2026-05-30核",
+   "date": "2026-05-30",
+   "lang": "en",
+   "platform": "签证站"
+  },
+  {
+   "type": "local",
+   "label": "VisaSpy马拉维eVisa中断2026-11",
+   "url": "https://visaspy.com/news/malawi-e-visa-services-are-disrupted-by-a-network-outage-since-november-25/",
+   "note": "2026-11-25光缆切断，Category One须行前签",
+   "date": "2026-11-27",
+   "lang": "en",
+   "platform": "签证新闻"
+  },
+  {
+   "type": "local",
    "label": "ClickMalawi·英语：Houses for rent in Blantyre",
    "url": "https://answers.clickmalawi.com/q/houses-for-rent-in-blantyre/",
    "note": "汇总Nyumba24/MalondaPlace在租示例：Newlands/Kabula三居35-45万克瓦查/月，Sunnyside/BCA四居65-85万，Namiwawa联排75-150万，带家具115-250万+；提醒许多房源靠口口相传/门口招牌。约36天前更新、抓取1天前；打开遇429未重试。英语（马拉维官方语言）本地站ClickMalawi。",
@@ -3435,6 +3696,33 @@ window.AtlasSources={
   }
  ],
  "Bhaktapur": [
+  {
+   "type": "local",
+   "label": "KothaChaiyo巴德岗租房2026",
+   "url": "https://www.kothachaiyo.com/blog/room-for-rent-bhaktapur",
+   "note": "单间/1BHK/2BHK NPR价，比加德满都低20-30%",
+   "date": "2026-07",
+   "lang": "en",
+   "platform": "尼泊尔租房站"
+  },
+  {
+   "type": "local",
+   "label": "尼泊尔驻华使馆签证页",
+   "url": "https://cn.nepalembassy.gov.np/pages/visa/",
+   "note": "官方：中国公民旅游签免费、落地签、150天问答、禁工作",
+   "date": "2026-12-31查阅",
+   "lang": "en",
+   "platform": "官方使馆"
+  },
+  {
+   "type": "local",
+   "label": "Nepal Tourism Directory巴德岗指南",
+   "url": "https://www.nepaltourismdirectory.com/bhaktapur-guide/",
+   "note": "入城费：外国人NPR2,000（市政2025）/旅游局表1,800，SAARC与中国NPR500",
+   "date": "2026-12",
+   "lang": "en",
+   "platform": "尼泊尔旅游站"
+  },
   {
    "type": "local",
    "label": "KothaChaiyo·尼泊尔语：भक्तपुरमा सस्तो कोठा खोज्ने गाइड 2026",
@@ -3830,6 +4118,42 @@ window.AtlasSources={
   }
  ],
  "Cochabamba": [
+  {
+   "type": "local",
+   "label": "Kantuvia科恰班巴分区租房2026",
+   "url": "https://kantuvia.com/es/guias/zonas-de-cochabamba/",
+   "note": "西语：2026-11-26 Marketplace 42条分区中位Bs价",
+   "date": "2026-11-26",
+   "lang": "es",
+   "platform": "本地指南站"
+  },
+  {
+   "type": "local",
+   "label": "Kantuvia科恰班巴生活成本2026",
+   "url": "https://kantuvia.com/es/guias/costo-de-vida-cochabamba/",
+   "note": "西语：单人有源项Bs2,899≈US$247，汇率Bs11.74（2026-12-18）",
+   "date": "2026-12-18",
+   "lang": "es",
+   "platform": "本地指南站"
+  },
+  {
+   "type": "local",
+   "label": "LoveBolivia玻利维亚菜2026",
+   "url": "https://lovebolivia.com/es/comida-boliviana-platos-tipicos-guia/",
+   "note": "西语：silpancho Bs35-55、pique macho Bs50-80分享、市场午餐Bs15-25",
+   "date": "2026-12-20汇率",
+   "lang": "es",
+   "platform": "本地美食站"
+  },
+  {
+   "type": "local",
+   "label": "TerraAlta玻利维亚签证健康2026",
+   "url": "https://terraaltabolivia.com/guias/preparar-viaje-bolivia-visa-salud-dinero/",
+   "note": "西语：Group II行前签、落地签2025-07停、登革/基孔肯雅提示",
+   "date": "2026-11-18更新",
+   "lang": "es",
+   "platform": "本地旅行站"
+  },
   {
    "type": "local",
    "label": "Hogaria·西班牙语：Departamentos en alquiler de dueño directo en Cochabamba",
@@ -4745,6 +5069,42 @@ window.AtlasSources={
   }
  ],
  "Osh": [
+  {
+   "type": "local",
+   "label": "Realtor.kg俄语迁居奥什指南",
+   "url": "https://realtor.kg/articles/pereezd-v-oshe-rayony-zhile-i-bytovye-voprosy",
+   "note": "俄语本地站：Aravanskaya中心、老巴扎区、Cheremushki微区租房",
+   "date": "2026-12",
+   "lang": "ru",
+   "platform": "吉尔吉斯本地房产站"
+  },
+  {
+   "type": "local",
+   "label": "GlobeQuest奥什分区2026",
+   "url": "https://www.globequest.app/relocate/osh/neighborhoods",
+   "note": "分区租金US$90-400、学生季、登记与书面租约重要性",
+   "date": "2026",
+   "lang": "en",
+   "platform": "指南站"
+  },
+  {
+   "type": "local",
+   "label": "吉尔吉斯旅游局2025活动表",
+   "url": "https://tourism.gov.kg/wp-content/uploads/2025/03/Proekt_Perechen-mezhdunarodnyh-meropriyatij-na-2025-god_russ.yaz_.pdf",
+   "note": "官方俄语PDF：奥什Nooruz 2025-03-21中央广场、Ak Buura Fashion Week 2025-05-05至07",
+   "date": "2025-03",
+   "lang": "ru",
+   "platform": "官方旅游局"
+  },
+  {
+   "type": "local",
+   "label": "CanIVisit中国赴吉尔吉斯签证",
+   "url": "https://canivisit.com/from/cn/to/kg/",
+   "note": "电子签30天US$41.20/60天US$51.50，2026-05-30核",
+   "date": "2026-05-30",
+   "lang": "en",
+   "platform": "签证站"
+  },
   {
    "type": "local",
    "label": "lalafo.kg·俄语：Ош посуточная аренда квартир",
@@ -8474,6 +8834,93 @@ window.AtlasSources={
    "date": "2026-12-01",
    "lang": "en",
    "platform": "wheredex.com"
+  }
+ ],
+ "Malang": [
+  {
+   "type": "local",
+   "label": "Malang 2026-12-31新增地点核查来源",
+   "url": "https://suaramalang.com/harga-kost-di-malang-berdasarkan-lokasi-mana-yang-paling-worth-it/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Malang 2026-12-31新增地点核查来源",
+   "url": "https://www.rukita.co/stories/biaya-hidup-di-malang",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Malang 2026-12-31新增地点核查来源",
+   "url": "https://travelawan.com/indonesia/malang",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  }
+ ],
+ "Dharan": [
+  {
+   "type": "local",
+   "label": "Dharan 2026-12-31新增地点核查来源",
+   "url": "https://www.dmcdharan.com/faqs",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Dharan 2026-12-31新增地点核查来源",
+   "url": "https://www.troovla.com/city/nepal/dharan/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Dharan 2026-12-31新增地点核查来源",
+   "url": "https://entrykite.com/en/passports/chinese-citizens/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  }
+ ],
+ "Pleiku": [
+  {
+   "type": "local",
+   "label": "Pleiku 2026-12-31新增地点核查来源",
+   "url": "https://pleikuoi.com/en/song-o-pleiku/chi-phi-sinh-hoat-pleiku/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Pleiku 2026-12-31新增地点核查来源",
+   "url": "https://globalcostdata.com/cities/pleiku/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
+  },
+  {
+   "type": "local",
+   "label": "Pleiku 2026-12-31新增地点核查来源",
+   "url": "https://vietnambyregion.com/central/pleiku-two-days/",
+   "note": "新增地点成本/生活核查来源，查证日2026-12-31",
+   "date": "2026-12-31",
+   "lang": "",
+   "platform": ""
   }
  ]
 };
