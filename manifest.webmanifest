@@ -1,7 +1,7 @@
 {
   "name": "Low-Cost Living Atlas",
   "short_name": "Atlas",
-  "description": "Find where you can live well on almost nothing. 80 low-cost places, real-map treasure hunting, AI life simulation.",
+  "description": "Find where you can live well on almost nothing. 86 low-cost places, real-map treasure hunting, AI life simulation.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

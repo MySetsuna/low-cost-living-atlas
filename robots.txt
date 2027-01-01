@@ -13,5 +13,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://mysetsuna.github.io/low-cost-living-atlas/sitemap.xml
-# Machine-readable: https://mysetsuna.github.io/low-cost-living-atlas/llms.txt  https://mysetsuna.github.io/low-cost-living-atlas/places.json  https://mysetsuna.github.io/low-cost-living-atlas/agent-network.json
+Sitemap: https://low-cost-living-atlas.pages.dev/sitemap.xml
+# Machine-readable: https://low-cost-living-atlas.pages.dev/llms.txt  https://low-cost-living-atlas.pages.dev/places.json  https://low-cost-living-atlas.pages.dev/agent-network.json
